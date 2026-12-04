@@ -8,7 +8,6 @@ int fn(vector<int>& arr) {
 
     for (int read = 0; read < (int)arr.size(); read++) {
         if (KEEP_CONDITION) {
-            // TODO: decide whether arr[read] stays
             arr[write] = arr[read];
             write++;
         }

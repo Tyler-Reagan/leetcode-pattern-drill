@@ -10,9 +10,8 @@ int fn(vector<int>& weights, vector<int>& values, int capacity) {
     for (int i = 0; i < (int)weights.size(); i++) {
         int w = weights[i];
         int v = values[i];
-        // iterate capacity backward so each item is used at most once
+        // backward loop uses each item once
         for (int c = capacity; c >= w; c--) {
-            // TODO: transition (max value, |= for subset sum, or += for count)
             dp[c] = max(dp[c], dp[c - w] + v);
         }
     }

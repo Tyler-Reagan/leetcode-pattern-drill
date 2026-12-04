@@ -10,10 +10,10 @@ def fn(candidates):
             if not is_valid(choice, state):
                 continue
 
-            # TODO: apply choice to curr and state
+            # TODO: update state
             curr.append(choice)
             backtrack(curr, state)
-            # TODO: undo choice from curr and state
+            # TODO: undo state
             curr.pop()
 
     backtrack([], INITIAL_STATE)

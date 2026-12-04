@@ -9,7 +9,6 @@ class RollingQueue:
     def push(self, timestamp):
         self.que.append(timestamp)
 
-        # TODO: adjust eviction rule (time span vs fixed capacity)
         while self.que and self.que[0] < timestamp - self.window:
             self.que.popleft()
 

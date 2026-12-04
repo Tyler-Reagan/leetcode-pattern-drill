@@ -3,7 +3,6 @@ def fn(arr):
 
     for read in range(len(arr)):
         if KEEP_CONDITION:
-            # TODO: decide whether arr[read] stays
             arr[write] = arr[read]
             write += 1
 

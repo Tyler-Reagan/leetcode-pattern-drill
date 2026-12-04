@@ -5,10 +5,8 @@ def fn(s1, s2):
     for i in range(1, m + 1):
         for j in range(1, n + 1):
             if s1[i - 1] == s2[j - 1]:
-                # TODO: match transition
                 dp[i][j] = dp[i - 1][j - 1] + 1
             else:
-                # TODO: mismatch transition (LCS max or edit distance min)
                 dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
 
     return dp[m][n]

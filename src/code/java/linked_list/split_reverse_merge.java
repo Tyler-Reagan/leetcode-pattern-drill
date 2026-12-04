@@ -1,7 +1,6 @@
 public void fn(ListNode head) {
     if (head == null || head.next == null) return;
 
-    // 1. find middle and split into two halves
     ListNode slow = head;
     ListNode fast = head.next;
     while (fast != null && fast.next != null) {
@@ -12,7 +11,6 @@ public void fn(ListNode head) {
     ListNode second = slow.next;
     slow.next = null;
 
-    // 2. reverse the second half
     ListNode prev = null;
     while (second != null) {
         ListNode nxt = second.next;
@@ -21,7 +19,6 @@ public void fn(ListNode head) {
         second = nxt;
     }
 
-    // 3. interleave (or compare) first and reversed second
     ListNode first = head;
     second = prev;
     while (second != null) {

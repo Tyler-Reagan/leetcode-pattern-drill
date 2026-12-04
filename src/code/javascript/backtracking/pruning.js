@@ -12,10 +12,10 @@ const fn = (candidates) => {
                 continue
             }
 
-            // TODO: apply choice to curr and state
+            // TODO: update state
             curr.push(choice)
             backtrack(curr, state)
-            // TODO: undo choice from curr and state
+            // TODO: undo state
             curr.pop()
         }
     }

@@ -14,7 +14,6 @@ class RollingQueue {
     public int push(int timestamp) {
         que.offerLast(timestamp);
 
-        // TODO: adjust eviction rule (time span vs fixed capacity)
         while (!que.isEmpty() && que.peekFirst() < timestamp - window) {
             que.pollFirst();
         }

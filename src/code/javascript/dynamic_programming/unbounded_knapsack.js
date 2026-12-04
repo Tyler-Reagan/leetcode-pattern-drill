@@ -4,9 +4,8 @@ const fn = (weights, values, target) => {
     for (let i = 0; i < weights.length; i++) {
         const w = weights[i]
         const v = values[i]
-        // iterate capacity forward so each item can be reused
+        // forward loop allows reuse
         for (let c = w; c <= target; c++) {
-            // TODO: transition (max value, min coins, or += for count)
             dp[c] = Math.max(dp[c], dp[c - w] + v)
         }
     }

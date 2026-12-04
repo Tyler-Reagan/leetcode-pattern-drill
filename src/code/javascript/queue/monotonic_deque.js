@@ -4,7 +4,7 @@ const fn = (arr, k) => {
     const ans = []
 
     for (let i = 0; i < arr.length; i++) {
-        // TODO: flip <= to >= for sliding window minimum
+        // flip <= to >= for window min
         while (dq.length > head && arr[dq[dq.length - 1]] <= arr[i]) {
             dq.pop()
         }

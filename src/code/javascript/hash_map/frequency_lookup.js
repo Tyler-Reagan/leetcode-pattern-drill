@@ -7,11 +7,9 @@ const fn = (arr, target) => {
         const x = arr[i]
         const complement = target - x
         if (seen.has(complement)) {
-            // TODO: handle complement match (e.g. return [seen.get(complement), i])
             ans += counts.get(complement)
         }
 
-        // TODO: record x in seen / counts
         seen.set(x, i)
         counts.set(x, (counts.get(x) || 0) + 1)
     }

@@ -7,7 +7,6 @@ def fn(root, target):
         elif target > curr.val:
             curr = curr.right
         else:
-            # TODO: found match (or split point for LCA)
             return curr
 
     return None

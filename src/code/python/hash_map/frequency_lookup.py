@@ -9,10 +9,8 @@ def fn(arr, target):
     for i, x in enumerate(arr):
         complement = target - x
         if complement in seen:
-            # TODO: handle complement match (e.g. return [seen[complement], i])
             ans += counts[complement]
 
-        # TODO: record x in seen / counts
         seen[x] = i
         counts[x] += 1
 

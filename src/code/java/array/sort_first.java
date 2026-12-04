@@ -9,7 +9,6 @@ public int[][] fn(int[][] intervals) {
 
     for (int[] interval : intervals) {
         if (!merged.isEmpty() && interval[0] <= merged.get(merged.size() - 1)[1]) {
-            // TODO: handle overlap (merge or drop)
             int[] last = merged.get(merged.size() - 1);
             last[1] = Math.max(last[1], interval[1]);
         } else {

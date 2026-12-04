@@ -3,8 +3,8 @@ from heapq import heappop, heappush
 
 class MedianFinder:
     def __init__(self):
-        self.small = []  # max-heap (negated values)
-        self.large = []  # min-heap
+        self.small = []  # max-heap (negated)
+        self.large = []
 
     def add_num(self, num):
         heappush(self.small, -num)

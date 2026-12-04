@@ -9,11 +9,9 @@ bool fn(vector<int>& arr) {
 
     for (int i = 0; i < (int)arr.size(); i++) {
         if (i > best) {
-            // TODO: unreachable or invariant broken, fail or reset
             return false;
         }
 
-        // TODO: take locally best move
         best = max(best, i + arr[i]);
     }
 

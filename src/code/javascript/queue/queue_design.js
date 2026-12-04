@@ -8,7 +8,6 @@ class RollingQueue {
     push(timestamp) {
         this.que.push(timestamp)
 
-        // TODO: adjust eviction rule (time span vs fixed capacity)
         while (this.head < this.que.length && this.que[this.head] < timestamp - this.window) {
             this.head++
         }

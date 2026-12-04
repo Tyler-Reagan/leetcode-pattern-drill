@@ -10,7 +10,6 @@ vector<vector<int>> fn(vector<vector<int>>& intervals) {
 
     for (const auto& interval : intervals) {
         if (!merged.empty() && interval[0] <= merged.back()[1]) {
-            // TODO: handle overlap (merge or drop)
             merged.back()[1] = max(merged.back()[1], interval[1]);
         } else {
             merged.push_back(interval);

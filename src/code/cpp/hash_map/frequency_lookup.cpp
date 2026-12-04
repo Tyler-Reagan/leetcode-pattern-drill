@@ -13,11 +13,9 @@ int fn(vector<int>& arr, int target) {
         int x = arr[i];
         int complement = target - x;
         if (seen.count(complement)) {
-            // TODO: handle complement match (e.g. return {seen[complement], i})
             ans += counts[complement];
         }
 
-        // TODO: record x in seen / counts
         seen[x] = i;
         counts[x]++;
     }

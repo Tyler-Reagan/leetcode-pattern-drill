@@ -12,7 +12,6 @@ public int fn(int[] arr) {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < i; j++) {
             if (CONDITION(arr[j], arr[i])) {
-                // TODO: transition extending subsequence ending at j
                 dp[i] = Math.max(dp[i], dp[j] + 1);
             }
         }

@@ -11,11 +11,9 @@ int atMost(vector<int>& arr, int limit) {
     int ans = 0;
 
     for (int right = 0; right < (int)arr.size(); right++) {
-        // TODO: add arr[right] to window state
         counts[arr[right]]++;
 
         while (WINDOW_EXCEEDS_LIMIT) {
-            // TODO: remove arr[left] from window state
             if (--counts[arr[left]] == 0) {
                 counts.erase(arr[left]);
             }

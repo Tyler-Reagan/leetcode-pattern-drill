@@ -10,11 +10,9 @@ def fn(arr, k):
         ans = 0
 
         for right, num in enumerate(arr):
-            # TODO: add num to window state
             counts[num] += 1
 
             while WINDOW_EXCEEDS_LIMIT:
-                # TODO: remove arr[left] from window state
                 counts[arr[left]] -= 1
                 if counts[arr[left]] == 0:
                     del counts[arr[left]]

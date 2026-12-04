@@ -9,7 +9,7 @@ vector<int> fn(vector<int>& arr, int k) {
     vector<int> ans;
 
     for (int i = 0; i < (int)arr.size(); i++) {
-        // TODO: flip <= to >= for sliding window minimum
+        // flip <= to >= for window min
         while (!dq.empty() && arr[dq.back()] <= arr[i]) {
             dq.pop_back();
         }

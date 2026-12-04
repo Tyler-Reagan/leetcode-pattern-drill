@@ -7,7 +7,6 @@ TreeNode* fn(TreeNode* root, int target) {
         } else if (target > curr->val) {
             curr = curr->right;
         } else {
-            // TODO: found match (or split point for LCA)
             return curr;
         }
     }

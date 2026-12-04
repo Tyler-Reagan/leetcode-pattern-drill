@@ -6,7 +6,7 @@ def fn(arr, k):
     ans = []
 
     for i, num in enumerate(arr):
-        # TODO: flip <= to >= for sliding window minimum
+        # flip <= to >= for window min
         while dq and arr[dq[-1]] <= num:
             dq.pop()
         dq.append(i)

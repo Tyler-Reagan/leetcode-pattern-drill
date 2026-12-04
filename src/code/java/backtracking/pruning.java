@@ -21,10 +21,10 @@ private void backtrack(
             continue;
         }
 
-        // TODO: apply choice to curr and state
+        // TODO: update state
         curr.add(choice);
         backtrack(curr, state, candidates, ans);
-        // TODO: undo choice from curr and state
+        // TODO: undo state
         curr.remove(curr.size() - 1);
     }
 }

@@ -6,11 +6,9 @@ const fn = (arr, k) => {
         let ans = 0
 
         for (let right = 0; right < arr.length; right++) {
-            // TODO: add arr[right] to window state
             counts.set(arr[right], (counts.get(arr[right]) || 0) + 1)
 
             while (WINDOW_EXCEEDS_LIMIT) {
-                // TODO: remove arr[left] from window state
                 const next = counts.get(arr[left]) - 1
                 if (next === 0) counts.delete(arr[left])
                 else counts.set(arr[left], next)
