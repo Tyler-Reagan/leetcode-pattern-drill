@@ -15,9 +15,12 @@ export const REFERENCE_TOC: TocEntry[] = [
         links: [
             { href: '#array-two-pointers-one-input', label: 'two pointers: one input, opposite ends' },
             { href: '#array-two-pointers-two-inputs', label: 'two pointers: two inputs, exhaust both' },
+            { href: '#array-two-pointers-fast-slow-inplace', label: 'two pointers: read/write in place' },
             { href: '#array-sliding-window', label: 'sliding window' },
+            { href: '#array-sliding-window-exactly-k', label: 'sliding window: exactly K' },
             { href: '#array-prefix-sum', label: 'prefix sum' },
             { href: '#array-string-building', label: 'efficient string building' },
+            { href: '#array-sort-first', label: 'sort first, then scan (intervals)' },
         ],
     },
     {
@@ -25,6 +28,7 @@ export const REFERENCE_TOC: TocEntry[] = [
         links: [
             { href: '#hashmap-find-number-of-subarrays', label: 'find number of subarrays that fit an exact criteria' },
             { href: '#hashmap-sliding-window', label: 'sliding window' },
+            { href: '#hashmap-frequency', label: 'hash map: frequency & complement lookup' },
         ],
     },
     {
@@ -32,13 +36,23 @@ export const REFERENCE_TOC: TocEntry[] = [
         links: [
             { href: '#linkedlist-fast-and-slow-pointer', label: 'fast and slow pointer' },
             { href: '#linkedlist-reverse', label: 'reverse linked list' },
+            { href: '#linkedlist-merge-sorted', label: 'merge two sorted lists' },
+            { href: '#linkedlist-split-reverse-merge', label: 'split, reverse second half, merge' },
         ],
     },
     {
         title: 'Stack',
         links: [
+            { href: '#stack-matching', label: 'stack: matching and saved state' },
             { href: '#stack-monotonic-increasing', label: 'monotonic increasing stack' },
             { href: '#stack-monotonic-decreasing', label: 'monotonic decreasing stack' },
+        ],
+    },
+    {
+        title: 'Queue',
+        links: [
+            { href: '#queue-monotonic-deque', label: 'monotonic deque (sliding window max)' },
+            { href: '#queue-design', label: 'rolling queue (expire by window)' },
         ],
     },
     {
@@ -47,6 +61,7 @@ export const REFERENCE_TOC: TocEntry[] = [
             { href: '#tree-dfs-recursive', label: 'DFS (recursive)' },
             { href: '#tree-dfs-iterative', label: 'DFS (iterative)' },
             { href: '#tree-bfs', label: 'BFS' },
+            { href: '#tree-bst-walk', label: 'BST walk (search / insert / LCA)' },
         ],
     },
     {
@@ -67,6 +82,8 @@ export const REFERENCE_TOC: TocEntry[] = [
         title: 'Heap',
         links: [
             { href: '#heap-find-top-k-elements', label: 'find top k elements with heap' },
+            { href: '#heap-merge-k', label: 'merge K sorted lists' },
+            { href: '#heap-two-heaps', label: 'two heaps (running median)' },
         ],
     },
     {
@@ -83,14 +100,26 @@ export const REFERENCE_TOC: TocEntry[] = [
         title: 'Backtracking',
         links: [
             { href: '#backtracking-backtracking', label: 'backtracking' },
+            { href: '#backtracking-pruning', label: 'backtracking with pruning' },
         ],
     },
     {
         title: 'Dynamic Programming',
         links: [
+            { href: '#dp-1d-variants', label: '1D DP variants' },
             { href: '#dp-top-down', label: 'top-down DP' },
             { href: '#dp-bottom-up', label: 'bottom-up DP' },
             { href: '#dp-kadane', label: 'Kadane (max-sum subarray)' },
+            { href: '#dp-unbounded-knapsack', label: 'unbounded knapsack' },
+            { href: '#dp-01-knapsack', label: '0/1 knapsack' },
+            { href: '#dp-sequence-1d', label: '1D sequence DP (LIS)' },
+            { href: '#dp-sequence-2d', label: '2D two-sequence DP (LCS)' },
+        ],
+    },
+    {
+        title: 'Greedy',
+        links: [
+            { href: '#greedy', label: 'greedy (single-pass exchange)' },
         ],
     },
     {
@@ -128,6 +157,7 @@ export const REFERENCE_TOC: TocEntry[] = [
             { href: '#ds-union-find', label: 'union find' },
             { href: '#ds-union-find-optimized', label: 'union find optimized' },
             { href: '#ds-trie', label: 'trie' },
+            { href: '#ds-lru-cache', label: 'LRU cache (hash map + doubly linked list)' },
         ],
     },
     {

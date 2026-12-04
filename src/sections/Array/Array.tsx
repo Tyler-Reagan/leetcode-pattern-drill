@@ -4,27 +4,39 @@ import Tabs from '@components/Tabs/Tabs'
 
 import TwoPointersOneInputPY from '@code/python/array/two_pointers_one_input.py?raw'
 import TwoPointersTwoInputsPY from '@code/python/array/two_pointers_two_inputs.py?raw'
+import TwoPointersFastSlowInplacePY from '@code/python/array/two_pointers_fast_slow_inplace.py?raw'
 import SlidingWindowPY from '@code/python/array/sliding_window.py?raw'
+import SlidingWindowExactlyKPY from '@code/python/array/sliding_window_exactly_k.py?raw'
 import PrefixSumPY from '@code/python/array/prefix_sum.py?raw'
 import StringBuildingPY from '@code/python/array/string_building.py?raw'
+import SortFirstPY from '@code/python/array/sort_first.py?raw'
 
 import TwoPointersOneInputJS from '@code/javascript/array/two_pointers_one_input.js?raw'
 import TwoPointersTwoInputsJS from '@code/javascript/array/two_pointers_two_inputs.js?raw'
+import TwoPointersFastSlowInplaceJS from '@code/javascript/array/two_pointers_fast_slow_inplace.js?raw'
 import SlidingWindowJS from '@code/javascript/array/sliding_window.js?raw'
+import SlidingWindowExactlyKJS from '@code/javascript/array/sliding_window_exactly_k.js?raw'
 import PrefixSumJS from '@code/javascript/array/prefix_sum.js?raw'
 import StringBuildingJS from '@code/javascript/array/string_building.js?raw'
+import SortFirstJS from '@code/javascript/array/sort_first.js?raw'
 
 import TwoPointersOneInputJAVA from '@code/java/array/two_pointers_one_input.java?raw'
 import TwoPointersTwoInputsJAVA from '@code/java/array/two_pointers_two_inputs.java?raw'
+import TwoPointersFastSlowInplaceJAVA from '@code/java/array/two_pointers_fast_slow_inplace.java?raw'
 import SlidingWindowJAVA from '@code/java/array/sliding_window.java?raw'
+import SlidingWindowExactlyKJAVA from '@code/java/array/sliding_window_exactly_k.java?raw'
 import PrefixSumJAVA from '@code/java/array/prefix_sum.java?raw'
 import StringBuildingJAVA from '@code/java/array/string_building.java?raw'
+import SortFirstJAVA from '@code/java/array/sort_first.java?raw'
 
 import TwoPointersOneInputCPP from '@code/cpp/array/two_pointers_one_input.cpp?raw'
 import TwoPointersTwoInputsCPP from '@code/cpp/array/two_pointers_two_inputs.cpp?raw'
+import TwoPointersFastSlowInplaceCPP from '@code/cpp/array/two_pointers_fast_slow_inplace.cpp?raw'
 import SlidingWindowCPP from '@code/cpp/array/sliding_window.cpp?raw'
+import SlidingWindowExactlyKCPP from '@code/cpp/array/sliding_window_exactly_k.cpp?raw'
 import PrefixSumCPP from '@code/cpp/array/prefix_sum.cpp?raw'
 import StringBuildingCPP from '@code/cpp/array/string_building.cpp?raw'
+import SortFirstCPP from '@code/cpp/array/sort_first.cpp?raw'
 
 export default function Array() {
     return (
@@ -46,12 +58,28 @@ export default function Array() {
                     <Tabs.Tab code={TwoPointersTwoInputsCPP} language="cpp" />
                 </Tabs>
             </section>
+            <section id="array-two-pointers-fast-slow-inplace">
+                <Tabs title="two pointers: read/write in place">
+                    <Tabs.Tab code={TwoPointersFastSlowInplacePY} language="python" />
+                    <Tabs.Tab code={TwoPointersFastSlowInplaceJS} language="javascript" />
+                    <Tabs.Tab code={TwoPointersFastSlowInplaceJAVA} language="java" />
+                    <Tabs.Tab code={TwoPointersFastSlowInplaceCPP} language="cpp" />
+                </Tabs>
+            </section>
             <section id="array-sliding-window">
                 <Tabs title="sliding window">
                     <Tabs.Tab code={SlidingWindowPY} language="python" />
                     <Tabs.Tab code={SlidingWindowJS} language="javascript" />
                     <Tabs.Tab code={SlidingWindowJAVA} language="java" />
                     <Tabs.Tab code={SlidingWindowCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="array-sliding-window-exactly-k">
+                <Tabs title="sliding window: exactly K">
+                    <Tabs.Tab code={SlidingWindowExactlyKPY} language="python" />
+                    <Tabs.Tab code={SlidingWindowExactlyKJS} language="javascript" />
+                    <Tabs.Tab code={SlidingWindowExactlyKJAVA} language="java" />
+                    <Tabs.Tab code={SlidingWindowExactlyKCPP} language="cpp" />
                 </Tabs>
             </section>
             <section id="array-prefix-sum">
@@ -68,6 +96,14 @@ export default function Array() {
                     <Tabs.Tab code={StringBuildingJS} language="javascript" />
                     <Tabs.Tab code={StringBuildingJAVA} language="java" />
                     <Tabs.Tab code={StringBuildingCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="array-sort-first">
+                <Tabs title="sort first, then scan (intervals)">
+                    <Tabs.Tab code={SortFirstPY} language="python" />
+                    <Tabs.Tab code={SortFirstJS} language="javascript" />
+                    <Tabs.Tab code={SortFirstJAVA} language="java" />
+                    <Tabs.Tab code={SortFirstCPP} language="cpp" />
                 </Tabs>
             </section>
         </div>

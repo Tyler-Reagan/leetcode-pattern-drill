@@ -4,15 +4,23 @@ import Tabs from '@components/Tabs/Tabs'
 
 import FastAndSlowPointerPY from '@code/python/linked_list/fast_and_slow_pointer.py?raw'
 import ReverseLinkedListPY from '@code/python/linked_list/reverse_linked_list.py?raw'
+import MergeSortedPY from '@code/python/linked_list/merge_sorted.py?raw'
+import SplitReverseMergePY from '@code/python/linked_list/split_reverse_merge.py?raw'
 
 import FastAndSlowPointerJS from '@code/javascript/linked_list/fast_and_slow_pointer.js?raw'
 import ReverseLinkedListJS from '@code/javascript/linked_list/reverse_linked_list.js?raw'
+import MergeSortedJS from '@code/javascript/linked_list/merge_sorted.js?raw'
+import SplitReverseMergeJS from '@code/javascript/linked_list/split_reverse_merge.js?raw'
 
 import FastAndSlowPointerJAVA from '@code/java/linked_list/fast_and_slow_pointer.java?raw'
 import ReverseLinkedListJAVA from '@code/java/linked_list/reverse_linked_list.java?raw'
+import MergeSortedJAVA from '@code/java/linked_list/merge_sorted.java?raw'
+import SplitReverseMergeJAVA from '@code/java/linked_list/split_reverse_merge.java?raw'
 
 import FastAndSlowPointerCPP from '@code/cpp/linked_list/fast_and_slow_pointer.cpp?raw'
 import ReverseLinkedListCPP from '@code/cpp/linked_list/reverse_linked_list.cpp?raw'
+import MergeSortedCPP from '@code/cpp/linked_list/merge_sorted.cpp?raw'
+import SplitReverseMergeCPP from '@code/cpp/linked_list/split_reverse_merge.cpp?raw'
 
 export default function LinkedList() {
     return (
@@ -32,6 +40,22 @@ export default function LinkedList() {
                     <Tabs.Tab code={ReverseLinkedListJS} language="javascript" />
                     <Tabs.Tab code={ReverseLinkedListJAVA} language="java" />
                     <Tabs.Tab code={ReverseLinkedListCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="linkedlist-merge-sorted">
+                <Tabs title="merge two sorted lists">
+                    <Tabs.Tab code={MergeSortedPY} language="python" />
+                    <Tabs.Tab code={MergeSortedJS} language="javascript" />
+                    <Tabs.Tab code={MergeSortedJAVA} language="java" />
+                    <Tabs.Tab code={MergeSortedCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="linkedlist-split-reverse-merge">
+                <Tabs title="split, reverse second half, merge">
+                    <Tabs.Tab code={SplitReverseMergePY} language="python" />
+                    <Tabs.Tab code={SplitReverseMergeJS} language="javascript" />
+                    <Tabs.Tab code={SplitReverseMergeJAVA} language="java" />
+                    <Tabs.Tab code={SplitReverseMergeCPP} language="cpp" />
                 </Tabs>
             </section>
         </div>

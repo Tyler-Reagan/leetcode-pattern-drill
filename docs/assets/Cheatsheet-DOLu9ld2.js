@@ -1,16 +1,16 @@
-import{j as n,T as e,a as i,b as s,c as o,d as l,e as d,f as c,g as u,h as g,S as h,i as p,k as x,l as j,P as m,m as f,n as b,o as v,p as T,q as y,r as N,s as _,F as w,t as S,u as k,v as A,w as P,x as L,y as z,z as O,A as J,B,C,D as I,R as M,E as V,G as R,H as D,M as G,I as Y,J as F,K as H,L as K,N as E,O as W,Q as $,U as q,V as U,W as Q,X as Z,Y as X,Z as nn,_ as en,$ as rn,a0 as tn,a1 as an,a2 as sn,a3 as on,a4 as ln,a5 as dn,a6 as cn,a7 as un,a8 as gn,a9 as hn,aa as pn,ab as xn,ac as jn,ad as mn,ae as fn,af as bn,ag as vn,ah as Tn,ai as yn,aj as Nn,ak as _n,al as wn,am as Sn,an as kn,ao as An,ap as Pn,aq as Ln,ar as zn,as as On,at as Jn,au as Bn,av as Cn,aw as In,ax as Mn,ay as Vn,az as Rn,aA as Dn,aB as Gn,aC as Yn,aD as Fn,aE as Hn,aF as Kn,aG as En,aH as Wn,aI as $n,aJ as qn,aK as Un,aL as Qn,aM as Zn,aN as Xn,aO as ne,aP as ee,aQ as re,aR as te,aS as ae,aT as ie,aU as se,aV as oe,aW as le,aX as de,aY as ce,aZ as ue,a_ as ge,a$ as he,b0 as pe,b1 as xe,b2 as je,b3 as me,b4 as fe,b5 as be,b6 as ve,b7 as Te,b8 as ye,b9 as Ne,ba as _e,bb as we,bc as Se,bd as ke,be as Ae,bf as Pe,bg as Le,bh as ze,bi as Oe,bj as Je,bk as Be,bl as Ce,bm as Ie,bn as Me,bo as Ve,bp as Re,bq as De,br as Ge,bs as Ye,bt as Fe,bu as He,bv as Ke,bw as Ee,bx as We,by as $e,bz as qe,bA as Ue,bB as Qe,bC as Ze,bD as Xe,bE as nr,bF as er,bG as rr,bH as tr,bI as ar,bJ as ir,bK as sr,bL as or,bM as lr,bN as dr,bO as cr,bP as ur,bQ as gr,bR as hr,bS as pr,bT as xr,bU as jr,bV as mr,bW as fr,bX as br,bY as vr,bZ as Tr,b_ as yr,b$ as Nr,c0 as _r,c1 as wr,c2 as Sr,c3 as kr}from"./index-CwtXdQsJ.js";const Ar="_container_1htmy_1",Pr="_sectionHeader_1htmy_7",t={container:Ar,sectionHeader:Pr},Lr="_container_18xr7_1",zr="_label_18xr7_13",Or="_tableWrapper_18xr7_21",Jr="_dataRow_18xr7_30",Br="_red_18xr7_51",Cr="_oliveGreen_18xr7_55",Ir="_green_18xr7_59",Mr="_orange_18xr7_63",Vr="_yellow_18xr7_67",Rr="_gray_18xr7_71",r={container:Lr,label:zr,tableWrapper:Or,dataRow:Jr,red:Br,oliveGreen:Cr,green:Ir,orange:Mr,yellow:Vr,gray:Rr};function Dr(){const a={red:"var(--color-red-alpha)",orange:"var(--color-orange-alpha)",yellow:"var(--color-yellow-alpha)",oliveGreen:"var(--color-olive-green-alpha)",green:"var(--color-green-alpha)"};return n.jsx("section",{id:"bigo-chart",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Big-O Complexity Chart"}),n.jsxs("svg",{id:"chart",viewBox:"0 0 800 500",style:{color:"var(--pd-text)"},children:[n.jsx("path",{d:"M50 450 L 50 0 L 800 0 L 800 450 Z",fill:a.red}),n.jsx("path",{d:"M50 450 L 800 0 L 800 450 Z",fill:a.orange}),n.jsx("path",{d:"M50 450 L 800 450 L 800 330 Z",fill:a.yellow}),n.jsx("path",{d:"M50 450 L 800 450 L 800 410 Z",fill:a.oliveGreen}),n.jsx("path",{d:"M50 450 L 800 450 L 800 440 Z",fill:a.green}),n.jsx("path",{d:"M50 0 L 50 450 L 800 450",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("path",{d:"M50 448 L 800 448",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"700",y:"438",fill:"currentColor",children:"O(log n), O(1)"}),n.jsx("path",{d:"M50 450 L 800 400",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"760",y:"390",fill:"currentColor",children:"O(n)"}),n.jsx("path",{d:"M50 450 Q 400 350, 800 150",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"630",y:"190",fill:"currentColor",children:"O(n log n)"}),n.jsx("path",{d:"M50 450 Q 180 380, 250 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"260",y:"30",fill:"currentColor",children:"O(n^2)"}),n.jsx("path",{d:"M50 450 C 100 430, 120 350, 120 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"125",y:"20",fill:"currentColor",children:"O(2^n)"}),n.jsx("path",{d:"M50 450 C 80 450, 80 350, 80 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"80",y:"20",fill:"currentColor",children:"O(n!)"}),n.jsx("text",{className:r.label,x:"0",y:"0",transform:"translate(30 230) rotate(-90)",fill:"currentColor",children:"Operations"}),n.jsx("text",{className:r.label,x:"0",y:"0",transform:"translate(420 470)",fill:"currentColor",children:"Elements"})]})]})})}function Gr(){return n.jsx("section",{id:"bigo-data-structure-operations-table",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Data Structure Operations"}),n.jsx("div",{className:r.tableWrapper,children:n.jsx("table",{className:r.table,children:n.jsxs("tbody",{children:[n.jsxs("tr",{children:[n.jsx("th",{children:"Data Structure"}),n.jsx("th",{colSpan:8,children:"Time Complexity"}),n.jsx("th",{children:"Space Complexity"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{colSpan:4,children:"Average"}),n.jsx("th",{colSpan:4,children:"Worst"}),n.jsx("th",{children:"Worst"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{children:"Access"}),n.jsx("th",{children:"Search"}),n.jsx("th",{children:"Insertion"}),n.jsx("th",{children:"Deletion"}),n.jsx("th",{children:"Access"}),n.jsx("th",{children:"Search"}),n.jsx("th",{children:"Insertion"}),n.jsx("th",{children:"Deletion"}),n.jsx("th",{})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Array_data_structure",target:"_blank",children:"Array"})}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Stack_(abstract_data_type)",target:"_blank",children:"Stack"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Queue_(abstract_data_type)",target:"_blank",children:"Queue"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists",target:"_blank",children:"Singly-Linked List"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Doubly_linked_list",target:"_blank",children:"Doubly-Linked List"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Skip_list",target:"_blank",children:"Skip List"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Hash_table",target:"_blank",children:"Hash Table"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Binary_search_tree",target:"_blank",children:"Binary Search Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Cartesian_tree",target:"_blank",children:"Cartesian Tree"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/B_tree",target:"_blank",children:"B-Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Red-black_tree",target:"_blank",children:"Red-Black Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Splay_tree",target:"_blank",children:"Splay Tree"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/AVL_tree",target:"_blank",children:"AVL Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/K-d_tree",target:"_blank",children:"KD Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]})]})})})]})})}function Yr(){return n.jsx("section",{id:"bigo-sorting-algorithms-table",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Array Sorting Algorithms"}),n.jsx("div",{className:r.tableWrapper,children:n.jsx("table",{children:n.jsxs("tbody",{children:[n.jsxs("tr",{children:[n.jsx("th",{children:"Algorithm"}),n.jsx("th",{colSpan:3,children:"Time Complexity"}),n.jsx("th",{children:"Space Complexity"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{children:"Best"}),n.jsx("th",{children:"Average"}),n.jsx("th",{children:"Worst"}),n.jsx("th",{children:"Worst"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Quicksort",target:"_blank",children:"Quicksort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Merge_sort",target:"_blank",children:"Mergesort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Timsort",target:"_blank",children:"Timsort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Heapsort",target:"_blank",children:"Heapsort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Bubble_sort",target:"_blank",children:"Bubble Sort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Insertion_sort",target:"_blank",children:"Insertion Sort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Selection_sort",target:"_blank",children:"Selection Sort"})}),n.jsx("td",{className:r.red,children:"Ω(n^2)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Tree_sort",target:"_blank",children:"Tree Sort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Shellsort",target:"_blank",children:"Shell Sort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.red,children:"Θ(n(log(n))^2)"}),n.jsx("td",{className:r.red,children:"O(n(log(n))^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Bucket_sort",target:"_blank",children:"Bucket Sort"})}),n.jsx("td",{className:r.green,children:"Ω(n+k)"}),n.jsx("td",{className:r.green,children:"Θ(n+k)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Radix_sort",target:"_blank",children:"Radix Sort"})}),n.jsx("td",{className:r.green,children:"Ω(nk)"}),n.jsx("td",{className:r.green,children:"Θ(nk)"}),n.jsx("td",{className:r.green,children:"O(nk)"}),n.jsx("td",{className:r.yellow,children:"O(n+k)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Counting_sort",children:"Counting Sort"})}),n.jsx("td",{className:r.green,children:"Ω(n+k)"}),n.jsx("td",{className:r.green,children:"Θ(n+k)"}),n.jsx("td",{className:r.green,children:"O(n+k)"}),n.jsx("td",{className:r.yellow,children:"O(k)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Cubesort",target:"_blank",children:"Cubesort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]})]})})})]})})}function Fr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Big O"}),n.jsx(Dr,{}),n.jsx(Gr,{}),n.jsx(Yr,{})]})}function Hr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Array"}),n.jsx("section",{id:"array-two-pointers-one-input",children:n.jsxs(e,{title:"two pointers: one input, opposite ends",children:[n.jsx(e.Tab,{code:i,language:"python"}),n.jsx(e.Tab,{code:s,language:"javascript"}),n.jsx(e.Tab,{code:o,language:"java"}),n.jsx(e.Tab,{code:l,language:"cpp"})]})}),n.jsx("section",{id:"array-two-pointers-two-inputs",children:n.jsxs(e,{title:"two pointers: two inputs, exhaust both",children:[n.jsx(e.Tab,{code:d,language:"python"}),n.jsx(e.Tab,{code:c,language:"javascript"}),n.jsx(e.Tab,{code:u,language:"java"}),n.jsx(e.Tab,{code:g,language:"cpp"})]})}),n.jsx("section",{id:"array-sliding-window",children:n.jsxs(e,{title:"sliding window",children:[n.jsx(e.Tab,{code:h,language:"python"}),n.jsx(e.Tab,{code:p,language:"javascript"}),n.jsx(e.Tab,{code:x,language:"java"}),n.jsx(e.Tab,{code:j,language:"cpp"})]})}),n.jsx("section",{id:"array-prefix-sum",children:n.jsxs(e,{title:"prefix sum",children:[n.jsx(e.Tab,{code:m,language:"python"}),n.jsx(e.Tab,{code:f,language:"javascript"}),n.jsx(e.Tab,{code:b,language:"java"}),n.jsx(e.Tab,{code:v,language:"cpp"})]})}),n.jsx("section",{id:"array-string-building",children:n.jsxs(e,{title:"efficient string building",children:[n.jsx(e.Tab,{code:T,language:"python"}),n.jsx(e.Tab,{code:y,language:"javascript"}),n.jsx(e.Tab,{code:N,language:"java"}),n.jsx(e.Tab,{code:_,language:"cpp"})]})})]})}function Kr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Hash Map"}),n.jsx("section",{id:"hashmap-find-number-of-subarrays",children:n.jsxs(e,{title:"find number of subarrays that fit an exact criteria",children:[n.jsx(e.Tab,{code:w,language:"python"}),n.jsx(e.Tab,{code:S,language:"javascript"}),n.jsx(e.Tab,{code:k,language:"java"}),n.jsx(e.Tab,{code:A,language:"cpp"})]})}),n.jsx("section",{id:"hashmap-sliding-window",children:n.jsxs(e,{title:"sliding window",children:[n.jsx(e.Tab,{code:P,language:"python"}),n.jsx(e.Tab,{code:L,language:"javascript"}),n.jsx(e.Tab,{code:z,language:"java"}),n.jsx(e.Tab,{code:O,language:"cpp"})]})})]})}function Er(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Linked List"}),n.jsx("section",{id:"linkedlist-fast-and-slow-pointer",children:n.jsxs(e,{title:"fast and slow pointer",children:[n.jsx(e.Tab,{code:J,language:"python"}),n.jsx(e.Tab,{code:B,language:"javascript"}),n.jsx(e.Tab,{code:C,language:"java"}),n.jsx(e.Tab,{code:I,language:"cpp"})]})}),n.jsx("section",{id:"linkedlist-reverse",children:n.jsxs(e,{title:"reverse linked list",children:[n.jsx(e.Tab,{code:M,language:"python"}),n.jsx(e.Tab,{code:V,language:"javascript"}),n.jsx(e.Tab,{code:R,language:"java"}),n.jsx(e.Tab,{code:D,language:"cpp"})]})})]})}function Wr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Stack"}),n.jsx("section",{id:"stack-monotonic-increasing",children:n.jsxs(e,{title:"monotonic increasing stack",children:[n.jsx(e.Tab,{code:G,language:"python"}),n.jsx(e.Tab,{code:Y,language:"javascript"}),n.jsx(e.Tab,{code:F,language:"java"}),n.jsx(e.Tab,{code:H,language:"cpp"})]})}),n.jsx("section",{id:"stack-monotonic-decreasing",children:n.jsxs(e,{title:"monotonic decreasing stack",children:[n.jsx(e.Tab,{code:K,language:"python"}),n.jsx(e.Tab,{code:E,language:"javascript"}),n.jsx(e.Tab,{code:W,language:"java"}),n.jsx(e.Tab,{code:$,language:"cpp"})]})})]})}function $r(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Binary Tree"}),n.jsx("section",{id:"tree-dfs-recursive",children:n.jsxs(e,{title:"DFS (recursive)",children:[n.jsx(e.Tab,{code:q,language:"python"}),n.jsx(e.Tab,{code:U,language:"javascript"}),n.jsx(e.Tab,{code:Q,language:"java"}),n.jsx(e.Tab,{code:Z,language:"cpp"})]})}),n.jsx("section",{id:"tree-dfs-iterative",children:n.jsxs(e,{title:"DFS (iterative)",children:[n.jsx(e.Tab,{code:X,language:"python"}),n.jsx(e.Tab,{code:nn,language:"javascript"}),n.jsx(e.Tab,{code:en,language:"java"}),n.jsx(e.Tab,{code:rn,language:"cpp"})]})}),n.jsx("section",{id:"tree-bfs",children:n.jsxs(e,{title:"BFS",children:[n.jsx(e.Tab,{code:tn,language:"python"}),n.jsx(e.Tab,{code:an,language:"javascript"}),n.jsx(e.Tab,{code:sn,language:"java"}),n.jsx(e.Tab,{code:on,language:"cpp"})]})})]})}function qr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Graph"}),n.jsx("section",{id:"graph-dfs-recursive",children:n.jsxs(e,{title:"DFS (recursive)",children:[n.jsx(e.Tab,{code:ln,language:"python"}),n.jsx(e.Tab,{code:dn,language:"javascript"}),n.jsx(e.Tab,{code:cn,language:"java"}),n.jsx(e.Tab,{code:un,language:"cpp"})]})}),n.jsx("section",{id:"graph-dfs-iterative",children:n.jsxs(e,{title:"DFS (iterative)",children:[n.jsx(e.Tab,{code:gn,language:"python"}),n.jsx(e.Tab,{code:hn,language:"javascript"}),n.jsx(e.Tab,{code:pn,language:"java"}),n.jsx(e.Tab,{code:xn,language:"cpp"})]})}),n.jsx("section",{id:"graph-bfs",children:n.jsxs(e,{title:"BFS",children:[n.jsx(e.Tab,{code:jn,language:"python"}),n.jsx(e.Tab,{code:mn,language:"javascript"}),n.jsx(e.Tab,{code:fn,language:"java"}),n.jsx(e.Tab,{code:bn,language:"cpp"})]})}),n.jsx("section",{id:"graph-dijkstra",children:n.jsxs(e,{title:"Dijkstra (shortest path)",children:[n.jsx(e.Tab,{code:vn,language:"python"}),n.jsx(e.Tab,{code:Tn,language:"javascript"}),n.jsx(e.Tab,{code:yn,language:"java"}),n.jsx(e.Tab,{code:Nn,language:"cpp"})]})}),n.jsx("section",{id:"graph-bellman-ford",children:n.jsxs(e,{title:"Bellman-Ford (shortest path)",children:[n.jsx(e.Tab,{code:_n,language:"python"}),n.jsx(e.Tab,{code:wn,language:"javascript"}),n.jsx(e.Tab,{code:Sn,language:"java"}),n.jsx(e.Tab,{code:kn,language:"cpp"})]})}),n.jsx("section",{id:"graph-kahn",children:n.jsxs(e,{title:"Kahn (topological sort)",children:[n.jsx(e.Tab,{code:An,language:"python"}),n.jsx(e.Tab,{code:Pn,language:"javascript"}),n.jsx(e.Tab,{code:Ln,language:"java"}),n.jsx(e.Tab,{code:zn,language:"cpp"})]})}),n.jsx("section",{id:"graph-kruskal",children:n.jsxs(e,{title:"Kruskal (mst)",children:[n.jsx(e.Tab,{code:On,language:"python"}),n.jsx(e.Tab,{code:Jn,language:"javascript"}),n.jsx(e.Tab,{code:Bn,language:"java"}),n.jsx(e.Tab,{code:Cn,language:"cpp"})]})}),n.jsx("section",{id:"graph-prim",children:n.jsxs(e,{title:"Prim (mst)",children:[n.jsx(e.Tab,{code:In,language:"python"}),n.jsx(e.Tab,{code:Mn,language:"javascript"}),n.jsx(e.Tab,{code:Vn,language:"java"}),n.jsx(e.Tab,{code:Rn,language:"cpp"})]})})]})}function Ur(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Heap"}),n.jsx("section",{id:"heap-find-top-k-elements",children:n.jsxs(e,{title:"find top k elements",children:[n.jsx(e.Tab,{code:Dn,language:"python"}),n.jsx(e.Tab,{code:Gn,language:"javascript"}),n.jsx(e.Tab,{code:Yn,language:"java"}),n.jsx(e.Tab,{code:Fn,language:"cpp"})]})})]})}function Qr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Binary Search"}),n.jsx("section",{id:"binarysearch-binary-search",children:n.jsxs(e,{title:"binary search",children:[n.jsx(e.Tab,{code:Hn,language:"python"}),n.jsx(e.Tab,{code:Kn,language:"javascript"}),n.jsx(e.Tab,{code:En,language:"java"}),n.jsx(e.Tab,{code:Wn,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-duplicate-elements-left-insertion",children:n.jsxs(e,{title:"duplicate elements, left-most insertion point",children:[n.jsx(e.Tab,{code:$n,language:"python"}),n.jsx(e.Tab,{code:qn,language:"javascript"}),n.jsx(e.Tab,{code:Un,language:"java"}),n.jsx(e.Tab,{code:Qn,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-duplicate-elements-right-insertion",children:n.jsxs(e,{title:"duplicate elements, right-most insertion point",children:[n.jsx(e.Tab,{code:Zn,language:"python"}),n.jsx(e.Tab,{code:Xn,language:"javascript"}),n.jsx(e.Tab,{code:ne,language:"java"}),n.jsx(e.Tab,{code:ee,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-greedy-minimum",children:n.jsxs(e,{title:"greedy (minimum)",children:[n.jsx(e.Tab,{code:re,language:"python"}),n.jsx(e.Tab,{code:te,language:"javascript"}),n.jsx(e.Tab,{code:ae,language:"java"}),n.jsx(e.Tab,{code:ie,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-greedy-maximum",children:n.jsxs(e,{title:"greedy (maximum)",children:[n.jsx(e.Tab,{code:se,language:"python"}),n.jsx(e.Tab,{code:oe,language:"javascript"}),n.jsx(e.Tab,{code:le,language:"java"}),n.jsx(e.Tab,{code:de,language:"cpp"})]})})]})}function Zr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Backtracking"}),n.jsx("section",{id:"backtracking-backtracking",children:n.jsxs(e,{title:"backtracking",children:[n.jsx(e.Tab,{code:ce,language:"python"}),n.jsx(e.Tab,{code:ue,language:"javascript"}),n.jsx(e.Tab,{code:ge,language:"java"}),n.jsx(e.Tab,{code:he,language:"cpp"})]})})]})}function Xr(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Dynamic Programming"}),n.jsx("section",{id:"dp-top-down",children:n.jsxs(e,{title:"DP top-down",children:[n.jsx(e.Tab,{code:pe,language:"python"}),n.jsx(e.Tab,{code:xe,language:"javascript"}),n.jsx(e.Tab,{code:je,language:"java"}),n.jsx(e.Tab,{code:me,language:"cpp"})]})}),n.jsx("section",{id:"dp-bottom-up",children:n.jsxs(e,{title:"DP bottom-up",children:[n.jsx(e.Tab,{code:fe,language:"python"}),n.jsx(e.Tab,{code:be,language:"javascript"}),n.jsx(e.Tab,{code:ve,language:"java"}),n.jsx(e.Tab,{code:Te,language:"cpp"})]})}),n.jsx("section",{id:"dp-kadane",children:n.jsxs(e,{title:"Kadane (max-sum subarray)",children:[n.jsx(e.Tab,{code:ye,language:"python"}),n.jsx(e.Tab,{code:Ne,language:"javascript"}),n.jsx(e.Tab,{code:_e,language:"java"}),n.jsx(e.Tab,{code:we,language:"cpp"})]})})]})}function nt(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Bit Manipulation"}),n.jsx("section",{id:"bitmanipulation-test-kth-bit",children:n.jsxs(e,{title:"test kth-bit",children:[n.jsx(e.Tab,{code:Se,language:"python"}),n.jsx(e.Tab,{code:ke,language:"javascript"}),n.jsx(e.Tab,{code:Ae,language:"java"}),n.jsx(e.Tab,{code:Pe,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-set-kth-bit",children:n.jsxs(e,{title:"set kth bit",children:[n.jsx(e.Tab,{code:Le,language:"python"}),n.jsx(e.Tab,{code:ze,language:"javascript"}),n.jsx(e.Tab,{code:Oe,language:"java"}),n.jsx(e.Tab,{code:Je,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-clear-kth-bit",children:n.jsxs(e,{title:"clear kth bit",children:[n.jsx(e.Tab,{code:Be,language:"python"}),n.jsx(e.Tab,{code:Ce,language:"javascript"}),n.jsx(e.Tab,{code:Ie,language:"java"}),n.jsx(e.Tab,{code:Me,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-toggle-kth-bit",children:n.jsxs(e,{title:"toggle kth bit",children:[n.jsx(e.Tab,{code:Ve,language:"python"}),n.jsx(e.Tab,{code:Re,language:"javascript"}),n.jsx(e.Tab,{code:De,language:"java"}),n.jsx(e.Tab,{code:Ge,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-get-rightmost-bit",children:n.jsxs(e,{title:"get rightmost bit",children:[n.jsx(e.Tab,{code:Ye,language:"python"}),n.jsx(e.Tab,{code:Fe,language:"javascript"}),n.jsx(e.Tab,{code:He,language:"java"}),n.jsx(e.Tab,{code:Ke,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-count-set-bits",children:n.jsxs(e,{title:"count set bits",children:[n.jsx(e.Tab,{code:Ee,language:"python"}),n.jsx(e.Tab,{code:We,language:"javascript"}),n.jsx(e.Tab,{code:$e,language:"java"}),n.jsx(e.Tab,{code:qe,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-multiply-power-of-two",children:n.jsxs(e,{title:"multiply by 2^k",children:[n.jsx(e.Tab,{code:Ue,language:"python"}),n.jsx(e.Tab,{code:Qe,language:"javascript"}),n.jsx(e.Tab,{code:Ze,language:"java"}),n.jsx(e.Tab,{code:Xe,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-divide-power-of-two",children:n.jsxs(e,{title:"divide by 2^k",children:[n.jsx(e.Tab,{code:nr,language:"python"}),n.jsx(e.Tab,{code:er,language:"javascript"}),n.jsx(e.Tab,{code:rr,language:"java"}),n.jsx(e.Tab,{code:tr,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-check-power-of-two",children:n.jsxs(e,{title:"check if number is power of 2",children:[n.jsx(e.Tab,{code:ar,language:"python"}),n.jsx(e.Tab,{code:ir,language:"javascript"}),n.jsx(e.Tab,{code:sr,language:"java"}),n.jsx(e.Tab,{code:or,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-swap-variables",children:n.jsxs(e,{title:"swap two variables",children:[n.jsx(e.Tab,{code:lr,language:"python"}),n.jsx(e.Tab,{code:dr,language:"javascript"}),n.jsx(e.Tab,{code:cr,language:"java"}),n.jsx(e.Tab,{code:ur,language:"cpp"})]})})]})}const et=`def fn(matrix: list[list[int]]):
+import{j as n,T as e,a as s,b as o,c as l,d,e as c,f as u,g,h,i as p,k as x,l as j,m,S as f,n as b,o as v,p as T,q as y,r as N,s as S,t as _,P as w,u as k,v as P,w as A,x as L,y as J,z as C,A as z,B as O,C as B,D as M,E as I,F as V,G as D,H as R,I as Y,J as F,K as G,L as K,M as H,N as q,O as W,Q as E,R as $,U,V as Q,W as Z,X,Y as nn,Z as en,_ as rn,$ as tn,a0 as an,a1 as sn,a2 as on,a3 as ln,a4 as dn,a5 as cn,a6 as un,a7 as gn,a8 as hn,a9 as pn,aa as xn,ab as jn,ac as mn,ad as fn,ae as bn,af as vn,ag as Tn,ah as yn,ai as Nn,aj as Sn,ak as _n,al as wn,am as kn,an as Pn,ao as An,ap as Ln,aq as Jn,ar as Cn,as as zn,at as On,au as Bn,av as Mn,aw as In,ax as Vn,ay as Dn,az as Rn,aA as Yn,aB as Fn,aC as Gn,aD as Kn,aE as Hn,aF as qn,aG as Wn,aH as En,aI as $n,aJ as Un,aK as Qn,aL as Zn,aM as Xn,aN as ne,aO as ee,aP as re,aQ as te,aR as ae,aS as ie,aT as se,aU as oe,aV as le,aW as de,aX as ce,aY as ue,aZ as ge,a_ as he,a$ as pe,b0 as xe,b1 as je,b2 as me,b3 as fe,b4 as be,b5 as ve,b6 as Te,b7 as ye,b8 as Ne,b9 as Se,ba as _e,bb as we,bc as ke,bd as Pe,be as Ae,bf as Le,bg as Je,bh as Ce,bi as ze,bj as Oe,bk as Be,bl as Me,bm as Ie,bn as Ve,bo as De,bp as Re,bq as Ye,br as Fe,bs as Ge,bt as Ke,bu as He,bv as qe,bw as We,bx as Ee,by as $e,bz as Ue,bA as Qe,bB as Ze,bC as Xe,bD as nr,bE as er,bF as rr,bG as tr,bH as ar,bI as ir,bJ as sr,bK as or,bL as lr,bM as dr,bN as cr,bO as ur,bP as gr,bQ as hr,bR as pr,bS as xr,bT as jr,bU as mr,bV as fr,bW as br,bX as vr,bY as Tr,bZ as yr,b_ as Nr,b$ as Sr,c0 as _r,c1 as wr,c2 as kr,c3 as Pr,c4 as Ar,c5 as Lr,c6 as Jr,c7 as Cr,c8 as zr,c9 as Or,ca as Br,cb as Mr,cc as Ir,cd as Vr,ce as Dr,cf as Rr,cg as Yr,ch as Fr,ci as Gr,cj as Kr,ck as Hr,cl as qr,cm as Wr,cn as Er,co as $r,cp as Ur,cq as Qr,cr as Zr,cs as Xr,ct as nt,cu as et,cv as rt,cw as tt,cx as at,cy as it,cz as st,cA as ot,cB as lt,cC as dt,cD as ct,cE as ut,cF as gt,cG as ht,cH as pt,cI as xt,cJ as jt,cK as mt,cL as ft,cM as bt,cN as vt,cO as Tt,cP as yt,cQ as Nt,cR as St,cS as _t,cT as wt,cU as kt,cV as Pt,cW as At,cX as Lt,cY as Jt,cZ as Ct,c_ as zt,c$ as Ot,d0 as Bt,d1 as Mt,d2 as It,d3 as Vt,d4 as Dt,d5 as Rt,d6 as Yt,d7 as Ft,d8 as Gt,d9 as Kt,da as Ht,db as qt,dc as Wt,dd as Et,de as $t,df as Ut,dg as Qt,dh as Zt,di as Xt,dj as na}from"./index-EDkgOn4y.js";const ea="_container_1htmy_1",ra="_sectionHeader_1htmy_7",t={container:ea,sectionHeader:ra},ta="_container_18xr7_1",aa="_label_18xr7_13",ia="_tableWrapper_18xr7_21",sa="_dataRow_18xr7_30",oa="_red_18xr7_51",la="_oliveGreen_18xr7_55",da="_green_18xr7_59",ca="_orange_18xr7_63",ua="_yellow_18xr7_67",ga="_gray_18xr7_71",r={container:ta,label:aa,tableWrapper:ia,dataRow:sa,red:oa,oliveGreen:la,green:da,orange:ca,yellow:ua,gray:ga};function ha(){const a={red:"var(--color-red-alpha)",orange:"var(--color-orange-alpha)",yellow:"var(--color-yellow-alpha)",oliveGreen:"var(--color-olive-green-alpha)",green:"var(--color-green-alpha)"};return n.jsx("section",{id:"bigo-chart",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Big-O Complexity Chart"}),n.jsxs("svg",{id:"chart",viewBox:"0 0 800 500",style:{color:"var(--pd-text)"},children:[n.jsx("path",{d:"M50 450 L 50 0 L 800 0 L 800 450 Z",fill:a.red}),n.jsx("path",{d:"M50 450 L 800 0 L 800 450 Z",fill:a.orange}),n.jsx("path",{d:"M50 450 L 800 450 L 800 330 Z",fill:a.yellow}),n.jsx("path",{d:"M50 450 L 800 450 L 800 410 Z",fill:a.oliveGreen}),n.jsx("path",{d:"M50 450 L 800 450 L 800 440 Z",fill:a.green}),n.jsx("path",{d:"M50 0 L 50 450 L 800 450",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("path",{d:"M50 448 L 800 448",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"700",y:"438",fill:"currentColor",children:"O(log n), O(1)"}),n.jsx("path",{d:"M50 450 L 800 400",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"760",y:"390",fill:"currentColor",children:"O(n)"}),n.jsx("path",{d:"M50 450 Q 400 350, 800 150",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"630",y:"190",fill:"currentColor",children:"O(n log n)"}),n.jsx("path",{d:"M50 450 Q 180 380, 250 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"260",y:"30",fill:"currentColor",children:"O(n^2)"}),n.jsx("path",{d:"M50 450 C 100 430, 120 350, 120 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"125",y:"20",fill:"currentColor",children:"O(2^n)"}),n.jsx("path",{d:"M50 450 C 80 450, 80 350, 80 0",fill:"transparent",stroke:"currentColor",strokeWidth:"2"}),n.jsx("text",{x:"80",y:"20",fill:"currentColor",children:"O(n!)"}),n.jsx("text",{className:r.label,x:"0",y:"0",transform:"translate(30 230) rotate(-90)",fill:"currentColor",children:"Operations"}),n.jsx("text",{className:r.label,x:"0",y:"0",transform:"translate(420 470)",fill:"currentColor",children:"Elements"})]})]})})}function pa(){return n.jsx("section",{id:"bigo-data-structure-operations-table",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Data Structure Operations"}),n.jsx("div",{className:r.tableWrapper,children:n.jsx("table",{className:r.table,children:n.jsxs("tbody",{children:[n.jsxs("tr",{children:[n.jsx("th",{children:"Data Structure"}),n.jsx("th",{colSpan:8,children:"Time Complexity"}),n.jsx("th",{children:"Space Complexity"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{colSpan:4,children:"Average"}),n.jsx("th",{colSpan:4,children:"Worst"}),n.jsx("th",{children:"Worst"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{children:"Access"}),n.jsx("th",{children:"Search"}),n.jsx("th",{children:"Insertion"}),n.jsx("th",{children:"Deletion"}),n.jsx("th",{children:"Access"}),n.jsx("th",{children:"Search"}),n.jsx("th",{children:"Insertion"}),n.jsx("th",{children:"Deletion"}),n.jsx("th",{})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Array_data_structure",target:"_blank",children:"Array"})}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Stack_(abstract_data_type)",target:"_blank",children:"Stack"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Queue_(abstract_data_type)",target:"_blank",children:"Queue"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists",target:"_blank",children:"Singly-Linked List"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Doubly_linked_list",target:"_blank",children:"Doubly-Linked List"})}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.yellow,children:"Θ(n)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.green,children:"O(1)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Skip_list",target:"_blank",children:"Skip List"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Hash_table",target:"_blank",children:"Hash Table"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.green,children:"Θ(1)"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Binary_search_tree",target:"_blank",children:"Binary Search Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Cartesian_tree",target:"_blank",children:"Cartesian Tree"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/B_tree",target:"_blank",children:"B-Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Red-black_tree",target:"_blank",children:"Red-Black Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Splay_tree",target:"_blank",children:"Splay Tree"})}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.gray,children:"N/A"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/AVL_tree",target:"_blank",children:"AVL Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/K-d_tree",target:"_blank",children:"KD Tree"})}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.oliveGreen,children:"Θ(log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]})]})})})]})})}function xa(){return n.jsx("section",{id:"bigo-sorting-algorithms-table",children:n.jsxs("div",{className:r.container,children:[n.jsx("h3",{children:"Array Sorting Algorithms"}),n.jsx("div",{className:r.tableWrapper,children:n.jsx("table",{children:n.jsxs("tbody",{children:[n.jsxs("tr",{children:[n.jsx("th",{children:"Algorithm"}),n.jsx("th",{colSpan:3,children:"Time Complexity"}),n.jsx("th",{children:"Space Complexity"})]}),n.jsxs("tr",{children:[n.jsx("th",{}),n.jsx("th",{children:"Best"}),n.jsx("th",{children:"Average"}),n.jsx("th",{children:"Worst"}),n.jsx("th",{children:"Worst"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Quicksort",target:"_blank",children:"Quicksort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.oliveGreen,children:"O(log(n))"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Merge_sort",target:"_blank",children:"Mergesort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Timsort",target:"_blank",children:"Timsort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Heapsort",target:"_blank",children:"Heapsort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Bubble_sort",target:"_blank",children:"Bubble Sort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Insertion_sort",target:"_blank",children:"Insertion Sort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Selection_sort",target:"_blank",children:"Selection Sort"})}),n.jsx("td",{className:r.red,children:"Ω(n^2)"}),n.jsx("td",{className:r.red,children:"Θ(n^2)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Tree_sort",target:"_blank",children:"Tree Sort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Shellsort",target:"_blank",children:"Shell Sort"})}),n.jsx("td",{className:r.orange,children:"Ω(n log(n))"}),n.jsx("td",{className:r.red,children:"Θ(n(log(n))^2)"}),n.jsx("td",{className:r.red,children:"O(n(log(n))^2)"}),n.jsx("td",{className:r.green,children:"O(1)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Bucket_sort",target:"_blank",children:"Bucket Sort"})}),n.jsx("td",{className:r.green,children:"Ω(n+k)"}),n.jsx("td",{className:r.green,children:"Θ(n+k)"}),n.jsx("td",{className:r.red,children:"O(n^2)"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"http://en.wikipedia.org/wiki/Radix_sort",target:"_blank",children:"Radix Sort"})}),n.jsx("td",{className:r.green,children:"Ω(nk)"}),n.jsx("td",{className:r.green,children:"Θ(nk)"}),n.jsx("td",{className:r.green,children:"O(nk)"}),n.jsx("td",{className:r.yellow,children:"O(n+k)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Counting_sort",children:"Counting Sort"})}),n.jsx("td",{className:r.green,children:"Ω(n+k)"}),n.jsx("td",{className:r.green,children:"Θ(n+k)"}),n.jsx("td",{className:r.green,children:"O(n+k)"}),n.jsx("td",{className:r.yellow,children:"O(k)"})]}),n.jsxs("tr",{className:r.dataRow,children:[n.jsx("td",{children:n.jsx("a",{href:"https://en.wikipedia.org/wiki/Cubesort",target:"_blank",children:"Cubesort"})}),n.jsx("td",{className:r.yellow,children:"Ω(n)"}),n.jsx("td",{className:r.orange,children:"Θ(n log(n))"}),n.jsx("td",{className:r.orange,children:"O(n log(n))"}),n.jsx("td",{className:r.yellow,children:"O(n)"})]})]})})})]})})}function ja(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Big O"}),n.jsx(ha,{}),n.jsx(pa,{}),n.jsx(xa,{})]})}function ma(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Array"}),n.jsx("section",{id:"array-two-pointers-one-input",children:n.jsxs(e,{title:"two pointers: one input, opposite ends",children:[n.jsx(e.Tab,{code:s,language:"python"}),n.jsx(e.Tab,{code:o,language:"javascript"}),n.jsx(e.Tab,{code:l,language:"java"}),n.jsx(e.Tab,{code:d,language:"cpp"})]})}),n.jsx("section",{id:"array-two-pointers-two-inputs",children:n.jsxs(e,{title:"two pointers: two inputs, exhaust both",children:[n.jsx(e.Tab,{code:c,language:"python"}),n.jsx(e.Tab,{code:u,language:"javascript"}),n.jsx(e.Tab,{code:g,language:"java"}),n.jsx(e.Tab,{code:h,language:"cpp"})]})}),n.jsx("section",{id:"array-two-pointers-fast-slow-inplace",children:n.jsxs(e,{title:"two pointers: read/write in place",children:[n.jsx(e.Tab,{code:p,language:"python"}),n.jsx(e.Tab,{code:x,language:"javascript"}),n.jsx(e.Tab,{code:j,language:"java"}),n.jsx(e.Tab,{code:m,language:"cpp"})]})}),n.jsx("section",{id:"array-sliding-window",children:n.jsxs(e,{title:"sliding window",children:[n.jsx(e.Tab,{code:f,language:"python"}),n.jsx(e.Tab,{code:b,language:"javascript"}),n.jsx(e.Tab,{code:v,language:"java"}),n.jsx(e.Tab,{code:T,language:"cpp"})]})}),n.jsx("section",{id:"array-sliding-window-exactly-k",children:n.jsxs(e,{title:"sliding window: exactly K",children:[n.jsx(e.Tab,{code:y,language:"python"}),n.jsx(e.Tab,{code:N,language:"javascript"}),n.jsx(e.Tab,{code:S,language:"java"}),n.jsx(e.Tab,{code:_,language:"cpp"})]})}),n.jsx("section",{id:"array-prefix-sum",children:n.jsxs(e,{title:"prefix sum",children:[n.jsx(e.Tab,{code:w,language:"python"}),n.jsx(e.Tab,{code:k,language:"javascript"}),n.jsx(e.Tab,{code:P,language:"java"}),n.jsx(e.Tab,{code:A,language:"cpp"})]})}),n.jsx("section",{id:"array-string-building",children:n.jsxs(e,{title:"efficient string building",children:[n.jsx(e.Tab,{code:L,language:"python"}),n.jsx(e.Tab,{code:J,language:"javascript"}),n.jsx(e.Tab,{code:C,language:"java"}),n.jsx(e.Tab,{code:z,language:"cpp"})]})}),n.jsx("section",{id:"array-sort-first",children:n.jsxs(e,{title:"sort first, then scan (intervals)",children:[n.jsx(e.Tab,{code:O,language:"python"}),n.jsx(e.Tab,{code:B,language:"javascript"}),n.jsx(e.Tab,{code:M,language:"java"}),n.jsx(e.Tab,{code:I,language:"cpp"})]})})]})}function fa(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Hash Map"}),n.jsx("section",{id:"hashmap-find-number-of-subarrays",children:n.jsxs(e,{title:"find number of subarrays that fit an exact criteria",children:[n.jsx(e.Tab,{code:V,language:"python"}),n.jsx(e.Tab,{code:D,language:"javascript"}),n.jsx(e.Tab,{code:R,language:"java"}),n.jsx(e.Tab,{code:Y,language:"cpp"})]})}),n.jsx("section",{id:"hashmap-sliding-window",children:n.jsxs(e,{title:"sliding window",children:[n.jsx(e.Tab,{code:F,language:"python"}),n.jsx(e.Tab,{code:G,language:"javascript"}),n.jsx(e.Tab,{code:K,language:"java"}),n.jsx(e.Tab,{code:H,language:"cpp"})]})}),n.jsx("section",{id:"hashmap-frequency",children:n.jsxs(e,{title:"hash map: frequency & complement lookup",children:[n.jsx(e.Tab,{code:q,language:"python"}),n.jsx(e.Tab,{code:W,language:"javascript"}),n.jsx(e.Tab,{code:E,language:"java"}),n.jsx(e.Tab,{code:$,language:"cpp"})]})})]})}function ba(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Linked List"}),n.jsx("section",{id:"linkedlist-fast-and-slow-pointer",children:n.jsxs(e,{title:"fast and slow pointer",children:[n.jsx(e.Tab,{code:U,language:"python"}),n.jsx(e.Tab,{code:Q,language:"javascript"}),n.jsx(e.Tab,{code:Z,language:"java"}),n.jsx(e.Tab,{code:X,language:"cpp"})]})}),n.jsx("section",{id:"linkedlist-reverse",children:n.jsxs(e,{title:"reverse linked list",children:[n.jsx(e.Tab,{code:nn,language:"python"}),n.jsx(e.Tab,{code:en,language:"javascript"}),n.jsx(e.Tab,{code:rn,language:"java"}),n.jsx(e.Tab,{code:tn,language:"cpp"})]})}),n.jsx("section",{id:"linkedlist-merge-sorted",children:n.jsxs(e,{title:"merge two sorted lists",children:[n.jsx(e.Tab,{code:an,language:"python"}),n.jsx(e.Tab,{code:sn,language:"javascript"}),n.jsx(e.Tab,{code:on,language:"java"}),n.jsx(e.Tab,{code:ln,language:"cpp"})]})}),n.jsx("section",{id:"linkedlist-split-reverse-merge",children:n.jsxs(e,{title:"split, reverse second half, merge",children:[n.jsx(e.Tab,{code:dn,language:"python"}),n.jsx(e.Tab,{code:cn,language:"javascript"}),n.jsx(e.Tab,{code:un,language:"java"}),n.jsx(e.Tab,{code:gn,language:"cpp"})]})})]})}function va(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Stack"}),n.jsx("section",{id:"stack-matching",children:n.jsxs(e,{title:"stack: matching and saved state",children:[n.jsx(e.Tab,{code:hn,language:"python"}),n.jsx(e.Tab,{code:pn,language:"javascript"}),n.jsx(e.Tab,{code:xn,language:"java"}),n.jsx(e.Tab,{code:jn,language:"cpp"})]})}),n.jsx("section",{id:"stack-monotonic-increasing",children:n.jsxs(e,{title:"monotonic increasing stack",children:[n.jsx(e.Tab,{code:mn,language:"python"}),n.jsx(e.Tab,{code:fn,language:"javascript"}),n.jsx(e.Tab,{code:bn,language:"java"}),n.jsx(e.Tab,{code:vn,language:"cpp"})]})}),n.jsx("section",{id:"stack-monotonic-decreasing",children:n.jsxs(e,{title:"monotonic decreasing stack",children:[n.jsx(e.Tab,{code:Tn,language:"python"}),n.jsx(e.Tab,{code:yn,language:"javascript"}),n.jsx(e.Tab,{code:Nn,language:"java"}),n.jsx(e.Tab,{code:Sn,language:"cpp"})]})})]})}function Ta(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Queue"}),n.jsx("section",{id:"queue-monotonic-deque",children:n.jsxs(e,{title:"monotonic deque (sliding window max)",children:[n.jsx(e.Tab,{code:_n,language:"python"}),n.jsx(e.Tab,{code:wn,language:"javascript"}),n.jsx(e.Tab,{code:kn,language:"java"}),n.jsx(e.Tab,{code:Pn,language:"cpp"})]})}),n.jsx("section",{id:"queue-design",children:n.jsxs(e,{title:"rolling queue (expire by window)",children:[n.jsx(e.Tab,{code:An,language:"python"}),n.jsx(e.Tab,{code:Ln,language:"javascript"}),n.jsx(e.Tab,{code:Jn,language:"java"}),n.jsx(e.Tab,{code:Cn,language:"cpp"})]})})]})}function ya(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Binary Tree"}),n.jsx("section",{id:"tree-dfs-recursive",children:n.jsxs(e,{title:"DFS (recursive)",children:[n.jsx(e.Tab,{code:zn,language:"python"}),n.jsx(e.Tab,{code:On,language:"javascript"}),n.jsx(e.Tab,{code:Bn,language:"java"}),n.jsx(e.Tab,{code:Mn,language:"cpp"})]})}),n.jsx("section",{id:"tree-dfs-iterative",children:n.jsxs(e,{title:"DFS (iterative)",children:[n.jsx(e.Tab,{code:In,language:"python"}),n.jsx(e.Tab,{code:Vn,language:"javascript"}),n.jsx(e.Tab,{code:Dn,language:"java"}),n.jsx(e.Tab,{code:Rn,language:"cpp"})]})}),n.jsx("section",{id:"tree-bfs",children:n.jsxs(e,{title:"BFS",children:[n.jsx(e.Tab,{code:Yn,language:"python"}),n.jsx(e.Tab,{code:Fn,language:"javascript"}),n.jsx(e.Tab,{code:Gn,language:"java"}),n.jsx(e.Tab,{code:Kn,language:"cpp"})]})}),n.jsx("section",{id:"tree-bst-walk",children:n.jsxs(e,{title:"BST walk (search / insert / LCA)",children:[n.jsx(e.Tab,{code:Hn,language:"python"}),n.jsx(e.Tab,{code:qn,language:"javascript"}),n.jsx(e.Tab,{code:Wn,language:"java"}),n.jsx(e.Tab,{code:En,language:"cpp"})]})})]})}function Na(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Graph"}),n.jsx("section",{id:"graph-dfs-recursive",children:n.jsxs(e,{title:"DFS (recursive)",children:[n.jsx(e.Tab,{code:$n,language:"python"}),n.jsx(e.Tab,{code:Un,language:"javascript"}),n.jsx(e.Tab,{code:Qn,language:"java"}),n.jsx(e.Tab,{code:Zn,language:"cpp"})]})}),n.jsx("section",{id:"graph-dfs-iterative",children:n.jsxs(e,{title:"DFS (iterative)",children:[n.jsx(e.Tab,{code:Xn,language:"python"}),n.jsx(e.Tab,{code:ne,language:"javascript"}),n.jsx(e.Tab,{code:ee,language:"java"}),n.jsx(e.Tab,{code:re,language:"cpp"})]})}),n.jsx("section",{id:"graph-bfs",children:n.jsxs(e,{title:"BFS",children:[n.jsx(e.Tab,{code:te,language:"python"}),n.jsx(e.Tab,{code:ae,language:"javascript"}),n.jsx(e.Tab,{code:ie,language:"java"}),n.jsx(e.Tab,{code:se,language:"cpp"})]})}),n.jsx("section",{id:"graph-multi-source-bfs",children:n.jsxs(e,{title:"Multi-source BFS",children:[n.jsx(e.Tab,{code:oe,language:"python"}),n.jsx(e.Tab,{code:le,language:"javascript"}),n.jsx(e.Tab,{code:de,language:"java"}),n.jsx(e.Tab,{code:ce,language:"cpp"})]})}),n.jsx("section",{id:"graph-dijkstra",children:n.jsxs(e,{title:"Dijkstra (shortest path)",children:[n.jsx(e.Tab,{code:ue,language:"python"}),n.jsx(e.Tab,{code:ge,language:"javascript"}),n.jsx(e.Tab,{code:he,language:"java"}),n.jsx(e.Tab,{code:pe,language:"cpp"})]})}),n.jsx("section",{id:"graph-bellman-ford",children:n.jsxs(e,{title:"Bellman-Ford (shortest path)",children:[n.jsx(e.Tab,{code:xe,language:"python"}),n.jsx(e.Tab,{code:je,language:"javascript"}),n.jsx(e.Tab,{code:me,language:"java"}),n.jsx(e.Tab,{code:fe,language:"cpp"})]})}),n.jsx("section",{id:"graph-kahn",children:n.jsxs(e,{title:"Kahn (topological sort)",children:[n.jsx(e.Tab,{code:be,language:"python"}),n.jsx(e.Tab,{code:ve,language:"javascript"}),n.jsx(e.Tab,{code:Te,language:"java"}),n.jsx(e.Tab,{code:ye,language:"cpp"})]})}),n.jsx("section",{id:"graph-kruskal",children:n.jsxs(e,{title:"Kruskal (mst)",children:[n.jsx(e.Tab,{code:Ne,language:"python"}),n.jsx(e.Tab,{code:Se,language:"javascript"}),n.jsx(e.Tab,{code:_e,language:"java"}),n.jsx(e.Tab,{code:we,language:"cpp"})]})}),n.jsx("section",{id:"graph-prim",children:n.jsxs(e,{title:"Prim (mst)",children:[n.jsx(e.Tab,{code:ke,language:"python"}),n.jsx(e.Tab,{code:Pe,language:"javascript"}),n.jsx(e.Tab,{code:Ae,language:"java"}),n.jsx(e.Tab,{code:Le,language:"cpp"})]})})]})}function Sa(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Heap"}),n.jsx("section",{id:"heap-find-top-k-elements",children:n.jsxs(e,{title:"find top k elements",children:[n.jsx(e.Tab,{code:Je,language:"python"}),n.jsx(e.Tab,{code:Ce,language:"javascript"}),n.jsx(e.Tab,{code:ze,language:"java"}),n.jsx(e.Tab,{code:Oe,language:"cpp"})]})}),n.jsx("section",{id:"heap-merge-k",children:n.jsxs(e,{title:"merge K sorted lists",children:[n.jsx(e.Tab,{code:Be,language:"python"}),n.jsx(e.Tab,{code:Me,language:"javascript"}),n.jsx(e.Tab,{code:Ie,language:"java"}),n.jsx(e.Tab,{code:Ve,language:"cpp"})]})}),n.jsx("section",{id:"heap-two-heaps",children:n.jsxs(e,{title:"two heaps (running median)",children:[n.jsx(e.Tab,{code:De,language:"python"}),n.jsx(e.Tab,{code:Re,language:"javascript"}),n.jsx(e.Tab,{code:Ye,language:"java"}),n.jsx(e.Tab,{code:Fe,language:"cpp"})]})})]})}function _a(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Binary Search"}),n.jsx("section",{id:"binarysearch-binary-search",children:n.jsxs(e,{title:"binary search",children:[n.jsx(e.Tab,{code:Ge,language:"python"}),n.jsx(e.Tab,{code:Ke,language:"javascript"}),n.jsx(e.Tab,{code:He,language:"java"}),n.jsx(e.Tab,{code:qe,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-duplicate-elements-left-insertion",children:n.jsxs(e,{title:"duplicate elements, left-most insertion point",children:[n.jsx(e.Tab,{code:We,language:"python"}),n.jsx(e.Tab,{code:Ee,language:"javascript"}),n.jsx(e.Tab,{code:$e,language:"java"}),n.jsx(e.Tab,{code:Ue,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-duplicate-elements-right-insertion",children:n.jsxs(e,{title:"duplicate elements, right-most insertion point",children:[n.jsx(e.Tab,{code:Qe,language:"python"}),n.jsx(e.Tab,{code:Ze,language:"javascript"}),n.jsx(e.Tab,{code:Xe,language:"java"}),n.jsx(e.Tab,{code:nr,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-greedy-minimum",children:n.jsxs(e,{title:"greedy (minimum)",children:[n.jsx(e.Tab,{code:er,language:"python"}),n.jsx(e.Tab,{code:rr,language:"javascript"}),n.jsx(e.Tab,{code:tr,language:"java"}),n.jsx(e.Tab,{code:ar,language:"cpp"})]})}),n.jsx("section",{id:"binarysearch-greedy-maximum",children:n.jsxs(e,{title:"greedy (maximum)",children:[n.jsx(e.Tab,{code:ir,language:"python"}),n.jsx(e.Tab,{code:sr,language:"javascript"}),n.jsx(e.Tab,{code:or,language:"java"}),n.jsx(e.Tab,{code:lr,language:"cpp"})]})})]})}function wa(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Backtracking"}),n.jsx("section",{id:"backtracking-backtracking",children:n.jsxs(e,{title:"backtracking",children:[n.jsx(e.Tab,{code:dr,language:"python"}),n.jsx(e.Tab,{code:cr,language:"javascript"}),n.jsx(e.Tab,{code:ur,language:"java"}),n.jsx(e.Tab,{code:gr,language:"cpp"})]})}),n.jsx("section",{id:"backtracking-pruning",children:n.jsxs(e,{title:"backtracking with pruning",children:[n.jsx(e.Tab,{code:hr,language:"python"}),n.jsx(e.Tab,{code:pr,language:"javascript"}),n.jsx(e.Tab,{code:xr,language:"java"}),n.jsx(e.Tab,{code:jr,language:"cpp"})]})})]})}const ka="_container_1mepn_1",Pa="_tableWrapper_1mepn_9",Aa="_table_1mepn_9",i={container:ka,tableWrapper:Pa,table:Aa};function La(){return n.jsx("section",{id:"dp-1d-variants",children:n.jsxs("div",{className:i.container,children:[n.jsx("h3",{children:"1D DP Variants"}),n.jsx("div",{className:i.tableWrapper,children:n.jsxs("table",{className:i.table,children:[n.jsx("thead",{children:n.jsxs("tr",{children:[n.jsx("th",{children:"1D DP Variant"}),n.jsx("th",{children:"Top-Down (Memoization)"}),n.jsx("th",{children:"Bottom-Up (Tabulation)"}),n.jsx("th",{children:"Practical Trade-Off"}),n.jsx("th",{children:"Examples"})]})}),n.jsxs("tbody",{children:[n.jsxs("tr",{children:[n.jsxs("td",{children:[n.jsx("strong",{children:"Input Index"})," (",n.jsx("code",{children:"dp[i]"}),")"]}),n.jsxs("td",{children:[n.jsx("code",{children:"solve(i)"})," looks at fixed offsets (",n.jsx("code",{children:"i-1"}),", ",n.jsx("code",{children:"i+1"}),") or all earlier ",n.jsx("code",{children:"j < i"}),"."]}),n.jsxs("td",{children:[n.jsx("code",{children:"for i in 0..n:"})," fills left-to-right (or right-to-left)."]}),n.jsxs("td",{children:[n.jsx("strong",{children:"Bottom-up"})," is usually preferred: nearly every index is visited anyway, and fixed-offset recurrences compress to ",n.jsx("code",{children:"O(1)"})," space."]}),n.jsx("td",{children:"House Robber, LIS, Word Break, Decode Ways"})]}),n.jsxs("tr",{children:[n.jsxs("td",{children:[n.jsx("strong",{children:"Value / Capacity"})," (",n.jsx("code",{children:"dp[w]"}),")"]}),n.jsxs("td",{children:["Unbounded: ",n.jsx("code",{children:"solve(rem)"})," tries each item. 0/1 needs 2D ",n.jsx("code",{children:"solve(i, rem)"}),"."]}),n.jsxs("td",{children:["Loop items outer & ",n.jsx("code",{children:"w"})," ",n.jsx("strong",{children:"forward"})," (unbounded combinations) or ",n.jsx("strong",{children:"backward"})," (0/1). Loop ",n.jsx("code",{children:"w"})," outer for permutations."]}),n.jsxs("td",{children:[n.jsx("strong",{children:"Top-down"})," skips unreachable values (e.g. coins ",n.jsx("code",{children:"[2, 4]"})," skip odd totals). ",n.jsx("strong",{children:"Bottom-up"})," compresses 0/1 knapsack from ",n.jsx("code",{children:"O(n·W)"})," to ",n.jsx("code",{children:"O(W)"})," space."]}),n.jsx("td",{children:"Coin Change, 0/1 Knapsack, Combination Sum IV"})]}),n.jsxs("tr",{children:[n.jsxs("td",{children:[n.jsx("strong",{children:"Subproblem Size"})," (",n.jsx("code",{children:"dp[n]"}),")"]}),n.jsxs("td",{children:[n.jsx("code",{children:"solve(n)"})," splits size ",n.jsx("code",{children:"n"})," into smaller sizes (e.g. ",n.jsx("code",{children:"k"})," and ",n.jsx("code",{children:"n-k-1"}),")."]}),n.jsxs("td",{children:[n.jsx("code",{children:"for size in 1..n:"})," builds smaller sizes before larger ones."]}),n.jsxs("td",{children:[n.jsx("strong",{children:"Top-down"})," is easier first when splits are irregular or sparse. ",n.jsxs("em",{children:["(If subarray endpoints matter, use 2D interval DP ",n.jsx("code",{children:"dp[l][r]"}),".)"]})]}),n.jsx("td",{children:"Unique BSTs (Catalan), Integer Break"})]})]})]})})]})})}function Ja(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Dynamic Programming"}),n.jsx(La,{}),n.jsx("section",{id:"dp-top-down",children:n.jsxs(e,{title:"DP top-down",children:[n.jsx(e.Tab,{code:mr,language:"python"}),n.jsx(e.Tab,{code:fr,language:"javascript"}),n.jsx(e.Tab,{code:br,language:"java"}),n.jsx(e.Tab,{code:vr,language:"cpp"})]})}),n.jsx("section",{id:"dp-bottom-up",children:n.jsxs(e,{title:"DP bottom-up",children:[n.jsx(e.Tab,{code:Tr,language:"python"}),n.jsx(e.Tab,{code:yr,language:"javascript"}),n.jsx(e.Tab,{code:Nr,language:"java"}),n.jsx(e.Tab,{code:Sr,language:"cpp"})]})}),n.jsx("section",{id:"dp-kadane",children:n.jsxs(e,{title:"Kadane (max-sum subarray)",children:[n.jsx(e.Tab,{code:_r,language:"python"}),n.jsx(e.Tab,{code:wr,language:"javascript"}),n.jsx(e.Tab,{code:kr,language:"java"}),n.jsx(e.Tab,{code:Pr,language:"cpp"})]})}),n.jsx("section",{id:"dp-unbounded-knapsack",children:n.jsxs(e,{title:"unbounded knapsack",children:[n.jsx(e.Tab,{code:Ar,language:"python"}),n.jsx(e.Tab,{code:Lr,language:"javascript"}),n.jsx(e.Tab,{code:Jr,language:"java"}),n.jsx(e.Tab,{code:Cr,language:"cpp"})]})}),n.jsx("section",{id:"dp-01-knapsack",children:n.jsxs(e,{title:"0/1 knapsack",children:[n.jsx(e.Tab,{code:zr,language:"python"}),n.jsx(e.Tab,{code:Or,language:"javascript"}),n.jsx(e.Tab,{code:Br,language:"java"}),n.jsx(e.Tab,{code:Mr,language:"cpp"})]})}),n.jsx("section",{id:"dp-sequence-1d",children:n.jsxs(e,{title:"1D sequence DP (LIS)",children:[n.jsx(e.Tab,{code:Ir,language:"python"}),n.jsx(e.Tab,{code:Vr,language:"javascript"}),n.jsx(e.Tab,{code:Dr,language:"java"}),n.jsx(e.Tab,{code:Rr,language:"cpp"})]})}),n.jsx("section",{id:"dp-sequence-2d",children:n.jsxs(e,{title:"2D two-sequence DP (LCS)",children:[n.jsx(e.Tab,{code:Yr,language:"python"}),n.jsx(e.Tab,{code:Fr,language:"javascript"}),n.jsx(e.Tab,{code:Gr,language:"java"}),n.jsx(e.Tab,{code:Kr,language:"cpp"})]})})]})}function Ca(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Greedy"}),n.jsx("section",{id:"greedy",children:n.jsxs(e,{title:"greedy (single-pass exchange)",children:[n.jsx(e.Tab,{code:Hr,language:"python"}),n.jsx(e.Tab,{code:qr,language:"javascript"}),n.jsx(e.Tab,{code:Wr,language:"java"}),n.jsx(e.Tab,{code:Er,language:"cpp"})]})})]})}function za(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Bit Manipulation"}),n.jsx("section",{id:"bitmanipulation-test-kth-bit",children:n.jsxs(e,{title:"test kth-bit",children:[n.jsx(e.Tab,{code:$r,language:"python"}),n.jsx(e.Tab,{code:Ur,language:"javascript"}),n.jsx(e.Tab,{code:Qr,language:"java"}),n.jsx(e.Tab,{code:Zr,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-set-kth-bit",children:n.jsxs(e,{title:"set kth bit",children:[n.jsx(e.Tab,{code:Xr,language:"python"}),n.jsx(e.Tab,{code:nt,language:"javascript"}),n.jsx(e.Tab,{code:et,language:"java"}),n.jsx(e.Tab,{code:rt,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-clear-kth-bit",children:n.jsxs(e,{title:"clear kth bit",children:[n.jsx(e.Tab,{code:tt,language:"python"}),n.jsx(e.Tab,{code:at,language:"javascript"}),n.jsx(e.Tab,{code:it,language:"java"}),n.jsx(e.Tab,{code:st,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-toggle-kth-bit",children:n.jsxs(e,{title:"toggle kth bit",children:[n.jsx(e.Tab,{code:ot,language:"python"}),n.jsx(e.Tab,{code:lt,language:"javascript"}),n.jsx(e.Tab,{code:dt,language:"java"}),n.jsx(e.Tab,{code:ct,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-get-rightmost-bit",children:n.jsxs(e,{title:"get rightmost bit",children:[n.jsx(e.Tab,{code:ut,language:"python"}),n.jsx(e.Tab,{code:gt,language:"javascript"}),n.jsx(e.Tab,{code:ht,language:"java"}),n.jsx(e.Tab,{code:pt,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-count-set-bits",children:n.jsxs(e,{title:"count set bits",children:[n.jsx(e.Tab,{code:xt,language:"python"}),n.jsx(e.Tab,{code:jt,language:"javascript"}),n.jsx(e.Tab,{code:mt,language:"java"}),n.jsx(e.Tab,{code:ft,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-multiply-power-of-two",children:n.jsxs(e,{title:"multiply by 2^k",children:[n.jsx(e.Tab,{code:bt,language:"python"}),n.jsx(e.Tab,{code:vt,language:"javascript"}),n.jsx(e.Tab,{code:Tt,language:"java"}),n.jsx(e.Tab,{code:yt,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-divide-power-of-two",children:n.jsxs(e,{title:"divide by 2^k",children:[n.jsx(e.Tab,{code:Nt,language:"python"}),n.jsx(e.Tab,{code:St,language:"javascript"}),n.jsx(e.Tab,{code:_t,language:"java"}),n.jsx(e.Tab,{code:wt,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-check-power-of-two",children:n.jsxs(e,{title:"check if number is power of 2",children:[n.jsx(e.Tab,{code:kt,language:"python"}),n.jsx(e.Tab,{code:Pt,language:"javascript"}),n.jsx(e.Tab,{code:At,language:"java"}),n.jsx(e.Tab,{code:Lt,language:"cpp"})]})}),n.jsx("section",{id:"bitmanipulation-swap-variables",children:n.jsxs(e,{title:"swap two variables",children:[n.jsx(e.Tab,{code:Jt,language:"python"}),n.jsx(e.Tab,{code:Ct,language:"javascript"}),n.jsx(e.Tab,{code:zt,language:"java"}),n.jsx(e.Tab,{code:Ot,language:"cpp"})]})})]})}const Oa=`def fn(matrix: list[list[int]]):
     r = len(matrix)
     c = len(matrix[0])
 
     create_matrix = [[0 for _ in range(c)] for _ in range(r)]
     copy_matrix = [row[:] for row in matrix]
-`,rt=`def fn(matrix: list[list[int]]):
+`,Ba=`def fn(matrix: list[list[int]]):
     r = len(matrix)
     c = len(matrix[0])
 
     main_diagonal = [matrix[i][i] for i in range(min(r, c))]
     anti_diagonal = [matrix[i][~i] for i in range(min(r, c))]
-`,tt=`def fn(matrix: list[list[int]]):
+`,Ma=`def fn(matrix: list[list[int]]):
     r = len(matrix)
     c = len(matrix[0])
 
@@ -18,21 +18,21 @@ import{j as n,T as e,a as i,b as s,c as o,d as l,e as d,f as c,g as u,h as g,S a
     transpose = [list(row) for row in transpose_tuple]
     rotate_left = transpose[::-1]
     rotate_right = [row[::-1] for row in transpose]
-`,at=`const fn = (matrix) => {
+`,Ia=`const fn = (matrix) => {
     const r = matrix.length;
     const c = matrix[0].length;
 
     const createMatrix = Array.from({ length: r }, () => Array(c).fill(0))
     const copyMatrix = matrix.map(row => [...row])
 }
-`,it=`const fn = (matrix) => {
+`,Va=`const fn = (matrix) => {
     const r = matrix.length
     const c = matrix[0].length
 
     const mainDiagonal = Array.from({ length: Math.min(r, c) }, (_, i) => matrix[i][i])
     const antiDiagonal = Array.from({ length: Math.min(r, c) }, (_, i) => matrix[i][~i])
 }
-`,st=`const fn = (matrix) => {
+`,Da=`const fn = (matrix) => {
     const r = matrix.length
     const c = matrix[0].length
 
@@ -41,7 +41,7 @@ import{j as n,T as e,a as i,b as s,c as o,d as l,e as d,f as c,g as u,h as g,S a
     const rotateLeft = transpose.reverse()
     const rotateRight = transpose.map(row => row.reverse())
 }
-`,ot=`import java.util.ArrayList;
+`,Ra=`import java.util.ArrayList;
 import java.util.List;
 
 
@@ -65,7 +65,7 @@ public void fn(List<List<Integer>> matrix) {
         copyMatrix.add(new ArrayList<>(row));
     }
 }
-`,lt=`import java.util.ArrayList;
+`,Ya=`import java.util.ArrayList;
 import java.util.List;
 
 
@@ -83,7 +83,7 @@ public void fn(List<List<Integer>> matrix) {
         antiDiagonal.add(matrix.get(i).get(c - 1 - i));
     }
 }
-`,dt=`import java.util.ArrayList;
+`,Fa=`import java.util.ArrayList;
 import java.util.List;
 
 
@@ -118,7 +118,7 @@ public static void fn(List<List<Integer>> matrix) {
         rotateRight.add(newRow);
     }
 }
-`,ct=`#include <vector>
+`,Ga=`#include <vector>
 
 using namespace std;
 
@@ -130,7 +130,7 @@ void fn(vector<vector<int>>& matrix) {
     vector<vector<int>> create_matrix(r, vector<int>(c, 0));
     vector<vector<int>> copy_matrix(matrix);
 }
-`,ut=`#include <vector>
+`,Ka=`#include <vector>
 
 using namespace std;
 
@@ -147,7 +147,7 @@ void fn(vector<vector<int>>& matrix) {
         anti_diagonal.push_back(matrix[i][c - i - 1]);
     }
 }
-`,gt=`#include <vector>
+`,Ha=`#include <vector>
 
 using namespace std;
 
@@ -177,7 +177,7 @@ void fn(vector<vector<int>>& matrix) {
         }
     }
 }
-`;function ht(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Matrix"}),n.jsx("section",{id:"matrix-create-copy",children:n.jsxs(e,{title:"create / copy",children:[n.jsx(e.Tab,{code:et,language:"python"}),n.jsx(e.Tab,{code:at,language:"javascript"}),n.jsx(e.Tab,{code:ot,language:"java"}),n.jsx(e.Tab,{code:ct,language:"cpp"})]})}),n.jsx("section",{id:"matrix-diagonals",children:n.jsxs(e,{title:"diagonals / anti-diagonals",children:[n.jsx(e.Tab,{code:rt,language:"python"}),n.jsx(e.Tab,{code:it,language:"javascript"}),n.jsx(e.Tab,{code:lt,language:"java"}),n.jsx(e.Tab,{code:ut,language:"cpp"})]})}),n.jsx("section",{id:"matrix-rotate-transpose",children:n.jsxs(e,{title:"rotate / transpose",children:[n.jsx(e.Tab,{code:tt,language:"python"}),n.jsx(e.Tab,{code:st,language:"javascript"}),n.jsx(e.Tab,{code:dt,language:"java"}),n.jsx(e.Tab,{code:gt,language:"cpp"})]})})]})}const pt=`from typing import Any
+`;function qa(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Matrix"}),n.jsx("section",{id:"matrix-create-copy",children:n.jsxs(e,{title:"create / copy",children:[n.jsx(e.Tab,{code:Oa,language:"python"}),n.jsx(e.Tab,{code:Ia,language:"javascript"}),n.jsx(e.Tab,{code:Ra,language:"java"}),n.jsx(e.Tab,{code:Ga,language:"cpp"})]})}),n.jsx("section",{id:"matrix-diagonals",children:n.jsxs(e,{title:"diagonals / anti-diagonals",children:[n.jsx(e.Tab,{code:Ba,language:"python"}),n.jsx(e.Tab,{code:Va,language:"javascript"}),n.jsx(e.Tab,{code:Ya,language:"java"}),n.jsx(e.Tab,{code:Ka,language:"cpp"})]})}),n.jsx("section",{id:"matrix-rotate-transpose",children:n.jsxs(e,{title:"rotate / transpose",children:[n.jsx(e.Tab,{code:Ma,language:"python"}),n.jsx(e.Tab,{code:Da,language:"javascript"}),n.jsx(e.Tab,{code:Fa,language:"java"}),n.jsx(e.Tab,{code:Ha,language:"cpp"})]})})]})}const Wa=`from typing import Any
 
 
 class Array:
@@ -196,7 +196,7 @@ class Array:
 
     def __repr__(self) -> str:
         return repr(self.data)
-`,xt=`from typing import Any
+`,Ea=`from typing import Any
 
 
 class TreeNode:
@@ -242,7 +242,7 @@ class BinaryTree:
         result += self._print_tree(node.left, prefix + ('    ' if is_left else '│   '), True)
 
         return result
-`,jt=`from typing import Any
+`,$a=`from typing import Any
 
 
 class TreeNode:
@@ -287,7 +287,7 @@ class BinarySearchTree:
         result += self._print_tree(node.left, prefix + ('    ' if is_left else '│   '), True)
 
         return result
-`,mt=`from typing import Any
+`,Ua=`from typing import Any
 
 
 class ListNode:
@@ -358,7 +358,7 @@ class LinkedList:
             node = node.next
 
         return ' -> '.join(nodes) + ' -> None'
-`,ft=`from typing import Any
+`,Qa=`from typing import Any
 
 
 class ListNode:
@@ -434,7 +434,7 @@ class DoublyLinkedList:
             curr = curr.next
 
         return ' <-> '.join(nodes) + ' <-> None'
-`,bt=`class Graph:
+`,Za=`class Graph:
     def __init__(self) -> None:
         self.graph = {}
 
@@ -458,7 +458,7 @@ class DoublyLinkedList:
             output += f'{vertex} - {' - '.join(neighbors)}\\n'
 
         return output
-`,vt=`class Array {
+`,Xa=`class Array {
     constructor(size) {
         this.size = size
         this.data = new Array(size).fill(null)
@@ -480,7 +480,7 @@ class DoublyLinkedList:
         return this.data.toString()
     }
 }
-`,Tt=`class TreeNode {
+`,ni=`class TreeNode {
     constructor(data) {
         this.data = data
         this.left = null
@@ -534,7 +534,7 @@ class BinaryTree {
         return result
     }
 }
-`,yt=`class TreeNode {
+`,ei=`class TreeNode {
     constructor(data) {
         this.data = data
         this.left = null
@@ -588,7 +588,7 @@ class BinarySearchTree {
         return result
     }
 }
-`,Nt=`class ListNode {
+`,ri=`class ListNode {
     constructor(data) {
         this.data = data
         this.next = null
@@ -672,7 +672,7 @@ class LinkedList {
         return nodes.join(' -> ') + ' -> None'
     }
 }
-`,_t=`class ListNode {
+`,ti=`class ListNode {
     constructor(data) {
         this.data = data
         this.prev = null
@@ -763,7 +763,7 @@ class DoublyLinkedList {
         return nodes.join(' <-> ') + ' <-> None'
     }
 }
-`,wt=`class Graph {
+`,ai=`class Graph {
     constructor() {
         this.graph = {}
     }
@@ -795,7 +795,7 @@ class DoublyLinkedList {
         return output
     }
 }
-`,St=`public class Array<T> {
+`,ii=`public class Array<T> {
     private int size;
     private T[] data;
 
@@ -838,7 +838,7 @@ class DoublyLinkedList {
         return sb.toString();
     }
 }
-`,kt=`public class TreeNode<T> {
+`,si=`public class TreeNode<T> {
     T data;
     TreeNode<T> left;
     TreeNode<T> right;
@@ -895,7 +895,7 @@ public class BinaryTree<T> {
         return sb.toString();
     }
 }
-`,At=`public class TreeNode<T extends Comparable<T>> {
+`,oi=`public class TreeNode<T extends Comparable<T>> {
     T data;
     TreeNode<T> left;
     TreeNode<T> right;
@@ -950,7 +950,7 @@ public class BinarySearchTree<T extends Comparable<T>> {
         return sb.toString();
     }
 }
-`,Pt=`class ListNode {
+`,li=`class ListNode {
     public int data;
     public ListNode next;
 
@@ -1042,7 +1042,7 @@ class LinkedList {
         return result.toString();
     }
 }
-`,Lt=`public class ListNode<T> {
+`,di=`public class ListNode<T> {
     T data;
     ListNode<T> prev;
     ListNode<T> next;
@@ -1144,7 +1144,7 @@ public class DoublyLinkedList<T> {
         return sb.toString();
     }
 }
-`,zt=`import java.util.ArrayList;
+`,ci=`import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1185,7 +1185,7 @@ public class Graph {
         return output.toString();
     }
 }
-`,Ot=`#include <iostream>
+`,ui=`#include <iostream>
 #include <stdexcept>
 
 using namespace std;
@@ -1236,7 +1236,7 @@ public:
         return os;
     }
 };
-`,Jt=`#include <iostream>
+`,gi=`#include <iostream>
 #include <memory>
 #include <string>
 
@@ -1285,7 +1285,7 @@ public:
         return result;
     }
 };
-`,Bt=`#include <iostream>
+`,hi=`#include <iostream>
 #include <memory>
 #include <string>
 
@@ -1338,7 +1338,7 @@ public:
         return result;
     }
 };
-`,Ct=`#include <iostream>
+`,pi=`#include <iostream>
 
 using namespace std;
 
@@ -1440,7 +1440,7 @@ public:
         cout << " -> None" << endl;
     }
 };
-`,It=`#include <iostream>
+`,xi=`#include <iostream>
 #include <memory>
 #include <string>
 
@@ -1549,7 +1549,7 @@ public:
         return result;
     }
 };
-`,Mt=`#include <iostream>
+`,ji=`#include <iostream>
 #include <unordered_map>
 #include <vector>
 #include <string>
@@ -1599,7 +1599,7 @@ public:
         return output;
     }
 };
-`;function Vt(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Data Structures"}),n.jsx("section",{id:"ds-array",children:n.jsxs(e,{title:"array",children:[n.jsx(e.Tab,{code:pt,language:"python"}),n.jsx(e.Tab,{code:vt,language:"javascript"}),n.jsx(e.Tab,{code:St,language:"java"}),n.jsx(e.Tab,{code:Ot,language:"cpp"})]})}),n.jsx("section",{id:"ds-hash-map",children:n.jsxs(e,{title:"hash map",children:[n.jsx(e.Tab,{code:gr,language:"python"}),n.jsx(e.Tab,{code:hr,language:"javascript"}),n.jsx(e.Tab,{code:pr,language:"java"}),n.jsx(e.Tab,{code:xr,language:"cpp"})]})}),n.jsx("section",{id:"ds-linked-list",children:n.jsxs(e,{title:"linked list",children:[n.jsx(e.Tab,{code:mt,language:"python"}),n.jsx(e.Tab,{code:Nt,language:"javascript"}),n.jsx(e.Tab,{code:Pt,language:"java"}),n.jsx(e.Tab,{code:Ct,language:"cpp"})]})}),n.jsx("section",{id:"ds-doubly-linked-list",children:n.jsxs(e,{title:"doubly linked list",children:[n.jsx(e.Tab,{code:ft,language:"python"}),n.jsx(e.Tab,{code:_t,language:"javascript"}),n.jsx(e.Tab,{code:Lt,language:"java"}),n.jsx(e.Tab,{code:It,language:"cpp"})]})}),n.jsx("section",{id:"ds-binary-tree",children:n.jsxs(e,{title:"binary tree",children:[n.jsx(e.Tab,{code:xt,language:"python"}),n.jsx(e.Tab,{code:Tt,language:"javascript"}),n.jsx(e.Tab,{code:kt,language:"java"}),n.jsx(e.Tab,{code:Jt,language:"cpp"})]})}),n.jsx("section",{id:"ds-binary-search-tree",children:n.jsxs(e,{title:"binary search tree",children:[n.jsx(e.Tab,{code:jt,language:"python"}),n.jsx(e.Tab,{code:yt,language:"javascript"}),n.jsx(e.Tab,{code:At,language:"java"}),n.jsx(e.Tab,{code:Bt,language:"cpp"})]})}),n.jsx("section",{id:"ds-graph",children:n.jsxs(e,{title:"graph",children:[n.jsx(e.Tab,{code:bt,language:"python"}),n.jsx(e.Tab,{code:wt,language:"javascript"}),n.jsx(e.Tab,{code:zt,language:"java"}),n.jsx(e.Tab,{code:Mt,language:"cpp"})]})}),n.jsx("section",{id:"ds-union-find",children:n.jsxs(e,{title:"union find",children:[n.jsx(e.Tab,{code:jr,language:"python"}),n.jsx(e.Tab,{code:mr,language:"javascript"}),n.jsx(e.Tab,{code:fr,language:"java"}),n.jsx(e.Tab,{code:br,language:"cpp"})]})}),n.jsx("section",{id:"ds-union-find-optimized",children:n.jsxs(e,{title:"union find optimized",children:[n.jsx(e.Tab,{code:vr,language:"python"}),n.jsx(e.Tab,{code:Tr,language:"javascript"}),n.jsx(e.Tab,{code:yr,language:"java"}),n.jsx(e.Tab,{code:Nr,language:"cpp"})]})}),n.jsx("section",{id:"ds-trie",children:n.jsxs(e,{title:"trie",children:[n.jsx(e.Tab,{code:_r,language:"python"}),n.jsx(e.Tab,{code:wr,language:"javascript"}),n.jsx(e.Tab,{code:Sr,language:"java"}),n.jsx(e.Tab,{code:kr,language:"cpp"})]})})]})}const Rt=`import random
+`;function mi(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Data Structures"}),n.jsx("section",{id:"ds-array",children:n.jsxs(e,{title:"array",children:[n.jsx(e.Tab,{code:Wa,language:"python"}),n.jsx(e.Tab,{code:Xa,language:"javascript"}),n.jsx(e.Tab,{code:ii,language:"java"}),n.jsx(e.Tab,{code:ui,language:"cpp"})]})}),n.jsx("section",{id:"ds-hash-map",children:n.jsxs(e,{title:"hash map",children:[n.jsx(e.Tab,{code:Bt,language:"python"}),n.jsx(e.Tab,{code:Mt,language:"javascript"}),n.jsx(e.Tab,{code:It,language:"java"}),n.jsx(e.Tab,{code:Vt,language:"cpp"})]})}),n.jsx("section",{id:"ds-linked-list",children:n.jsxs(e,{title:"linked list",children:[n.jsx(e.Tab,{code:Ua,language:"python"}),n.jsx(e.Tab,{code:ri,language:"javascript"}),n.jsx(e.Tab,{code:li,language:"java"}),n.jsx(e.Tab,{code:pi,language:"cpp"})]})}),n.jsx("section",{id:"ds-doubly-linked-list",children:n.jsxs(e,{title:"doubly linked list",children:[n.jsx(e.Tab,{code:Qa,language:"python"}),n.jsx(e.Tab,{code:ti,language:"javascript"}),n.jsx(e.Tab,{code:di,language:"java"}),n.jsx(e.Tab,{code:xi,language:"cpp"})]})}),n.jsx("section",{id:"ds-binary-tree",children:n.jsxs(e,{title:"binary tree",children:[n.jsx(e.Tab,{code:Ea,language:"python"}),n.jsx(e.Tab,{code:ni,language:"javascript"}),n.jsx(e.Tab,{code:si,language:"java"}),n.jsx(e.Tab,{code:gi,language:"cpp"})]})}),n.jsx("section",{id:"ds-binary-search-tree",children:n.jsxs(e,{title:"binary search tree",children:[n.jsx(e.Tab,{code:$a,language:"python"}),n.jsx(e.Tab,{code:ei,language:"javascript"}),n.jsx(e.Tab,{code:oi,language:"java"}),n.jsx(e.Tab,{code:hi,language:"cpp"})]})}),n.jsx("section",{id:"ds-graph",children:n.jsxs(e,{title:"graph",children:[n.jsx(e.Tab,{code:Za,language:"python"}),n.jsx(e.Tab,{code:ai,language:"javascript"}),n.jsx(e.Tab,{code:ci,language:"java"}),n.jsx(e.Tab,{code:ji,language:"cpp"})]})}),n.jsx("section",{id:"ds-union-find",children:n.jsxs(e,{title:"union find",children:[n.jsx(e.Tab,{code:Dt,language:"python"}),n.jsx(e.Tab,{code:Rt,language:"javascript"}),n.jsx(e.Tab,{code:Yt,language:"java"}),n.jsx(e.Tab,{code:Ft,language:"cpp"})]})}),n.jsx("section",{id:"ds-union-find-optimized",children:n.jsxs(e,{title:"union find optimized",children:[n.jsx(e.Tab,{code:Gt,language:"python"}),n.jsx(e.Tab,{code:Kt,language:"javascript"}),n.jsx(e.Tab,{code:Ht,language:"java"}),n.jsx(e.Tab,{code:qt,language:"cpp"})]})}),n.jsx("section",{id:"ds-trie",children:n.jsxs(e,{title:"trie",children:[n.jsx(e.Tab,{code:Wt,language:"python"}),n.jsx(e.Tab,{code:Et,language:"javascript"}),n.jsx(e.Tab,{code:$t,language:"java"}),n.jsx(e.Tab,{code:Ut,language:"cpp"})]})}),n.jsx("section",{id:"ds-lru-cache",children:n.jsxs(e,{title:"LRU cache (hash map + doubly linked list)",children:[n.jsx(e.Tab,{code:Qt,language:"python"}),n.jsx(e.Tab,{code:Zt,language:"javascript"}),n.jsx(e.Tab,{code:Xt,language:"java"}),n.jsx(e.Tab,{code:na,language:"cpp"})]})})]})}const fi=`import random
 
 
 def bogo_sort(arr: list) -> None:
@@ -1607,7 +1607,7 @@ def bogo_sort(arr: list) -> None:
 
     while arr != target:
         random.shuffle(arr)
-`,Dt=`def bubble_sort(arr: list) -> None:
+`,bi=`def bubble_sort(arr: list) -> None:
     n = len(arr)
 
     for i in range(n):
@@ -1620,7 +1620,7 @@ def bogo_sort(arr: list) -> None:
 
         if not swapped:
             break
-`,Gt=`def bucket_sort(arr: list) -> list:
+`,vi=`def bucket_sort(arr: list) -> list:
     num_buckets = 10
     min_num = min(arr)
     max_num = max(arr)
@@ -1632,7 +1632,7 @@ def bogo_sort(arr: list) -> None:
         buckets[index].append(num)
 
     return [num for bucket in buckets for num in sorted(bucket)]
-`,Yt=`def counting_sort(arr: list) -> list:
+`,Ti=`def counting_sort(arr: list) -> list:
     max_num = max(arr)
     min_num = min(arr)
     count_range = max_num - min_num + 1
@@ -1650,7 +1650,7 @@ def bogo_sort(arr: list) -> None:
         count[num - min_num] -= 1
 
     return output
-`,Ft=`def cube_sort(arr: list, processors: int) -> None:
+`,yi=`def cube_sort(arr: list, processors: int) -> None:
     n = len(arr)
     subarrays = []
     subarray_size = n // processors
@@ -1674,7 +1674,7 @@ def bogo_sort(arr: list) -> None:
             subarrays[partner] = merged[subarray_size:]
 
     arr[:] = [num for subarray in subarrays for num in subarray]
-`,Ht=`def heap_sort(arr: list) -> list:
+`,Ni=`def heap_sort(arr: list) -> list:
     n = len(arr)
 
     for i in range(n // 2 - 1, -1, -1):
@@ -1697,7 +1697,7 @@ def heapify(arr: list, n: int, i: int) -> None:
     if largest != i:
         arr[i], arr[largest] = arr[largest], arr[i]
         heapify(arr, n, largest)
-`,Kt=`def insertion_sort(arr: list) -> None:
+`,Si=`def insertion_sort(arr: list) -> None:
     n = len(arr)
 
     for i in range(1, n):
@@ -1708,7 +1708,7 @@ def heapify(arr: list, n: int, i: int) -> None:
             i -= 1
 
         arr[i] = key
-`,Et=`def merge_sort(arr: list) -> list:
+`,_i=`def merge_sort(arr: list) -> list:
     n = len(arr)
 
     if n <= 1:
@@ -1736,7 +1736,7 @@ def merge(left: list, right: list) -> list:
     output.extend(right[j:])
 
     return output
-`,Wt=`def pancake_sort(arr: list) -> None:
+`,wi=`def pancake_sort(arr: list) -> None:
     n = len(arr)
 
     for size in reversed(range(2, n + 1)):
@@ -1762,7 +1762,7 @@ def find_max_index(arr: list, n: int) -> int:
             max_idx = i
 
     return max_idx
-`,$t=`def quick_sort(arr: list) -> list:
+`,ki=`def quick_sort(arr: list) -> list:
     n = len(arr)
 
     if n <= 1:
@@ -1773,7 +1773,7 @@ def find_max_index(arr: list, n: int) -> int:
     right = [x for x in arr if x > pivot]
 
     return quick_sort(left) + [pivot] + quick_sort(right)
-`,qt=`def radix_sort(arr: list) -> None:
+`,Pi=`def radix_sort(arr: list) -> None:
     max_val = max(arr)
     exp = 1
 
@@ -1803,7 +1803,7 @@ def counting_sort(arr: list, exp: int) -> None:
 
     for i in range(n):
         arr[i] = output[i]
-`,Ut=`def selection_sort(arr: list) -> None:
+`,Ai=`def selection_sort(arr: list) -> None:
     n = len(arr)
 
     for i in range(n):
@@ -1815,7 +1815,7 @@ def counting_sort(arr: list, exp: int) -> None:
 
         if min_i != i:
             arr[i], arr[min_i] = arr[min_i], arr[i]
-`,Qt=`def shell_sort(arr: list) -> None:
+`,Li=`def shell_sort(arr: list) -> None:
     n = len(arr)
     gaps = [701, 301, 132, 57, 23, 10, 4, 1]
 
@@ -1830,7 +1830,7 @@ def counting_sort(arr: list, exp: int) -> None:
 
             if j != i:
                 arr[j] = tmp
-`,Zt=`from threading import Thread
+`,Ji=`from threading import Thread
 from time import sleep
 
 
@@ -1853,7 +1853,7 @@ def sleep_sort(arr: list ) -> list:
 def snorlax(num: float, arr: list) -> None:
     sleep(num / 1000.0)
     arr.append(num)
-`,Xt=`def tim_sort(arr: list) -> list:
+`,Ci=`def tim_sort(arr: list) -> list:
     n = len(arr)
     min_run = 32
 
@@ -1905,7 +1905,7 @@ def merge(left: list, right: list) -> list:
     output.extend(right)
 
     return output
-`,na=`const bogoSort = (arr) => {
+`,zi=`const bogoSort = (arr) => {
     const isSorted = (arr) => {
         for (let i = 0; i < arr.length - 1; i++) {
             if (arr[i] > arr[i + 1]) {
@@ -1929,7 +1929,7 @@ def merge(left: list, right: list) -> list:
         arr = shuffleArray(arr)
     }
 }
-`,ea=`const bubbleSort = (arr) => {
+`,Oi=`const bubbleSort = (arr) => {
     const n = arr.length
 
     for (let i = 0; i < n; i++) {
@@ -1947,7 +1947,7 @@ def merge(left: list, right: list) -> list:
         }
     }
 }
-`,ra=`const bucketSort = (arr) => {
+`,Bi=`const bucketSort = (arr) => {
     const num_buckets = 10
     const min_num = Math.min(...arr)
     const max_num = Math.max(...arr)
@@ -1961,7 +1961,7 @@ def merge(left: list, right: list) -> list:
 
     return buckets.flatMap(bucket => bucket.sort((a, b) => a - b))
 }
-`,ta=`const countingSort = (arr) => {
+`,Mi=`const countingSort = (arr) => {
     const max_num = Math.max(...arr)
     const min_num = Math.min(...arr)
     const count_range = max_num - min_num + 1
@@ -1983,7 +1983,7 @@ def merge(left: list, right: list) -> list:
 
     return output
 }
-`,aa=`const cubeSort = (arr, processors) => {
+`,Ii=`const cubeSort = (arr, processors) => {
     const n = arr.length
     const subarrays = []
     const subarraySize = Math.floor(n / processors)
@@ -2008,7 +2008,7 @@ def merge(left: list, right: list) -> list:
 
     arr.splice(0, arr.length, ...subarrays.flat())
 }
-`,ia=`const heapSort = (arr) => {
+`,Vi=`const heapSort = (arr) => {
     const n = arr.length
 
     const heapify = (arr, n, i) => {
@@ -2038,7 +2038,7 @@ def merge(left: list, right: list) -> list:
 
     return arr
 }
-`,sa=`const insertionSort = (arr) => {
+`,Di=`const insertionSort = (arr) => {
     const n = arr.length
 
     for (let i = 1; i < n; i++) {
@@ -2053,7 +2053,7 @@ def merge(left: list, right: list) -> list:
         arr[j + 1] = key
     }
 }
-`,oa=`const mergeSort = (arr) => {
+`,Ri=`const mergeSort = (arr) => {
     const n = arr.length
 
     if (n <= 1) {
@@ -2087,7 +2087,7 @@ const merge = (left, right) => {
 
     return output
 }
-`,la=`const pancakeSort = (arr) => {
+`,Yi=`const pancakeSort = (arr) => {
     const n = arr.length
 
     for (let size = n; size > 1; size--) {
@@ -2121,7 +2121,7 @@ const findMaxIndex = (arr, n) => {
 
     return maxIdx
 }
-`,da=`const quickSort = (arr) => {
+`,Fi=`const quickSort = (arr) => {
     const n = arr.length
 
     if (n <= 1) {
@@ -2134,7 +2134,7 @@ const findMaxIndex = (arr, n) => {
 
     return [...quickSort(left), pivot, ...quickSort(right)]
 }
-`,ca=`const radixSort = (arr) => {
+`,Gi=`const radixSort = (arr) => {
     const maxVal = Math.max(...arr)
     let exp = 1
 
@@ -2171,7 +2171,7 @@ const countingSort = (arr, exp) => {
         arr[i] = output[i]
     }
 }
-`,ua=`const selectionSort = (arr) => {
+`,Ki=`const selectionSort = (arr) => {
     const n = arr.length
 
     for (let i = 0; i < n; i++) {
@@ -2188,7 +2188,7 @@ const countingSort = (arr, exp) => {
         }
     }
 }
-`,ga=`const shellSort = (arr) => {
+`,Hi=`const shellSort = (arr) => {
     const n = arr.length
     const gaps = [701, 301, 132, 57, 23, 10, 4, 1]
 
@@ -2208,7 +2208,7 @@ const countingSort = (arr, exp) => {
         }
     }
 }
-`,ha=`const sleepSort = (arr) => {
+`,qi=`const sleepSort = (arr) => {
     const sortedArr = []
     const promises = []
 
@@ -2221,7 +2221,7 @@ const countingSort = (arr, exp) => {
 
     return Promise.all(promises).then(() => sortedArr)
 }
-`,pa=`const timSort = (arr) => {
+`,Wi=`const timSort = (arr) => {
     const n = arr.length
     const minRun = 32
 
@@ -2283,7 +2283,7 @@ const merge = (left, right) => {
 
     return output.concat(left).concat(right)
 }
-`,xa=`import java.util.Arrays;
+`,Ei=`import java.util.Arrays;
 import java.util.Random;
 
 
@@ -2306,7 +2306,7 @@ public static void shuffleArray(int[] arr) {
         arr[i] = temp;
     }
 }
-`,ja=`public static void bubbleSort(int[] arr) {
+`,$i=`public static void bubbleSort(int[] arr) {
     int n = arr.length;
 
     for (int i = 0; i < n; i++) {
@@ -2326,7 +2326,7 @@ public static void shuffleArray(int[] arr) {
         }
     }
 }
-`,ma=`import java.util.ArrayList;
+`,Ui=`import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -2362,7 +2362,7 @@ public static int[] bucketSort(int[] arr) {
 
     return result;
 }
-`,fa=`import java.util.Arrays;
+`,Qi=`import java.util.Arrays;
 
 
 public static int[] countingSort(int[] arr) {
@@ -2387,7 +2387,7 @@ public static int[] countingSort(int[] arr) {
 
     return output;
 }
-`,ba=`import java.util.ArrayList;
+`,Zi=`import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -2447,7 +2447,7 @@ public static int[] merge(int[] arr1, int[] arr2) {
 
     return merged;
 }
-`,va=`public static int[] heapSort(int[] arr) {
+`,Xi=`public static int[] heapSort(int[] arr) {
     int n = arr.length;
 
     for (int i = n / 2 - 1; i >= 0; i--) {
@@ -2484,7 +2484,7 @@ public static void heapify(int[] arr, int n, int i) {
         heapify(arr, n, largest);
     }
 }
-`,Ta=`public static void insertionSort(int[] arr) {
+`,ns=`public static void insertionSort(int[] arr) {
     int n = arr.length;
 
     for (int i = 1; i < n; i++) {
@@ -2499,7 +2499,7 @@ public static void heapify(int[] arr, int n, int i) {
         arr[j + 1] = key;
     }
 }
-`,ya=`import java.util.Arrays;
+`,es=`import java.util.Arrays;
 
 
 public static int[] mergeSort(int[] arr) {
@@ -2541,7 +2541,7 @@ public static int[] merge(int[] left, int[] right) {
 
     return output;
 }
-`,Na=`public static void pancakeSort(int[] arr) {
+`,rs=`public static void pancakeSort(int[] arr) {
     int n = arr.length;
 
     for (int size = n; size >= 2; size--) {
@@ -2577,7 +2577,7 @@ public static int findMaxIndex(int[] arr, int n) {
 
     return maxIdx;
 }
-`,_a=`import java.util.ArrayList;
+`,ts=`import java.util.ArrayList;
 import java.util.List;
 
 
@@ -2610,7 +2610,7 @@ public static int[] quickSort(int[] arr) {
 
     return result;
 }
-`,wa=`import java.util.Arrays;
+`,as=`import java.util.Arrays;
 
 
 public static void radixSort(int[] arr) {
@@ -2645,7 +2645,7 @@ public static void countingSort(int[] arr, int exp) {
 
     System.arraycopy(output, 0, arr, 0, n);
 }
-`,Sa=`public static void selectionSort(int[] arr) {
+`,is=`public static void selectionSort(int[] arr) {
     int n = arr.length;
 
     for (int i = 0; i < n; i++) {
@@ -2664,7 +2664,7 @@ public static void countingSort(int[] arr, int exp) {
         }
     }
 }
-`,ka=`public static void shellSort(int[] arr) {
+`,ss=`public static void shellSort(int[] arr) {
     int n = arr.length;
     int[] gaps = {701, 301, 132, 57, 23, 10, 4, 1};
 
@@ -2684,7 +2684,7 @@ public static void countingSort(int[] arr, int exp) {
         }
     }
 }
-`,Aa=`import java.util.ArrayList;
+`,os=`import java.util.ArrayList;
 import java.util.List;
 
 
@@ -2720,7 +2720,7 @@ public static void snorlax(int num, List<Integer> arr) {
     }
     arr.add(num);
 }
-`,Pa=`public static int[] timSort(int[] arr) {
+`,ls=`public static int[] timSort(int[] arr) {
     int n = arr.length;
     int minRun = 32;
 
@@ -2780,7 +2780,7 @@ public static int[] merge(int[] arr, int left, int mid, int right) {
     System.arraycopy(output, 0, arr, left, output.length);
     return arr;
 }
-`,La=`#include <algorithm>
+`,ds=`#include <algorithm>
 #include <random>
 #include <vector>
 
@@ -2798,7 +2798,7 @@ void BogoSort(vector<int>& arr) {
         shuffle(arr.begin(), arr.end(), g);
     }
 }
-`,za=`#include <vector>
+`,cs=`#include <vector>
 
 using namespace std;
 
@@ -2821,7 +2821,7 @@ void BubbleSort(vector<int>& arr) {
         }
     }
 }
-`,Oa=`#include <vector>
+`,us=`#include <vector>
 #include <algorithm>
 
 using namespace std;
@@ -2847,7 +2847,7 @@ vector<int> BucketSort(vector<int>& arr) {
 
     return result;
 }
-`,Ja=`#include <vector>
+`,gs=`#include <vector>
 #include <algorithm>
 
 using namespace std;
@@ -2875,7 +2875,7 @@ vector<int> CountingSort(vector<int>& arr) {
 
     return output;
 }
-`,Ba=`#include <vector>
+`,hs=`#include <vector>
 #include <algorithm>
 #include <cmath>
 
@@ -2915,7 +2915,7 @@ void CubeSort(vector<int>& arr, int processors) {
         arr.insert(arr.end(), subarray.begin(), subarray.end());
     }
 }
-`,Ca=`#include <vector>
+`,ps=`#include <vector>
 
 using namespace std;
 
@@ -2948,7 +2948,7 @@ void HeapSort(vector<int>& arr) {
         Heapify(arr, i, 0);
     }
 }
-`,Ia=`#include <vector>
+`,xs=`#include <vector>
 
 using namespace std;
 
@@ -2968,7 +2968,7 @@ void InsertionSort(vector<int>& arr) {
         arr[j + 1] = key;
     }
 }
-`,Ma=`#include <vector>
+`,js=`#include <vector>
 
 using namespace std;
 
@@ -3010,7 +3010,7 @@ vector<int> MergeSort(vector<int>& arr) {
 
     return Merge(left, right);
 }
-`,Va=`#include <vector>
+`,ms=`#include <vector>
 
 using namespace std;
 
@@ -3049,7 +3049,7 @@ void PancakeSort(vector<int>& arr) {
         }
     }
 }
-`,Ra=`#include <vector>
+`,fs=`#include <vector>
 
 using namespace std;
 
@@ -3080,7 +3080,7 @@ vector<int> QuickSort(vector<int>& arr) {
 
     return left;
 }
-`,Da=`#include <vector>
+`,bs=`#include <vector>
 
 using namespace std;
 
@@ -3119,7 +3119,7 @@ void RadixSort(vector<int>& arr) {
         exp *= 10;
     }
 }
-`,Ga=`#include <vector>
+`,vs=`#include <vector>
 
 using namespace std;
 
@@ -3141,7 +3141,7 @@ void SelectionSort(vector<int>& arr) {
         }
     }
 }
-`,Ya=`#include <vector>
+`,Ts=`#include <vector>
 
 using namespace std;
 
@@ -3166,7 +3166,7 @@ void ShellSort(vector<int>& arr) {
         }
     }
 }
-`,Fa=`#include <chrono>
+`,ys=`#include <chrono>
 #include <thread>
 #include <vector>
 
@@ -3192,7 +3192,7 @@ vector<double> SleepSort(vector<double>& arr) {
 
     return sorted_arr;
 }
-`,Ha=`#include <vector>
+`,Ns=`#include <vector>
 #include <algorithm>
 
 using namespace std;
@@ -3263,4 +3263,4 @@ vector<double> TimSort(vector<double>& arr) {
 
     return arr;
 }
-`;function Ka(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Sorting Algorithms"}),n.jsx("section",{id:"sort-bubble",children:n.jsxs(e,{title:"bubble sort",children:[n.jsx(e.Tab,{code:Dt,language:"python"}),n.jsx(e.Tab,{code:ea,language:"javascript"}),n.jsx(e.Tab,{code:ja,language:"java"}),n.jsx(e.Tab,{code:za,language:"cpp"})]})}),n.jsx("section",{id:"sort-selection",children:n.jsxs(e,{title:"selection sort",children:[n.jsx(e.Tab,{code:Ut,language:"python"}),n.jsx(e.Tab,{code:ua,language:"javascript"}),n.jsx(e.Tab,{code:Sa,language:"java"}),n.jsx(e.Tab,{code:Ga,language:"cpp"})]})}),n.jsx("section",{id:"sort-insertion",children:n.jsxs(e,{title:"insertion sort",children:[n.jsx(e.Tab,{code:Kt,language:"python"}),n.jsx(e.Tab,{code:sa,language:"javascript"}),n.jsx(e.Tab,{code:Ta,language:"java"}),n.jsx(e.Tab,{code:Ia,language:"cpp"})]})}),n.jsx("section",{id:"sort-shell",children:n.jsxs(e,{title:"shell sort",children:[n.jsx(e.Tab,{code:Qt,language:"python"}),n.jsx(e.Tab,{code:ga,language:"javascript"}),n.jsx(e.Tab,{code:ka,language:"java"}),n.jsx(e.Tab,{code:Ya,language:"cpp"})]})}),n.jsx("section",{id:"sort-merge",children:n.jsxs(e,{title:"merge sort",children:[n.jsx(e.Tab,{code:Et,language:"python"}),n.jsx(e.Tab,{code:oa,language:"javascript"}),n.jsx(e.Tab,{code:ya,language:"java"}),n.jsx(e.Tab,{code:Ma,language:"cpp"})]})}),n.jsx("section",{id:"sort-quick",children:n.jsxs(e,{title:"quick sort",children:[n.jsx(e.Tab,{code:$t,language:"python"}),n.jsx(e.Tab,{code:da,language:"javascript"}),n.jsx(e.Tab,{code:_a,language:"java"}),n.jsx(e.Tab,{code:Ra,language:"cpp"})]})}),n.jsx("section",{id:"sort-tim",children:n.jsxs(e,{title:"timsort",children:[n.jsx(e.Tab,{code:Xt,language:"python"}),n.jsx(e.Tab,{code:pa,language:"javascript"}),n.jsx(e.Tab,{code:Pa,language:"java"}),n.jsx(e.Tab,{code:Ha,language:"cpp"})]})}),n.jsx("section",{id:"sort-heap",children:n.jsxs(e,{title:"heap sort",children:[n.jsx(e.Tab,{code:Ht,language:"python"}),n.jsx(e.Tab,{code:ia,language:"javascript"}),n.jsx(e.Tab,{code:va,language:"java"}),n.jsx(e.Tab,{code:Ca,language:"cpp"})]})}),n.jsx("section",{id:"sort-counting",children:n.jsxs(e,{title:"counting sort",children:[n.jsx(e.Tab,{code:Yt,language:"python"}),n.jsx(e.Tab,{code:ta,language:"javascript"}),n.jsx(e.Tab,{code:fa,language:"java"}),n.jsx(e.Tab,{code:Ja,language:"cpp"})]})}),n.jsx("section",{id:"sort-bucket",children:n.jsxs(e,{title:"bucket sort",children:[n.jsx(e.Tab,{code:Gt,language:"python"}),n.jsx(e.Tab,{code:ra,language:"javascript"}),n.jsx(e.Tab,{code:ma,language:"java"}),n.jsx(e.Tab,{code:Oa,language:"cpp"})]})}),n.jsx("section",{id:"sort-radix",children:n.jsxs(e,{title:"radix sort",children:[n.jsx(e.Tab,{code:qt,language:"python"}),n.jsx(e.Tab,{code:ca,language:"javascript"}),n.jsx(e.Tab,{code:wa,language:"java"}),n.jsx(e.Tab,{code:Da,language:"cpp"})]})}),n.jsx("section",{id:"sort-cube",children:n.jsxs(e,{title:"cubesort",children:[n.jsx(e.Tab,{code:Ft,language:"python"}),n.jsx(e.Tab,{code:aa,language:"javascript"}),n.jsx(e.Tab,{code:ba,language:"java"}),n.jsx(e.Tab,{code:Ba,language:"cpp"})]})}),n.jsx("section",{id:"sort-bogo",children:n.jsxs(e,{title:"bogo sort",children:[n.jsx(e.Tab,{code:Rt,language:"python"}),n.jsx(e.Tab,{code:na,language:"javascript"}),n.jsx(e.Tab,{code:xa,language:"java"}),n.jsx(e.Tab,{code:La,language:"cpp"})]})}),n.jsx("section",{id:"sort-pancake",children:n.jsxs(e,{title:"pancake sort",children:[n.jsx(e.Tab,{code:Wt,language:"python"}),n.jsx(e.Tab,{code:la,language:"javascript"}),n.jsx(e.Tab,{code:Na,language:"java"}),n.jsx(e.Tab,{code:Va,language:"cpp"})]})}),n.jsx("section",{id:"sort-sleep",children:n.jsxs(e,{title:"sleep sort",children:[n.jsx(e.Tab,{code:Zt,language:"python"}),n.jsx(e.Tab,{code:ha,language:"javascript"}),n.jsx(e.Tab,{code:Aa,language:"java"}),n.jsx(e.Tab,{code:Fa,language:"cpp"})]})})]})}function Wa(){return n.jsxs(n.Fragment,{children:[n.jsx(Fr,{}),n.jsx(Hr,{}),n.jsx(Kr,{}),n.jsx(Er,{}),n.jsx(Wr,{}),n.jsx($r,{}),n.jsx(qr,{}),n.jsx(Ur,{}),n.jsx(Qr,{}),n.jsx(Zr,{}),n.jsx(Xr,{}),n.jsx(nt,{}),n.jsx(ht,{}),n.jsx(Vt,{}),n.jsx(Ka,{})]})}export{Wa as default};
+`;function Ss(){return n.jsxs("div",{className:t.container,children:[n.jsx("h2",{className:t.sectionHeader,children:"Sorting Algorithms"}),n.jsx("section",{id:"sort-bubble",children:n.jsxs(e,{title:"bubble sort",children:[n.jsx(e.Tab,{code:bi,language:"python"}),n.jsx(e.Tab,{code:Oi,language:"javascript"}),n.jsx(e.Tab,{code:$i,language:"java"}),n.jsx(e.Tab,{code:cs,language:"cpp"})]})}),n.jsx("section",{id:"sort-selection",children:n.jsxs(e,{title:"selection sort",children:[n.jsx(e.Tab,{code:Ai,language:"python"}),n.jsx(e.Tab,{code:Ki,language:"javascript"}),n.jsx(e.Tab,{code:is,language:"java"}),n.jsx(e.Tab,{code:vs,language:"cpp"})]})}),n.jsx("section",{id:"sort-insertion",children:n.jsxs(e,{title:"insertion sort",children:[n.jsx(e.Tab,{code:Si,language:"python"}),n.jsx(e.Tab,{code:Di,language:"javascript"}),n.jsx(e.Tab,{code:ns,language:"java"}),n.jsx(e.Tab,{code:xs,language:"cpp"})]})}),n.jsx("section",{id:"sort-shell",children:n.jsxs(e,{title:"shell sort",children:[n.jsx(e.Tab,{code:Li,language:"python"}),n.jsx(e.Tab,{code:Hi,language:"javascript"}),n.jsx(e.Tab,{code:ss,language:"java"}),n.jsx(e.Tab,{code:Ts,language:"cpp"})]})}),n.jsx("section",{id:"sort-merge",children:n.jsxs(e,{title:"merge sort",children:[n.jsx(e.Tab,{code:_i,language:"python"}),n.jsx(e.Tab,{code:Ri,language:"javascript"}),n.jsx(e.Tab,{code:es,language:"java"}),n.jsx(e.Tab,{code:js,language:"cpp"})]})}),n.jsx("section",{id:"sort-quick",children:n.jsxs(e,{title:"quick sort",children:[n.jsx(e.Tab,{code:ki,language:"python"}),n.jsx(e.Tab,{code:Fi,language:"javascript"}),n.jsx(e.Tab,{code:ts,language:"java"}),n.jsx(e.Tab,{code:fs,language:"cpp"})]})}),n.jsx("section",{id:"sort-tim",children:n.jsxs(e,{title:"timsort",children:[n.jsx(e.Tab,{code:Ci,language:"python"}),n.jsx(e.Tab,{code:Wi,language:"javascript"}),n.jsx(e.Tab,{code:ls,language:"java"}),n.jsx(e.Tab,{code:Ns,language:"cpp"})]})}),n.jsx("section",{id:"sort-heap",children:n.jsxs(e,{title:"heap sort",children:[n.jsx(e.Tab,{code:Ni,language:"python"}),n.jsx(e.Tab,{code:Vi,language:"javascript"}),n.jsx(e.Tab,{code:Xi,language:"java"}),n.jsx(e.Tab,{code:ps,language:"cpp"})]})}),n.jsx("section",{id:"sort-counting",children:n.jsxs(e,{title:"counting sort",children:[n.jsx(e.Tab,{code:Ti,language:"python"}),n.jsx(e.Tab,{code:Mi,language:"javascript"}),n.jsx(e.Tab,{code:Qi,language:"java"}),n.jsx(e.Tab,{code:gs,language:"cpp"})]})}),n.jsx("section",{id:"sort-bucket",children:n.jsxs(e,{title:"bucket sort",children:[n.jsx(e.Tab,{code:vi,language:"python"}),n.jsx(e.Tab,{code:Bi,language:"javascript"}),n.jsx(e.Tab,{code:Ui,language:"java"}),n.jsx(e.Tab,{code:us,language:"cpp"})]})}),n.jsx("section",{id:"sort-radix",children:n.jsxs(e,{title:"radix sort",children:[n.jsx(e.Tab,{code:Pi,language:"python"}),n.jsx(e.Tab,{code:Gi,language:"javascript"}),n.jsx(e.Tab,{code:as,language:"java"}),n.jsx(e.Tab,{code:bs,language:"cpp"})]})}),n.jsx("section",{id:"sort-cube",children:n.jsxs(e,{title:"cubesort",children:[n.jsx(e.Tab,{code:yi,language:"python"}),n.jsx(e.Tab,{code:Ii,language:"javascript"}),n.jsx(e.Tab,{code:Zi,language:"java"}),n.jsx(e.Tab,{code:hs,language:"cpp"})]})}),n.jsx("section",{id:"sort-bogo",children:n.jsxs(e,{title:"bogo sort",children:[n.jsx(e.Tab,{code:fi,language:"python"}),n.jsx(e.Tab,{code:zi,language:"javascript"}),n.jsx(e.Tab,{code:Ei,language:"java"}),n.jsx(e.Tab,{code:ds,language:"cpp"})]})}),n.jsx("section",{id:"sort-pancake",children:n.jsxs(e,{title:"pancake sort",children:[n.jsx(e.Tab,{code:wi,language:"python"}),n.jsx(e.Tab,{code:Yi,language:"javascript"}),n.jsx(e.Tab,{code:rs,language:"java"}),n.jsx(e.Tab,{code:ms,language:"cpp"})]})}),n.jsx("section",{id:"sort-sleep",children:n.jsxs(e,{title:"sleep sort",children:[n.jsx(e.Tab,{code:Ji,language:"python"}),n.jsx(e.Tab,{code:qi,language:"javascript"}),n.jsx(e.Tab,{code:os,language:"java"}),n.jsx(e.Tab,{code:ys,language:"cpp"})]})})]})}function ws(){return n.jsxs(n.Fragment,{children:[n.jsx(ja,{}),n.jsx(ma,{}),n.jsx(fa,{}),n.jsx(ba,{}),n.jsx(va,{}),n.jsx(Ta,{}),n.jsx(ya,{}),n.jsx(Na,{}),n.jsx(Sa,{}),n.jsx(_a,{}),n.jsx(wa,{}),n.jsx(Ja,{}),n.jsx(Ca,{}),n.jsx(za,{}),n.jsx(qa,{}),n.jsx(mi,{}),n.jsx(Ss,{})]})}export{ws as default};

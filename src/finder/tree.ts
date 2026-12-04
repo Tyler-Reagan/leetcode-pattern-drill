@@ -265,7 +265,7 @@ export const tree: FinderTree = {
                 P(27, 'Remove Element', 'remove-element'),
                 P(75, 'Sort Colors', 'sort-colors'),
             ],
-            templateIds: [],
+            templateIds: ['two-pointers-fast-slow-inplace'],
         },
         'sliding-window-fixed': {
             id: 'sliding-window-fixed',
@@ -306,7 +306,7 @@ export const tree: FinderTree = {
                 P(1248, 'Count Number of Nice Subarrays', 'count-number-of-nice-subarrays'),
                 P(930, 'Binary Subarrays With Sum', 'binary-subarrays-with-sum'),
             ],
-            templateIds: [],
+            templateIds: ['sliding-window-exactly-k'],
         },
         'prefix-sum-range': {
             id: 'prefix-sum-range',
@@ -434,7 +434,7 @@ export const tree: FinderTree = {
                 P(435, 'Non-overlapping Intervals', 'non-overlapping-intervals'),
                 P(57, 'Insert Interval', 'insert-interval'),
             ],
-            templateIds: [],
+            templateIds: ['sort-first'],
         },
 
         'hashmap-frequency': {
@@ -452,7 +452,7 @@ export const tree: FinderTree = {
                 P(36, 'Valid Sudoku', 'valid-sudoku'),
                 P(128, 'Longest Consecutive Sequence', 'longest-consecutive-sequence'),
             ],
-            templateIds: [],
+            templateIds: ['hashmap-frequency'],
         },
         'hashmap-sliding-window': {
             id: 'hashmap-sliding-window',
@@ -481,7 +481,7 @@ export const tree: FinderTree = {
                 P(155, 'Min Stack', 'min-stack'),
                 P(150, 'Evaluate Reverse Polish Notation', 'evaluate-reverse-polish-notation'),
             ],
-            templateIds: [],
+            templateIds: ['stack-matching'],
         },
         'monotonic-stack-increasing': {
             id: 'monotonic-stack-increasing',
@@ -522,7 +522,7 @@ export const tree: FinderTree = {
                 P(239, 'Sliding Window Maximum', 'sliding-window-maximum'),
                 P(1438, 'Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit', 'longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit'),
             ],
-            templateIds: [],
+            templateIds: ['queue-monotonic-deque'],
         },
         'queue-design': {
             id: 'queue-design',
@@ -536,7 +536,7 @@ export const tree: FinderTree = {
                 P(622, 'Design Circular Queue', 'design-circular-queue'),
                 P(346, 'Moving Average from Data Stream', 'moving-average-from-data-stream'),
             ],
-            templateIds: [],
+            templateIds: ['queue-design'],
         },
         'design-hashmap-linked-list': {
             id: 'design-hashmap-linked-list',
@@ -549,7 +549,7 @@ export const tree: FinderTree = {
                 P(146, 'LRU Cache', 'lru-cache'),
                 P(460, 'LFU Cache', 'lfu-cache', true),
             ],
-            templateIds: [],
+            templateIds: ['ds-lru-cache'],
         },
         'heap-top-k': {
             id: 'heap-top-k',
@@ -580,7 +580,7 @@ export const tree: FinderTree = {
                 P(373, 'Find K Pairs with Smallest Sums', 'find-k-pairs-with-smallest-sums'),
                 P(1046, 'Last Stone Weight', 'last-stone-weight', true),
             ],
-            templateIds: [],
+            templateIds: ['heap-merge-k'],
         },
         'two-heaps': {
             id: 'two-heaps',
@@ -593,7 +593,7 @@ export const tree: FinderTree = {
                 P(295, 'Find Median from Data Stream', 'find-median-from-data-stream'),
                 P(480, 'Sliding Window Median', 'sliding-window-median'),
             ],
-            templateIds: [],
+            templateIds: ['heap-two-heaps'],
         },
         trie: {
             id: 'trie',
@@ -649,7 +649,7 @@ export const tree: FinderTree = {
                 P(21, 'Merge Two Sorted Lists', 'merge-two-sorted-lists'),
                 P(148, 'Sort List', 'sort-list'),
             ],
-            templateIds: [],
+            templateIds: ['linkedlist-merge-sorted'],
         },
         'linked-list-split-reverse-merge': {
             id: 'linked-list-split-reverse-merge',
@@ -663,7 +663,7 @@ export const tree: FinderTree = {
                 P(234, 'Palindrome Linked List', 'palindrome-linked-list'),
                 P(2130, 'Maximum Twin Sum of a Linked List', 'maximum-twin-sum-of-a-linked-list'),
             ],
-            templateIds: [],
+            templateIds: ['linkedlist-split-reverse-merge'],
         },
 
         'tree-dfs-recursive': {
@@ -713,7 +713,7 @@ export const tree: FinderTree = {
                 P(701, 'Insert into a Binary Search Tree', 'insert-into-a-binary-search-tree'),
                 P(450, 'Delete Node in a BST', 'delete-node-in-a-bst'),
             ],
-            templateIds: [],
+            templateIds: ['tree-bst-walk'],
         },
         'tree-bfs': {
             id: 'tree-bfs',
@@ -855,7 +855,7 @@ export const tree: FinderTree = {
                 P(37, 'Sudoku Solver', 'sudoku-solver'),
                 P(79, 'Word Search', 'word-search'),
             ],
-            templateIds: [],
+            templateIds: ['backtracking-pruning'],
         },
         'dp-top-down': {
             id: 'dp-top-down',
@@ -912,7 +912,7 @@ export const tree: FinderTree = {
                 P(518, 'Coin Change II', 'coin-change-ii'),
                 P(279, 'Perfect Squares', 'perfect-squares'),
             ],
-            templateIds: [],
+            templateIds: ['dp-unbounded-knapsack'],
         },
         'dp-01-knapsack': {
             id: 'dp-01-knapsack',
@@ -926,7 +926,7 @@ export const tree: FinderTree = {
                 P(494, 'Target Sum', 'target-sum'),
                 P(474, 'Ones and Zeroes', 'ones-and-zeroes'),
             ],
-            templateIds: [],
+            templateIds: ['dp-01-knapsack'],
         },
         'dp-sequences': {
             id: 'dp-sequences',
@@ -940,7 +940,7 @@ export const tree: FinderTree = {
                 P(1143, 'Longest Common Subsequence', 'longest-common-subsequence'),
                 P(72, 'Edit Distance', 'edit-distance'),
             ],
-            templateIds: [],
+            templateIds: ['dp-sequence-1d', 'dp-sequence-2d'],
         },
         greedy: {
             id: 'greedy',
@@ -955,7 +955,7 @@ export const tree: FinderTree = {
                 P(134, 'Gas Station', 'gas-station'),
                 P(763, 'Partition Labels', 'partition-labels'),
             ],
-            templateIds: [],
+            templateIds: ['greedy'],
         },
         'bit-manipulation': {
             id: 'bit-manipulation',
