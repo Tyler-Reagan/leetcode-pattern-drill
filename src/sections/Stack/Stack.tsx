@@ -2,15 +2,19 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import MatchingPY from '@code/python/stack/matching.py?raw'
 import MonotonicIncreasingStackPY from '@code/python/stack/monotonic_increasing.py?raw'
 import MonotonicDecreasingStackPY from '@code/python/stack/monotonic_decreasing.py?raw'
 
+import MatchingJS from '@code/javascript/stack/matching.js?raw'
 import MonotonicIncreasingStackJS from '@code/javascript/stack/monotonic_increasing.js?raw'
 import MonotonicDecreasingStackJS from '@code/javascript/stack/monotonic_decreasing.js?raw'
 
+import MatchingJAVA from '@code/java/stack/matching.java?raw'
 import MonotonicIncreasingStackJAVA from '@code/java/stack/monotonic_increasing.java?raw'
 import MonotonicDecreasingStackJAVA from '@code/java/stack/monotonic_decreasing.java?raw'
 
+import MatchingCPP from '@code/cpp/stack/matching.cpp?raw'
 import MonotonicIncreasingStackCPP from '@code/cpp/stack/monotonic_increasing.cpp?raw'
 import MonotonicDecreasingStackCPP from '@code/cpp/stack/monotonic_decreasing.cpp?raw'
 
@@ -18,6 +22,14 @@ export default function Stack() {
     return (
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Stack</h2>
+            <section id="stack-matching">
+                <Tabs title="stack: matching and saved state">
+                    <Tabs.Tab code={MatchingPY} language="python" />
+                    <Tabs.Tab code={MatchingJS} language="javascript" />
+                    <Tabs.Tab code={MatchingJAVA} language="java" />
+                    <Tabs.Tab code={MatchingCPP} language="cpp" />
+                </Tabs>
+            </section>
             <section id="stack-monotonic-increasing">
                 <Tabs title="monotonic increasing stack">
                     <Tabs.Tab code={MonotonicIncreasingStackPY} language="python" />

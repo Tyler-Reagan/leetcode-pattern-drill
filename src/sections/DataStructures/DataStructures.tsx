@@ -10,6 +10,7 @@ import DoublyLinkedListPY from '@code/python/data_structures/doubly_linked_list.
 import GraphPY from '@code/python/data_structures/graph.py?raw'
 import HashMapPY from '@code/python/data_structures/hash_map.py?raw'
 import TriePY from '@code/python/data_structures/trie.py?raw'
+import LruCachePY from '@code/python/data_structures/lru_cache.py?raw'
 import UnionFindPY from '@code/python/data_structures/union_find.py?raw'
 import UnionFindOptimizedPY from '@code/python/data_structures/union_find_optimized.py?raw'
 
@@ -21,6 +22,7 @@ import DoublyLinkedListJS from '@code/javascript/data_structures/doubly_linked_l
 import GraphJS from '@code/javascript/data_structures/graph.js?raw'
 import HashMapJS from '@code/javascript/data_structures/hash_map.js?raw'
 import TrieJS from '@code/javascript/data_structures/trie.js?raw'
+import LruCacheJS from '@code/javascript/data_structures/lru_cache.js?raw'
 import UnionFindJS from '@code/javascript/data_structures/union_find.js?raw'
 import UnionFindOptimizedJS from '@code/javascript/data_structures/union_find_optimized.js?raw'
 
@@ -32,6 +34,7 @@ import DoublyLinkedListJAVA from '@code/java/data_structures/doubly_linked_list.
 import GraphJAVA from '@code/java/data_structures/graph.java?raw'
 import HashMapJAVA from '@code/java/data_structures/hash_map.java?raw'
 import TrieJAVA from '@code/java/data_structures/trie.java?raw'
+import LruCacheJAVA from '@code/java/data_structures/lru_cache.java?raw'
 import UnionFindJAVA from '@code/java/data_structures/union_find.java?raw'
 import UnionFindOptimizedJAVA from '@code/java/data_structures/union_find_optimized.java?raw'
 
@@ -43,6 +46,7 @@ import DoublyLinkedListCPP from '@code/cpp/data_structures/doubly_linked_list.cp
 import GraphCPP from '@code/cpp/data_structures/graph.cpp?raw'
 import HashMapCPP from '@code/cpp/data_structures/hash_map.cpp?raw'
 import TrieCPP from '@code/cpp/data_structures/trie.cpp?raw'
+import LruCacheCPP from '@code/cpp/data_structures/lru_cache.cpp?raw'
 import UnionFindCPP from '@code/cpp/data_structures/union_find.cpp?raw'
 import UnionFindOptimizedCPP from '@code/cpp/data_structures/union_find_optimized.cpp?raw'
 
@@ -128,6 +132,14 @@ export default function DataStructures() {
                     <Tabs.Tab code={TrieJS} language="javascript" />
                     <Tabs.Tab code={TrieJAVA} language="java" />
                     <Tabs.Tab code={TrieCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="ds-lru-cache">
+                <Tabs title="LRU cache (hash map + doubly linked list)">
+                    <Tabs.Tab code={LruCachePY} language="python" />
+                    <Tabs.Tab code={LruCacheJS} language="javascript" />
+                    <Tabs.Tab code={LruCacheJAVA} language="java" />
+                    <Tabs.Tab code={LruCacheCPP} language="cpp" />
                 </Tabs>
             </section>
         </div>

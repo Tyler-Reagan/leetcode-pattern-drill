@@ -5,18 +5,22 @@ import Tabs from '@components/Tabs/Tabs'
 import DFSrecursivePY from '@code/python/binary_tree/dfs_recursive.py?raw'
 import DFSiterativePY from '@code/python/binary_tree/dfs_iterative.py?raw'
 import BFSPY from '@code/python/binary_tree/bfs.py?raw'
+import BstWalkPY from '@code/python/binary_tree/bst_walk.py?raw'
 
 import DFSrecursiveJS from '@code/javascript/binary_tree/dfs_recursive.js?raw'
 import DFSiterativeJS from '@code/javascript/binary_tree/dfs_iterative.js?raw'
 import BFSJS from '@code/javascript/binary_tree/bfs.js?raw'
+import BstWalkJS from '@code/javascript/binary_tree/bst_walk.js?raw'
 
 import DFSrecursiveJAVA from '@code/java/binary_tree/dfs_recursive.java?raw'
 import DFSiterativeJAVA from '@code/java/binary_tree/dfs_iterative.java?raw'
 import BFSJAVA from '@code/java/binary_tree/bfs.java?raw'
+import BstWalkJAVA from '@code/java/binary_tree/bst_walk.java?raw'
 
 import DFSrecursiveCPP from '@code/cpp/binary_tree/dfs_recursive.cpp?raw'
 import DFSiterativeCPP from '@code/cpp/binary_tree/dfs_iterative.cpp?raw'
 import BFSCPP from '@code/cpp/binary_tree/bfs.cpp?raw'
+import BstWalkCPP from '@code/cpp/binary_tree/bst_walk.cpp?raw'
 
 export default function BinaryTree() {
     return (
@@ -44,6 +48,14 @@ export default function BinaryTree() {
                     <Tabs.Tab code={BFSJS} language="javascript" />
                     <Tabs.Tab code={BFSJAVA} language="java" />
                     <Tabs.Tab code={BFSCPP} language="cpp" />
+                </Tabs>
+            </section>
+            <section id="tree-bst-walk">
+                <Tabs title="BST walk (search / insert / LCA)">
+                    <Tabs.Tab code={BstWalkPY} language="python" />
+                    <Tabs.Tab code={BstWalkJS} language="javascript" />
+                    <Tabs.Tab code={BstWalkJAVA} language="java" />
+                    <Tabs.Tab code={BstWalkCPP} language="cpp" />
                 </Tabs>
             </section>
         </div>

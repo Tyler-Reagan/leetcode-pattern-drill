@@ -1,0 +1,20 @@
+from heapq import heappop, heappush
+
+
+def fn(lists):
+    heap = []
+    for i, node in enumerate(lists):
+        if node:
+            heappush(heap, (node.val, i, node))
+
+    dummy = ListNode()
+    tail = dummy
+
+    while heap:
+        _, i, node = heappop(heap)
+        tail.next = node
+        tail = tail.next
+        if node.next:
+            heappush(heap, (node.next.val, i, node.next))
+
+    return dummy.next
