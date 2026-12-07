@@ -1,11 +1,11 @@
-def dfs(root):
-    if not root:
-        return
+def fn(root):
+    def dfs(node):  # add parameters for values passed down, e.g. dfs(node, max_so_far)
+        if not node:
+            return EMPTY  # answer for an empty subtree
 
-    ans = 0
+        left = dfs(node.left)
+        right = dfs(node.right)
 
-    # TODO: logic
-    dfs(root.left)
-    dfs(root.right)
+        return COMBINE  # this subtree's answer from node.val, left and right
 
-    return ans
+    return dfs(root)

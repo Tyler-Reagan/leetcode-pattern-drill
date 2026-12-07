@@ -1,23 +1,24 @@
 #include <stack>
+#include <vector>
 
 using namespace std;
 
 
-int dfs(TreeNode* root) {
-    stack<TreeNode*> stack;
-    stack.push(root);
-    int ans = 0;
+vector<int> fn(TreeNode* root) {  // in-order: left subtree, node, right subtree
+    stack<TreeNode*> stk;
+    TreeNode* node = root;
+    vector<int> ans;
 
-    while (!stack.empty()) {
-        TreeNode* node = stack.top();
-        stack.pop();
-        // TODO: logic
-        if (node->left) {
-            stack.push(node->left);
+    while (!stk.empty() || node != nullptr) {
+        while (node != nullptr) {  // go as far left as possible
+            stk.push(node);
+            node = node->left;
         }
-        if (node->right) {
-            stack.push(node->right);
-        }
+
+        node = stk.top();
+        stk.pop();
+        ans.push_back(node->val);  // TODO: visit node; a BST yields values in sorted order
+        node = node->right;
     }
 
     return ans;

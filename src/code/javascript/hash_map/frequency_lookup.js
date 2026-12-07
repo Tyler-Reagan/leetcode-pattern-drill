@@ -1,17 +1,10 @@
 const fn = (arr, target) => {
-    const counts = new Map()
-    const seen = new Map()
+    const counts = new Map() // value -> occurrences so far
     let ans = 0
 
-    for (let i = 0; i < arr.length; i++) {
-        const x = arr[i]
-        const complement = target - x
-        if (seen.has(complement)) {
-            ans += counts.get(complement)
-        }
-
-        seen.set(x, i)
-        counts.set(x, (counts.get(x) || 0) + 1)
+    for (const num of arr) {
+        ans += counts.get(target - num) || 0 // pairs with an earlier value that sum to target
+        counts.set(num, (counts.get(num) || 0) + 1)
     }
 
     return ans

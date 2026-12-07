@@ -3,27 +3,27 @@ import java.util.PriorityQueue;
 
 
 class MedianFinder {
-    private final PriorityQueue<Integer> small;
-    private final PriorityQueue<Integer> large;
+    private final PriorityQueue<Integer> low;   // lower half, as a max-heap
+    private final PriorityQueue<Integer> high;  // upper half, as a min-heap
 
     public MedianFinder() {
-        this.small = new PriorityQueue<>(Collections.reverseOrder());
-        this.large = new PriorityQueue<>();
+        this.low = new PriorityQueue<>(Collections.reverseOrder());
+        this.high = new PriorityQueue<>();
     }
 
     public void addNum(int num) {
-        small.offer(num);
-        large.offer(small.poll());
+        low.offer(num);
+        high.offer(low.poll());  // move low's largest up so every low <= every high
 
-        if (large.size() > small.size()) {
-            small.offer(large.poll());
+        if (high.size() > low.size()) {  // keep low the same size or one larger
+            low.offer(high.poll());
         }
     }
 
     public double findMedian() {
-        if (small.size() > large.size()) {
-            return small.peek();
+        if (low.size() > high.size()) {
+            return low.peek();
         }
-        return (small.peek() + large.peek()) / 2.0;
+        return (low.peek() + high.peek()) / 2.0;
     }
 }

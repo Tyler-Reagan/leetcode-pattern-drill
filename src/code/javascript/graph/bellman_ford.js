@@ -1,24 +1,21 @@
-const bellmanFord = (n, edges, source) => {
-    let distances = new Array(n).fill(Infinity)
-    distances[source] = 0
+const bellmanFord = (n, edges, source) => { // edges = [[u, v, weight], ...]
+    const dist = new Array(n).fill(Infinity)
+    dist[source] = 0
 
-    for (let i = 0; i < n - 1; i++) {
-        for (let j = 0; j < edges.length; j++) {
-            let [u, v, w] = edges[j]
-
-            if (distances[u] !== Infinity && distances[u] + w < distances[v]) {
-                distances[v] = distances[u] + w
+    for (let round = 0; round < n - 1; round++) { // after round r, dist covers paths of up to r edges; "at most k edges": k rounds, no cycle check
+        const prev = [...dist] // read last round's values so each round adds at most one edge
+        for (const [u, v, weight] of edges) {
+            if (prev[u] + weight < dist[v]) {
+                dist[v] = prev[u] + weight
             }
         }
     }
 
-    for (let i = 0; i < edges.length; i++) {
-        let [u, v, w] = edges[i]
-
-        if (distances[u] !== Infinity && distances[u] + w < distances[v]) {
-            return []
+    for (const [u, v, weight] of edges) {
+        if (dist[u] + weight < dist[v]) {
+            return null // still improving after n - 1 rounds: negative cycle
         }
     }
 
-    return distances
+    return dist
 }

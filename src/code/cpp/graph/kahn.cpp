@@ -1,40 +1,37 @@
-#include <vector>
-#include <unordered_map>
 #include <queue>
+#include <vector>
 
 using namespace std;
 
 
-vector<int> kahn_topological_sort(unordered_map<int, vector<int>>& graph) {
-    vector<int> result;
-    unordered_map<int, int> indegree;
-
-    for (auto& [node, neighbors] : graph) {
-        for (int neighbor : neighbors) {
+vector<int> topological_sort(int n, vector<vector<int>>& graph) {  // graph[node] = nodes it points to
+    vector<int> indegree(n, 0);  // edges coming into each node
+    for (int node = 0; node < n; node++) {
+        for (int neighbor : graph[node]) {
             indegree[neighbor]++;
         }
     }
 
     queue<int> que;
-
-    for (auto& [node, _] : graph) {
+    for (int node = 0; node < n; node++) {
         if (indegree[node] == 0) {
             que.push(node);
         }
     }
+    vector<int> order;
 
     while (!que.empty()) {
         int node = que.front();
         que.pop();
-        result.push_back(node);
+        order.push_back(node);
 
         for (int neighbor : graph[node]) {
             indegree[neighbor]--;
-            if (indegree[neighbor] == 0) {
+            if (indegree[neighbor] == 0) {  // everything pointing at it is already placed
                 que.push(neighbor);
             }
         }
     }
 
-    return (result.size() == graph.size()) ? result : vector<int>();
+    return (int)order.size() == n ? order : vector<int>();  // shorter means a cycle blocked some nodes
 }

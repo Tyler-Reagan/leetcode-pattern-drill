@@ -1,13 +1,9 @@
 def fn(arr):
-    if BASE_CASE:
-        return 0
+    n = len(arr)
+    best = [0] * (n + 1)  # best[i] = answer for arr[:i], the first i elements
+    best[0] = EMPTY  # answer for no elements
 
-    dp = [BASE_CASE] * (STATE_FOR_WHOLE_INPUT + 1)
+    for i in range(1, n + 1):  # smaller prefixes first, so everything best[i] reads is filled
+        best[i] = RECURRENCE  # from best[i - 1], best[i - 2], ... or best[j] for j < i
 
-    for STATE in range(SMALLEST_SUBPROBLEM, STATE_FOR_WHOLE_INPUT + 1):
-        if BASE_CASE:
-            dp[STATE] = BASE_CASE
-        else:
-            dp[STATE] = RECURRENCE_RELATION(STATE)
-
-    return dp[STATE_FOR_WHOLE_INPUT]
+    return best[n]

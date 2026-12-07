@@ -5,13 +5,13 @@ using namespace std;
 
 
 int kadane(vector<int>& arr) {
-    int curr_sub = arr[0];
-    int max_sub = arr[0];
+    int best_ending_here = arr[0];
+    int best = arr[0];
 
-    for (size_t i = 1; i < arr.size(); ++i) {
-        curr_sub = max(curr_sub + arr[i], arr[i]);
-        max_sub = max(max_sub, curr_sub);
+    for (int i = 1; i < (int)arr.size(); i++) {
+        best_ending_here = max(best_ending_here + arr[i], arr[i]);  // extend the run, or start over at arr[i]
+        best = max(best, best_ending_here);
     }
 
-    return max_sub;
+    return best;
 }

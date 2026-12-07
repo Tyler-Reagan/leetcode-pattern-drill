@@ -5,20 +5,19 @@ using namespace std;
 
 
 int fn(vector<int>& arr) {
-    int n = arr.size();
-    if (n == 0) return 0;
-
-    vector<int> dp(n, 1);
-    int ans = 1;
-
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < i; j++) {
-            if (CONDITION(arr[j], arr[i])) {
-                dp[i] = max(dp[i], dp[j] + 1);
-            }
-        }
-        ans = max(ans, dp[i]);
+    if (arr.empty()) {
+        return 0;
     }
 
-    return ans;
+    vector<int> best(arr.size(), 1);  // best[i] = longest valid subsequence ending at arr[i]
+
+    for (int i = 0; i < (int)arr.size(); i++) {
+        for (int j = 0; j < i; j++) {
+            if (CAN_FOLLOW) {  // can arr[i] come right after arr[j]? e.g. arr[j] < arr[i]
+                best[i] = max(best[i], best[j] + 1);
+            }
+        }
+    }
+
+    return *max_element(best.begin(), best.end());
 }

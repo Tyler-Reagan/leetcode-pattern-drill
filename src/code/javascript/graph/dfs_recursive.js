@@ -1,18 +1,24 @@
-const fn = (graph) => {
-    const dfs = (node) => {
-        let ans = 0
-        // TODO: logic
+const fn = (graph) => { // graph[node] = list of neighbors, nodes 0..n-1
+    const seen = new Set()
+
+    const dfs = (node) => { // returns the size of node's component
+        let size = 1 // TODO: or whatever each component reports
         for (const neighbor of graph[node]) {
             if (!seen.has(neighbor)) {
                 seen.add(neighbor)
-                ans += dfs(neighbor)
+                size += dfs(neighbor)
             }
         }
-
-        return ans
+        return size
     }
 
-    let seen = new Set([START_NODE])
+    const components = []
+    for (let start = 0; start < graph.length; start++) { // each unseen node starts a new component
+        if (!seen.has(start)) {
+            seen.add(start)
+            components.push(dfs(start))
+        }
+    }
 
-    return dfs(START_NODE)
+    return components // length = number of components, Math.max(...) = largest
 }

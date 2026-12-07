@@ -1,17 +1,18 @@
-function fn(arr) {
-    let window = new Set()
-    let ans = 0
+function fn(s) {
+    const counts = new Map() // char -> occurrences in s[left..right]
     let left = 0
+    let ans = 0
 
-    for (let right = 0; right < arr.length; right++) {
-        // TODO: add arr[right] to window
+    for (let right = 0; right < s.length; right++) {
+        const char = s[right]
+        counts.set(char, (counts.get(char) || 0) + 1)
 
-        while (WINDOW_CONDITION_BROKEN) {
-            // TODO: remove arr[left] from window
+        while (WINDOW_INVALID) { // e.g. counts.get(char) > 1 for no repeats
+            counts.set(s[left], counts.get(s[left]) - 1)
             left += 1
         }
 
-        // TODO: update ans
+        ans = Math.max(ans, right - left + 1)
     }
 
     return ans

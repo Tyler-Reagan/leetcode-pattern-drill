@@ -8,22 +8,22 @@ int fn(vector<int>& arr1, vector<int>& arr2) {
     int j = 0;
     int ans = 0;
 
-    while (i < arr1.size() && j < arr2.size()) {
-        // TODO: logic
-        if (CONDITION) {
+    while (i < (int)arr1.size() && j < (int)arr2.size()) {
+        // TODO: use arr1[i] and arr2[j] to update ans
+        if (TAKE_FROM_ARR1) {  // e.g. arr1[i] <= arr2[j]
             i++;
         } else {
             j++;
         }
     }
 
-    while (i < arr1.size()) {
-        // TODO: logic
+    while (i < (int)arr1.size()) {  // leftovers once arr2 runs out
+        // TODO: use arr1[i]
         i++;
     }
 
-    while (j < arr2.size()) {
-        // TODO: logic
+    while (j < (int)arr2.size()) {  // leftovers once arr1 runs out
+        // TODO: use arr2[j]
         j++;
     }
 

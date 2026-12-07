@@ -5,15 +5,15 @@ using namespace std;
 
 
 int fn(vector<int>& arr, int k) {
-    unordered_map<int, int> counts;
-    counts[0] = 1;
+    unordered_map<int, int> prefix_counts;  // prefix sum -> how many times seen
+    prefix_counts[0] = 1;  // the empty prefix
+    int prefix = 0;
     int ans = 0;
-    int curr = 0;
 
     for (int num : arr) {
-        // TODO: logic to change curr
-        ans += counts[curr - k];
-        counts[curr]++;
+        prefix += num;  // TODO: or whatever running value the problem uses
+        ans += prefix_counts[prefix - k];  // subarrays ending here that sum to k
+        prefix_counts[prefix]++;
     }
 
     return ans;

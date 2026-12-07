@@ -18,7 +18,10 @@ public:
     }
 
     int find(int a) {
-        return a == root[a] ? a : root[a] = find(root[a]);
+        if (root[a] != a) {
+            root[a] = find(root[a]);  // path compression: point straight at the root
+        }
+        return root[a];
     }
 
     void unionSets(int a, int b) {

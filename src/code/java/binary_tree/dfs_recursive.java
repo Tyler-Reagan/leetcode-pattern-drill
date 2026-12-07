@@ -1,13 +1,15 @@
-public int dfs(TreeNode root) {
-    if (root == null) {
-        return 0;
+public int fn(TreeNode root) {
+    return dfs(root);
+}
+
+// add parameters for values passed down, e.g. dfs(node, maxSoFar)
+private int dfs(TreeNode node) {
+    if (node == null) {
+        return EMPTY;  // answer for an empty subtree
     }
 
-    int ans = 0;
+    int left = dfs(node.left);
+    int right = dfs(node.right);
 
-    // TODO: logic
-    ans += dfs(root.left);
-    ans += dfs(root.right);
-
-    return ans;
+    return COMBINE;  // this subtree's answer from node.val, left and right
 }

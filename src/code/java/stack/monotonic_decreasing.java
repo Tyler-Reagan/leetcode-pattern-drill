@@ -1,16 +1,18 @@
+import java.util.Arrays;
 import java.util.Stack;
 
 
-public int fn(int[] arr) {
-    Stack<Integer> stack = new Stack<>();
-    int ans = 0;
+public int[] fn(int[] arr) {
+    Stack<Integer> stack = new Stack<>();  // indices; their values decrease from bottom to top
+    int[] ans = new int[arr.length];  // ans[i] = next greater value after arr[i], or -1
+    Arrays.fill(ans, -1);
 
-    for (int num : arr) {
-        while (!stack.isEmpty() && stack.peek() < num) {
-            // TODO: logic
-            stack.pop();
+    for (int i = 0; i < arr.length; i++) {
+        int num = arr[i];
+        while (!stack.isEmpty() && arr[stack.peek()] < num) {
+            ans[stack.pop()] = num;  // TODO: num is the first greater value after the popped index
         }
-        stack.push(num);
+        stack.push(i);
     }
 
     return ans;

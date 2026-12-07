@@ -5,22 +5,29 @@
 using namespace std;
 
 
-int fn(vector<vector<int>>& graph) {
+int fn(vector<vector<int>>& graph, int start, int target) {  // graph[node] = list of neighbors
     queue<int> que;
-    unordered_set<int> seen;
-    que.push(START_NODE);
-    seen.insert(START_NODE);
-    int ans = 0;
+    que.push(start);
+    unordered_set<int> seen = {start};  // mark when queued, not when popped, so nothing is queued twice
+    int steps = 0;
 
     while (!que.empty()) {
-        int node = que.front();
-        que.pop();
-        // TODO: logic
-        for (int neighbor: graph[node]) {
-            if (seen.find(neighbor) == seen.end()) {
-                seen.insert(neighbor);
-                que.push(neighbor);
+        int level_size = que.size();  // every node at distance steps
+        for (int i = 0; i < level_size; i++) {
+            int node = que.front();
+            que.pop();
+            if (node == target) {
+                return steps;
+            }
+            for (int neighbor : graph[node]) {
+                if (!seen.count(neighbor)) {
+                    seen.insert(neighbor);
+                    que.push(neighbor);
+                }
             }
         }
+        steps++;
     }
+
+    return -1;  // target unreachable
 }

@@ -3,27 +3,30 @@ import java.util.Map;
 
 
 public int fn(int[] arr, int k) {
-    return atMost(arr, k) - atMost(arr, k - 1);
+    return countAtMost(arr, k) - countAtMost(arr, k - 1);  // exactly k = at most k minus at most k - 1
 }
 
-private int atMost(int[] arr, int limit) {
+// subarrays whose window stays within limit
+private int countAtMost(int[] arr, int limit) {
     if (limit < 0) return 0;
+
     Map<Integer, Integer> counts = new HashMap<>();
     int left = 0;
-    int ans = 0;
+    int total = 0;
 
     for (int right = 0; right < arr.length; right++) {
         counts.merge(arr[right], 1, Integer::sum);
 
-        while (WINDOW_EXCEEDS_LIMIT) {
-            int next = counts.get(arr[left]) - 1;
-            if (next == 0) counts.remove(arr[left]);
-            else counts.put(arr[left], next);
+        while (OVER_LIMIT) {  // e.g. counts.size() > limit
+            counts.merge(arr[left], -1, Integer::sum);
+            if (counts.get(arr[left]) == 0) {
+                counts.remove(arr[left]);
+            }
             left++;
         }
 
-        ans += right - left + 1;
+        total += right - left + 1;  // every valid window that ends at right
     }
 
-    return ans;
+    return total;
 }

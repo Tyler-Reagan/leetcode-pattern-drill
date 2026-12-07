@@ -1,6 +1,7 @@
 const fn = (head) => {
     if (!head || !head.next) return
 
+    // split: slow stops at the end of the first half
     let slow = head
     let fast = head.next
     while (fast && fast.next) {
@@ -11,6 +12,7 @@ const fn = (head) => {
     let second = slow.next
     slow.next = null
 
+    // reverse the second half
     let prev = null
     while (second) {
         const nxt = second.next
@@ -19,14 +21,15 @@ const fn = (head) => {
         second = nxt
     }
 
+    // merge: alternate one node from each half
     let first = head
     second = prev
     while (second) {
-        const tmp1 = first.next
-        const tmp2 = second.next
+        const firstNext = first.next
+        const secondNext = second.next
         first.next = second
-        second.next = tmp1
-        first = tmp1
-        second = tmp2
+        second.next = firstNext
+        first = firstNext
+        second = secondNext
     }
 }

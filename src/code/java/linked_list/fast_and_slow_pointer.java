@@ -1,13 +1,12 @@
-public int fn(ListNode head) {
+public ListNode fn(ListNode head) {
     ListNode slow = head;
     ListNode fast = head;
-    int ans = 0;
 
     while (fast != null && fast.next != null) {
-        // TODO: logic
         slow = slow.next;
         fast = fast.next.next;
+        // TODO: per-step check, e.g. slow == fast means there's a cycle
     }
 
-    return ans;
+    return slow;  // the middle node (the second one when the length is even)
 }

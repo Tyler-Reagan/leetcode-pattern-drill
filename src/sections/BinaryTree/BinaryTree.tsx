@@ -35,7 +35,7 @@ export default function BinaryTree() {
                 </Tabs>
             </section>
             <section id="tree-dfs-iterative">
-                <Tabs title="DFS (iterative)">
+                <Tabs title="DFS (iterative, in-order)">
                     <Tabs.Tab code={DFSiterativePY} language="python" />
                     <Tabs.Tab code={DFSiterativeJS} language="javascript" />
                     <Tabs.Tab code={DFSiterativeJAVA} language="java" />

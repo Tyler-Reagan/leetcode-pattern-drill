@@ -1,17 +1,17 @@
 const fn = (arr) => {
-    let window = 0
-    let ans = 0
+    let window = 0 // summary of arr[left..right]: a sum, a count, ...
     let left = 0
+    let ans = 0
 
     for (let right = 0; right < arr.length; right++) {
-        // TODO: add arr[right] to window
+        window += arr[right]
 
-        while (WINDOW_CONDITION_BROKEN) {
-            // TODO: remove arr[left] from window
+        while (WINDOW_INVALID) { // e.g. window > k; fixed size k: right - left + 1 > k
+            window -= arr[left]
             left++
         }
 
-        // TODO: update ans
+        ans = Math.max(ans, right - left + 1) // TODO: or whatever ans tracks
     }
 
     return ans

@@ -5,7 +5,10 @@ class UnionFind {
     }
 
     find(a) {
-        return a === this.root[a] ? a : this.find(this.root[a])
+        if (this.root[a] !== a) {
+            this.root[a] = this.find(this.root[a]) // path compression: point straight at the root
+        }
+        return this.root[a]
     }
 
     union(a, b) {

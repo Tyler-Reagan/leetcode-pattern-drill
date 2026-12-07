@@ -1,16 +1,16 @@
 def fn(arr):
-    def check(x):
-        return BOOLEAN
+    def works(x):  # as x grows: False, ..., False, True, ..., True
+        return WORKS  # e.g. can every pile be eaten at speed x in time?
 
-    left = MINIMUM_POSSIBLE_ANSWER
-    right = MAXIMUM_POSSIBLE_ANSWER
+    left = SMALLEST_POSSIBLE
+    right = LARGEST_POSSIBLE
 
     while left <= right:
         mid = (left + right) // 2
 
-        if check(mid):
-            right = mid - 1
+        if works(mid):
+            right = mid - 1  # mid works; look for something smaller
         else:
             left = mid + 1
 
-    return left
+    return left  # smallest x that works

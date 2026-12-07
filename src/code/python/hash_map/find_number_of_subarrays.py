@@ -2,13 +2,14 @@ from collections import defaultdict
 
 
 def fn(arr, k):
-    counts = defaultdict(int)
-    counts[0] = 1
-    ans = curr = 0
+    prefix_counts = defaultdict(int)  # prefix sum -> how many times seen
+    prefix_counts[0] = 1  # the empty prefix
+    prefix = 0
+    ans = 0
 
     for num in arr:
-        # TODO: logic to change curr
-        ans += counts[curr - k]
-        counts[curr] += 1
+        prefix += num  # TODO: or whatever running value the problem uses
+        ans += prefix_counts[prefix - k]  # subarrays ending here that sum to k
+        prefix_counts[prefix] += 1
 
     return ans

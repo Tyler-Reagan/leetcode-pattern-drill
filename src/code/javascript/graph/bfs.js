@@ -1,25 +1,25 @@
-const fn = (graph) => {
-    let que = [START_NODE]
-    let seen = new Set([START_NODE])
-    let ans = 0
+const fn = (graph, start, target) => { // graph[node] = list of neighbors
+    const queue = [start]
+    let head = 0 // queue[head..] is what's still waiting
+    const seen = new Set([start]) // mark when queued, not when popped, so nothing is queued twice
+    let steps = 0
 
-    while (que.length) {
-        let currentLength = que.length
-        let nextQue = []
-
-        for (let i = 0; i < currentLength; i++) {
-            let node = que[i]
-            // TODO: logic
+    while (head < queue.length) {
+        const levelEnd = queue.length // every node at distance steps
+        while (head < levelEnd) {
+            const node = queue[head++]
+            if (node === target) {
+                return steps
+            }
             for (const neighbor of graph[node]) {
                 if (!seen.has(neighbor)) {
                     seen.add(neighbor)
-                    nextQue.push(neighbor)
+                    queue.push(neighbor)
                 }
             }
         }
-
-        que = nextQue
+        steps++
     }
 
-    return ans
+    return -1 // target unreachable
 }

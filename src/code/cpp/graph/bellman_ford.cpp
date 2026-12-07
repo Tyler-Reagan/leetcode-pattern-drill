@@ -1,35 +1,30 @@
+#include <climits>
+#include <tuple>
 #include <vector>
-#include <utility>
-#include <limits>
 
 using namespace std;
 
 
-vector<int> bellman_ford(int n, vector<pair<pair<int, int>, int>>& edges, int source) {
-    vector<int> distances(n, numeric_limits<int>::max());
-    distances[source] = 0;
+// edges = {(u, v, weight), ...}; returns {} on a negative cycle
+vector<int> bellman_ford(int n, vector<tuple<int, int, int>>& edges, int source) {
+    const int INF = INT_MAX;
+    vector<int> dist(n, INF);
+    dist[source] = 0;
 
-    for (int i = 0; i < n - 1; ++i) {
-        for (const auto& edge : edges) {
-            int u = edge.first.first;
-            int v = edge.first.second;
-            int w = edge.second;
-
-            if (distances[u] != numeric_limits<int>::max() && distances[u] + w < distances[v]) {
-                distances[v] = distances[u] + w;
+    for (int i = 0; i < n - 1; i++) {  // after round r, dist covers paths of up to r edges; "at most k edges": k rounds, no cycle check
+        vector<int> prev = dist;  // read last round's values so each round adds at most one edge
+        for (auto& [u, v, weight] : edges) {
+            if (prev[u] != INF && prev[u] + weight < dist[v]) {  // INF + weight would overflow
+                dist[v] = prev[u] + weight;
             }
         }
     }
 
-    for (const auto& edge : edges) {
-        int u = edge.first.first;
-        int v = edge.first.second;
-        int w = edge.second;
-
-        if (distances[u] != numeric_limits<int>::max() && distances[u] + w < distances[v]) {
-            return vector<int>();
+    for (auto& [u, v, weight] : edges) {
+        if (dist[u] != INF && dist[u] + weight < dist[v]) {
+            return {};  // still improving after n - 1 rounds: negative cycle
         }
     }
 
-    return distances;
+    return dist;
 }

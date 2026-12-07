@@ -2,22 +2,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-Map<STATE, Integer> memo = new HashMap<>();
+Map<Integer, Integer> memo = new HashMap<>();
 
 public int fn(int[] arr) {
-    return dp(STATE_FOR_WHOLE_INPUT, arr);
+    memo.clear();
+    return best(arr.length, arr);
 }
 
-public int dp(STATE, int[] arr) {
-    if (BASE_CASE) {
-        return 0;
+// best(i) = answer for arr[0..i-1], the first i elements
+public int best(int i, int[] arr) {
+    if (i == 0) {
+        return EMPTY;  // answer for no elements
     }
 
-    if (memo.contains(STATE)) {
-        return memo.get(STATE);
+    if (memo.containsKey(i)) {
+        return memo.get(i);
     }
 
-    int ans = RECURRENCE_RELATION(STATE);
-    memo.put(STATE, ans);
+    int ans = RECURRENCE;  // from best(i - 1, arr), best(i - 2, arr), ... or best(j, arr) for j < i
+    memo.put(i, ans);
     return ans;
 }

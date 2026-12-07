@@ -1,25 +1,34 @@
+import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 
-public int fn(TreeNode root) {
-    Queue<TreeNode> que = new LinkedList<>();
-    que.add(root);
-    int ans = 0;
+public List<List<Integer>> fn(TreeNode root) {
+    if (root == null) {
+        return new ArrayList<>();
+    }
 
-    while (!que.isEmpty()) {
-        int currentLength = que.size();
-        // TODO: logic for current level
-        for (int i = 0; i < currentLength; i++) {
-            TreeNode node = que.remove();
-            // TODO: logic
+    Queue<TreeNode> queue = new LinkedList<>();
+    queue.add(root);
+    List<List<Integer>> ans = new ArrayList<>();
+
+    while (!queue.isEmpty()) {
+        List<Integer> level = new ArrayList<>();
+        int levelSize = queue.size();  // the queue holds exactly one level right now
+
+        for (int i = 0; i < levelSize; i++) {
+            TreeNode node = queue.remove();
+            level.add(node.val);
             if (node.left != null) {
-                que.add(node.left);
+                queue.add(node.left);
             }
             if (node.right != null) {
-                que.add(node.right);
+                queue.add(node.right);
             }
         }
+
+        ans.add(level);  // TODO: or whatever each level contributes
     }
 
     return ans;

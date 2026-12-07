@@ -1,20 +1,21 @@
 public int fn(int[] arr) {
-    int left = MINIMUM_POSSIBLE_ANSWER;
-    int right = MAXIMUM_POSSIBLE_ANSWER;
+    int left = SMALLEST_POSSIBLE;
+    int right = LARGEST_POSSIBLE;
 
     while (left <= right) {
         int mid = left + (right - left) / 2;
 
-        if (check(mid)) {
-            left = mid + 1;
+        if (works(arr, mid)) {
+            left = mid + 1;  // mid works; look for something larger
         } else {
             right = mid - 1;
         }
     }
 
-    return right;
+    return right;  // largest x that works
 }
 
-public boolean check(int x) {
-    return BOOLEAN
+// as x grows: true, ..., true, false, ..., false
+private boolean works(int[] arr, int x) {
+    return WORKS;  // e.g. can the balls be placed at least x apart?
 }

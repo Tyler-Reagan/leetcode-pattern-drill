@@ -1,15 +1,10 @@
-import java.util.ArrayList;
-import java.util.List;
-
-
 public int[] fn(int[] arr) {
-    int n = arr.length;
-    int[] prefix = new int[n];
-    prefix[0] = arr[0];
+    int[] prefix = new int[arr.length + 1];  // prefix[i] = sum of arr[0..i-1]
 
-    for (int i = 1; i < n; i++) {
-        prefix[i] = prefix[i - 1] + arr[i];
+    for (int i = 0; i < arr.length; i++) {
+        prefix[i + 1] = prefix[i] + arr[i];
     }
 
+    // sum of arr[left..right], inclusive: prefix[right + 1] - prefix[left]
     return prefix;
 }

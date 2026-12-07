@@ -1,16 +1,16 @@
 def fn(arr):
-    def check(x):
-        return BOOLEAN
+    def works(x):  # as x grows: True, ..., True, False, ..., False
+        return WORKS  # e.g. can the balls be placed at least x apart?
 
-    left = MINIMUM_POSSIBLE_ANSWER
-    right = MAXIMUM_POSSIBLE_ANSWER
+    left = SMALLEST_POSSIBLE
+    right = LARGEST_POSSIBLE
 
     while left <= right:
         mid = (left + right) // 2
 
-        if check(mid):
-            left = mid + 1
+        if works(mid):
+            left = mid + 1  # mid works; look for something larger
         else:
             right = mid - 1
 
-    return right
+    return right  # largest x that works

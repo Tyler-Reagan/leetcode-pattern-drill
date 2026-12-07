@@ -1,11 +1,12 @@
 public int kadane(int[] arr) {
-    int currSub = arr[0];
-    int maxSub = arr[0];
+    int bestEndingHere = arr[0];
+    int best = arr[0];
 
     for (int i = 1; i < arr.length; i++) {
-        currSub = Math.max(currSub + arr[i], arr[i]);
-        maxSub = Math.max(maxSub, currSub);
+        int num = arr[i];
+        bestEndingHere = Math.max(bestEndingHere + num, num);  // extend the run, or start over at num
+        best = Math.max(best, bestEndingHere);
     }
 
-    return maxSub;
+    return best;
 }

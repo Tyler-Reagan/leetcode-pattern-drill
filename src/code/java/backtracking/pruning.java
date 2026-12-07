@@ -2,29 +2,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public List<List<Integer>> fn(int[] candidates) {
+public List<List<Integer>> fn(int n) {
     List<List<Integer>> ans = new ArrayList<>();
-    backtrack(new ArrayList<>(), INITIAL_STATE, candidates, ans);
+    List<Integer> path = new ArrayList<>();  // choices made so far
+
+    backtrack(n, path, ans);
     return ans;
 }
 
-private void backtrack(
-    List<Integer> curr, STATE state, int[] candidates, List<List<Integer>> ans
-) {
-    if (BASE_CASE) {
-        ans.add(new ArrayList<>(curr));
+private void backtrack(int n, List<Integer> path, List<List<Integer>> ans) {
+    if (IS_COMPLETE) {  // e.g. path.size() == n
+        ans.add(new ArrayList<>(path));  // copy: path keeps changing
         return;
     }
 
-    for (int choice : candidates) {
-        if (!isValid(choice, state)) {
+    for (int choice : CHOICES) {  // e.g. range 0..n-1
+        if (!IS_VALID(choice)) {  // prune: this branch can't lead to an answer
             continue;
         }
 
-        // TODO: update state
-        curr.add(choice);
-        backtrack(curr, state, candidates, ans);
-        // TODO: undo state
-        curr.remove(curr.size() - 1);
+        path.add(choice);  // TODO: also mark choice in any lookup sets
+        backtrack(n, path, ans);
+        path.remove(path.size() - 1);  // TODO: and unmark it
     }
 }

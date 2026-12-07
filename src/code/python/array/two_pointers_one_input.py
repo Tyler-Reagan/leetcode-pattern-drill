@@ -1,11 +1,11 @@
 def fn(arr):
-    ans = 0
     left = 0
     right = len(arr) - 1
+    ans = 0
 
     while left < right:
-        # TODO: logic with left and right
-        if CONDITION:
+        # TODO: use arr[left] and arr[right] to update ans
+        if MOVE_LEFT:  # e.g. arr[left] + arr[right] < target
             left += 1
         else:
             right -= 1

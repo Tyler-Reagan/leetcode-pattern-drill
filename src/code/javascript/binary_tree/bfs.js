@@ -1,24 +1,28 @@
 const fn = (root) => {
-    let que = [root]
-    let ans = 0
+    if (!root) {
+        return []
+    }
 
-    while (que.length) {
-        let currentLength = que.length
-        let nextQue = []
-        // TODO: logic for current level
+    const queue = [root]
+    let head = 0 // queue[head..] is what's still waiting
+    const ans = []
 
-        for (let i = 0; i < currentLength; i++) {
-            let node = que[i]
-            // TODO: logic
+    while (head < queue.length) {
+        const level = []
+        const levelEnd = queue.length // the queue holds exactly one level right now
+
+        while (head < levelEnd) {
+            const node = queue[head++]
+            level.push(node.val)
             if (node.left) {
-                nextQue.push(node.left)
+                queue.push(node.left)
             }
             if (node.right) {
-                nextQue.push(node.right)
+                queue.push(node.right)
             }
         }
 
-        que = nextQue
+        ans.push(level) // TODO: or whatever each level contributes
     }
 
     return ans

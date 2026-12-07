@@ -6,33 +6,33 @@ import java.util.Queue;
 public int[][] fn(int[][] grid) {
     int rows = grid.length;
     int cols = grid[0].length;
-    int[][] dist = new int[rows][cols];
-    Queue<int[]> que = new LinkedList<>();
+    int[][] dist = new int[rows][cols];  // -1 = not reached yet
+    Queue<int[]> queue = new LinkedList<>();
     int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
-    // every source starts at distance 0, all in the queue before the first pop
-    for (int r = 0; r < rows; r++) {
+    for (int r = 0; r < rows; r++) {  // every source starts at distance 0, all queued before the first pop
         Arrays.fill(dist[r], -1);
         for (int c = 0; c < cols; c++) {
-            if (grid[r][c] == SOURCE) {
+            if (IS_SOURCE) {  // e.g. grid[r][c] == 2
                 dist[r][c] = 0;
-                que.offer(new int[]{r, c});
+                queue.offer(new int[]{r, c});
             }
         }
     }
 
-    while (!que.isEmpty()) {
-        int[] cell = que.remove();
+    while (!queue.isEmpty()) {
+        int[] cell = queue.remove();
         int r = cell[0];
         int c = cell[1];
-        // TODO: Logic
-        for (int[] d: directions) {
+        for (int[] d : directions) {
             int nr = r + d[0];
             int nc = c + d[1];
-            // TODO: skip cells that can't be entered
-            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && dist[nr][nc] == -1) {
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || dist[nr][nc] != -1) {
+                continue;
+            }
+            if (CAN_ENTER) {  // e.g. grid[nr][nc] == 1
                 dist[nr][nc] = dist[r][c] + 1;
-                que.offer(new int[]{nr, nc});
+                queue.offer(new int[]{nr, nc});
             }
         }
     }

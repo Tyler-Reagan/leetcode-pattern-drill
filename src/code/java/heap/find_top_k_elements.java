@@ -2,21 +2,20 @@ import java.util.PriorityQueue;
 
 
 public int[] fn(int[] arr, int k) {
-    PriorityQueue<Integer> heap = new PriorityQueue<>(CRITERIA);
+    // min-heap of {priority, num}: the k best so far; heap.peek() is the weakest of them
+    PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 
-    for (int num: arr) {
-        // TODO: logic to push onto heap according to problem's criteria
-        heap.add(num);
-
+    for (int num : arr) {
+        heap.offer(new int[]{PRIORITY, num});  // e.g. num, a frequency, or -distance
         if (heap.size() > k) {
-            heap.remove();
+            heap.poll();  // drop the weakest so k remain
         }
     }
 
-    int[] ans = new int[k];
-
-    for (int i = 0; i < k; i++) {
-        ans[i] = heap.remove();
+    int[] ans = new int[heap.size()];
+    int i = 0;
+    for (int[] entry : heap) {
+        ans[i++] = entry[1];
     }
 
     return ans;

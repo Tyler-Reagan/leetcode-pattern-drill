@@ -1,13 +1,15 @@
-int fn(ListNode* head) {
+using namespace std;
+
+
+ListNode* fn(ListNode* head) {
     ListNode* slow = head;
     ListNode* fast = head;
-    int ans = 0;
 
     while (fast && fast->next) {
-        // TODO: logic
         slow = slow->next;
         fast = fast->next->next;
+        // TODO: per-step check, e.g. slow == fast means there's a cycle
     }
 
-    return ans;
+    return slow;  // the middle node (the second one when the length is even)
 }

@@ -19,10 +19,10 @@ class UnionFind {
     }
 
     public int find(int a) {
-        if (a == root[a]) {
-            return a;
+        if (root[a] != a) {
+            root[a] = find(root[a]);  // path compression: point straight at the root
         }
-        return root[a] = find(root[a]);
+        return root[a];
     }
 
     public void union(int a, int b) {

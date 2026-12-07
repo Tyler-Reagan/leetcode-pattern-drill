@@ -1,29 +1,32 @@
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 
 
-public int fn(int[][] graph) {
-    Queue<Integer> que = new LinkedList<>();
+public int fn(int[][] graph, int start, int target) {  // graph[node] = list of neighbors
+    Queue<Integer> queue = new LinkedList<>();
+    queue.add(start);
     Set<Integer> seen = new HashSet<>();
-    que.offer(START_NODE);
-    seen.add(START_NODE);
-    int ans = 0;
+    seen.add(start);  // mark when queued, not when popped, so nothing is queued twice
+    int steps = 0;
 
-    while (!que.isEmpty()) {
-        int node = que.remove();
-        // TODO: Logic
-        for (int neighbor: graph[node]) {
-            if (!seen.contains(neighbor)) {
-                seen.add(neighbor);
-                que.add(neighbor);
+    while (!queue.isEmpty()) {
+        int levelSize = queue.size();  // every node at distance steps
+        for (int i = 0; i < levelSize; i++) {
+            int node = queue.remove();
+            if (node == target) {
+                return steps;
+            }
+            for (int neighbor : graph[node]) {
+                if (!seen.contains(neighbor)) {
+                    seen.add(neighbor);
+                    queue.add(neighbor);
+                }
             }
         }
+        steps++;
     }
 
-    return ans;
+    return -1;  // target unreachable
 }

@@ -1,20 +1,20 @@
 const fn = (arr) => {
-    const check = (x) => {
-        return BOOLEAN
+    const works = (x) => { // as x grows: true, ..., true, false, ..., false
+        return WORKS // e.g. can the balls be placed at least x apart?
     }
 
-    let left = MINIMUM_POSSIBLE_ANSWER
-    let right = MAXMIMUM_POSSIBLE_ANSWER
+    let left = SMALLEST_POSSIBLE
+    let right = LARGEST_POSSIBLE
 
     while (left <= right) {
-        let mid = Math.floor((left + right) / 2)
+        const mid = Math.floor((left + right) / 2)
 
-        if (check(mid)) {
-            left = mid + 1
+        if (works(mid)) {
+            left = mid + 1 // mid works; look for something larger
         } else {
             right = mid - 1
         }
     }
 
-    return right
+    return right // largest x that works
 }
