@@ -1,23 +1,23 @@
 // LeetCode provides MinPriorityQueue / MaxPriorityQueue
 class MedianFinder {
     constructor() {
-        this.small = new MaxPriorityQueue()
-        this.large = new MinPriorityQueue()
+        this.low = new MaxPriorityQueue() // lower half
+        this.high = new MinPriorityQueue() // upper half
     }
 
     addNum(num) {
-        this.small.enqueue(num)
-        this.large.enqueue(this.small.dequeue())
+        this.low.enqueue(num)
+        this.high.enqueue(this.low.dequeue()) // move low's largest up so every low <= every high
 
-        if (this.large.size() > this.small.size()) {
-            this.small.enqueue(this.large.dequeue())
+        if (this.high.size() > this.low.size()) { // keep low the same size or one larger
+            this.low.enqueue(this.high.dequeue())
         }
     }
 
     findMedian() {
-        if (this.small.size() > this.large.size()) {
-            return this.small.front()
+        if (this.low.size() > this.high.size()) {
+            return this.low.front()
         }
-        return (this.small.front() + this.large.front()) / 2
+        return (this.low.front() + this.high.front()) / 2
     }
 }

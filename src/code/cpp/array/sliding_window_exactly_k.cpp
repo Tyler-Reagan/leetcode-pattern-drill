@@ -4,28 +4,30 @@
 using namespace std;
 
 
-int atMost(vector<int>& arr, int limit) {
+int count_at_most(vector<int>& arr, int limit) {  // subarrays whose window stays within limit
     if (limit < 0) return 0;
+
     unordered_map<int, int> counts;
     int left = 0;
-    int ans = 0;
+    int total = 0;
 
     for (int right = 0; right < (int)arr.size(); right++) {
         counts[arr[right]]++;
 
-        while (WINDOW_EXCEEDS_LIMIT) {
-            if (--counts[arr[left]] == 0) {
+        while (OVER_LIMIT) {  // e.g. (int)counts.size() > limit
+            counts[arr[left]]--;
+            if (counts[arr[left]] == 0) {
                 counts.erase(arr[left]);
             }
             left++;
         }
 
-        ans += right - left + 1;
+        total += right - left + 1;  // every valid window that ends at right
     }
 
-    return ans;
+    return total;
 }
 
 int fn(vector<int>& arr, int k) {
-    return atMost(arr, k) - atMost(arr, k - 1);
+    return count_at_most(arr, k) - count_at_most(arr, k - 1);  // exactly k = at most k minus at most k - 1
 }

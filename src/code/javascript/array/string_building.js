@@ -1,19 +1,9 @@
-const fn = (arr) => {
-    let ans = []
+const fn = (s) => {
+    const parts = []
 
-    for (const c of arr) {
-        ans.push(c)
+    for (const char of s) {
+        parts.push(char) // TODO: append whatever piece belongs in the output
     }
 
-    return ans.join('')
-}
-
-const fn = (arr) => {
-    let ans = ''
-
-    for (const c of arr) {
-        ans += c
-    }
-
-    return ans
+    return parts.join('') // one O(n) join; += in a loop can be O(n^2)
 }

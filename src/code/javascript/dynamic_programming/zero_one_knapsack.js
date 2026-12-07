@@ -1,14 +1,19 @@
-const fn = (weights, values, capacity) => {
-    const dp = new Array(capacity + 1).fill(0)
+// Slot          Can reach   Count ways   Max value
+// NOTHING       false       0            -Infinity
+// EMPTY         true        1            0
+// EXTEND(r)     r           r            r + value
+// MERGE(a, b)   a || b      a + b        Math.max(a, b)
 
-    for (let i = 0; i < weights.length; i++) {
-        const w = weights[i]
-        const v = values[i]
-        // backward loop uses each item once
-        for (let c = capacity; c >= w; c--) {
-            dp[c] = Math.max(dp[c], dp[c - w] + v)
+
+const fn = (sizes, goal) => {
+    const best = new Array(goal + 1).fill(NOTHING) // best[x] = answer for a total of exactly x
+    best[0] = EMPTY // total 0: choose nothing
+
+    for (const size of sizes) {
+        for (let x = goal; x >= size; x--) { // backward: best[x - size] doesn't use this item yet, so it's used at most once
+            best[x] = MERGE(best[x], EXTEND(best[x - size]))
         }
     }
 
-    return dp[capacity]
+    return best[goal]
 }

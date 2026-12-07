@@ -1,18 +1,17 @@
 public int fn(int[] arr) {
-    int n = arr.length;
-    int window = 0;
+    int window = 0;  // summary of arr[left..right]: a sum, a count, ...
     int left = 0;
     int ans = 0;
 
     for (int right = 0; right < arr.length; right++) {
-        // TODO: add arr[right] to window
+        window += arr[right];
 
-        while (WINDOW_CONDITION_BROKEN) {
-            // TODO: remove arr[left] from window
+        while (WINDOW_INVALID) {  // e.g. window > k; fixed size k: right - left + 1 > k
+            window -= arr[left];
             left++;
         }
 
-        // TODO: update ans
+        ans = Math.max(ans, right - left + 1);  // TODO: or whatever ans tracks
     }
 
     return ans;

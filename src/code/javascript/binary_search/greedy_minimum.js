@@ -1,20 +1,20 @@
 const fn = (arr) => {
-    const check = (x) => {
-        return BOOLEAN
+    const works = (x) => { // as x grows: false, ..., false, true, ..., true
+        return WORKS // e.g. can every pile be eaten at speed x in time?
     }
 
-    let left = MINIMUM_POSSIBLE_ANSWER
-    let right = MAXMIMUM_POSSIBLE_ANSWER
+    let left = SMALLEST_POSSIBLE
+    let right = LARGEST_POSSIBLE
 
     while (left <= right) {
-        let mid = Math.floor((left + right) / 2)
+        const mid = Math.floor((left + right) / 2)
 
-        if (check(mid)) {
-            right = mid - 1
+        if (works(mid)) {
+            right = mid - 1 // mid works; look for something smaller
         } else {
             left = mid + 1
         }
     }
 
-    return left
+    return left // smallest x that works
 }

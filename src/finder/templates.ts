@@ -331,7 +331,7 @@ const TEMPLATES: Record<string, TemplateEntry> = {
     'string-building': entry('efficient string building', StringBuildingPY, StringBuildingJS, StringBuildingJAVA, StringBuildingCPP),
     'tree-bfs': entry('BFS', TreeBfsPY, TreeBfsJS, TreeBfsJAVA, TreeBfsCPP),
     'tree-bst-walk': entry('BST walk (search / insert / LCA)', TreeBstWalkPY, TreeBstWalkJS, TreeBstWalkJAVA, TreeBstWalkCPP),
-    'tree-dfs-iterative': entry('DFS (iterative)', TreeDfsIterativePY, TreeDfsIterativeJS, TreeDfsIterativeJAVA, TreeDfsIterativeCPP),
+    'tree-dfs-iterative': entry('DFS (iterative, in-order)', TreeDfsIterativePY, TreeDfsIterativeJS, TreeDfsIterativeJAVA, TreeDfsIterativeCPP),
     'tree-dfs-recursive': entry('DFS (recursive)', TreeDfsRecursivePY, TreeDfsRecursiveJS, TreeDfsRecursiveJAVA, TreeDfsRecursiveCPP),
     'two-pointers-fast-slow-inplace': entry('two pointers: read/write in place', TwoPointersFastSlowInplacePY, TwoPointersFastSlowInplaceJS, TwoPointersFastSlowInplaceJAVA, TwoPointersFastSlowInplaceCPP),
     'two-pointers-one-input': entry('two pointers: one input, opposite ends', TwoPointersOneInputPY, TwoPointersOneInputJS, TwoPointersOneInputJAVA, TwoPointersOneInputCPP),

@@ -2,19 +2,24 @@ import java.util.Arrays;
 import java.util.List;
 
 
+// edges = [{u, v, weight}, ...]; returns null on a negative cycle
 public int[] bellmanFord(int n, List<int[]> edges, int source) {
-    int[] distances = new int[n];
-    Arrays.fill(distances, Integer.MAX_VALUE);
-    distances[source] = 0;
+    final int INF = Integer.MAX_VALUE;
+    int[] dist = new int[n];
+    Arrays.fill(dist, INF);
+    dist[source] = 0;
 
-    for (int i = 0; i < n - 1; i++) {
+    // after round r, dist covers paths of up to r edges; "at most k edges": k rounds, no cycle check
+    for (int round = 0; round < n - 1; round++) {
+        int[] prev = dist.clone();  // read last round's values so each round adds at most one edge
         for (int[] edge : edges) {
             int u = edge[0];
             int v = edge[1];
-            int w = edge[2];
+            int weight = edge[2];
 
-            if (distances[u] != Integer.MAX_VALUE && distances[u] + w < distances[v]) {
-                distances[v] = distances[u] + w;
+            // != INF guard: INF + weight would overflow (Python's inf + x stays inf)
+            if (prev[u] != INF && prev[u] + weight < dist[v]) {
+                dist[v] = prev[u] + weight;
             }
         }
     }
@@ -22,12 +27,12 @@ public int[] bellmanFord(int n, List<int[]> edges, int source) {
     for (int[] edge : edges) {
         int u = edge[0];
         int v = edge[1];
-        int w = edge[2];
+        int weight = edge[2];
 
-        if (distances[u] != Integer.MAX_VALUE && distances[u] + w < distances[v]) {
-            return new int[]{};
+        if (dist[u] != INF && dist[u] + weight < dist[v]) {
+            return null;  // still improving after n - 1 rounds: negative cycle
         }
     }
 
-    return distances;
+    return dist;
 }

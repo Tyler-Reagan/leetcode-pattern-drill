@@ -1,24 +1,25 @@
+#include <algorithm>
 #include <unordered_map>
+#include <vector>
 
 using namespace std;
 
 
-unordered_map<STATE, int> memo;
+int best(int i, vector<int>& arr, unordered_map<int, int>& memo) {  // best(i) = answer for arr[:i], the first i elements
+    if (i == 0) {
+        return EMPTY;  // answer for no elements
+    }
 
-int fn(vector<int>& arr) {
-    return dp(STATE_FOR_WHOLE_INPUT, arr);
+    if (memo.count(i)) {
+        return memo[i];
+    }
+
+    int ans = RECURRENCE;  // from best(i - 1, ...), best(i - 2, ...), ... or best(j, ...) for j < i
+    memo[i] = ans;
+    return ans;
 }
 
-int dp(STATE, vector<int>& arr) {
-    if (BASE_CASE) {
-        return 0;
-    }
-
-    if (memo.find(STATE) != memo.end()) {
-        return memo[STATE];
-    }
-
-    int ans = RECURRENCE_RELATION(STATE);
-    memo[STATE] = ans;
-    return ans;
+int fn(vector<int>& arr) {
+    unordered_map<int, int> memo;
+    return best(arr.size(), arr, memo);
 }

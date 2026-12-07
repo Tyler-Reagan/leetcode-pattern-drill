@@ -4,16 +4,16 @@
 using namespace std;
 
 
-int fn(vector<int>& arr) {
-    stack<int> stack;
-    int ans = 0;
+vector<int> fn(vector<int>& arr) {
+    stack<int> stk;  // indices; their values increase from bottom to top
+    vector<int> ans(arr.size(), -1);  // ans[i] = next smaller value after arr[i], or -1
 
-    for (int num : arr) {
-        while (!stack.empty() && stack.top() > num) {
-            // TODO: logic
-            stack.pop();
+    for (int i = 0; i < (int)arr.size(); i++) {
+        while (!stk.empty() && arr[stk.top()] > arr[i]) {
+            ans[stk.top()] = arr[i];  // TODO: arr[i] is the first smaller value after the popped index
+            stk.pop();
         }
-        stack.push(num);
+        stk.push(i);
     }
 
     return ans;

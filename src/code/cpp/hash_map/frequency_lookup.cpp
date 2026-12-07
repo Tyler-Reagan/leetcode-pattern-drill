@@ -5,19 +5,15 @@ using namespace std;
 
 
 int fn(vector<int>& arr, int target) {
-    unordered_map<int, int> counts;
-    unordered_map<int, int> seen;
+    unordered_map<int, int> counts;  // value -> occurrences so far
     int ans = 0;
 
-    for (int i = 0; i < (int)arr.size(); i++) {
-        int x = arr[i];
-        int complement = target - x;
-        if (seen.count(complement)) {
-            ans += counts[complement];
+    for (int num : arr) {
+        auto it = counts.find(target - num);
+        if (it != counts.end()) {
+            ans += it->second;  // pairs with an earlier value that sum to target
         }
-
-        seen[x] = i;
-        counts[x]++;
+        counts[num]++;
     }
 
     return ans;

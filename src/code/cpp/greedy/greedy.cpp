@@ -4,15 +4,15 @@
 using namespace std;
 
 
-bool fn(vector<int>& arr) {
-    int best = 0;
+bool fn(vector<int>& nums) {  // Jump Game: can you reach the last index?
+    int farthest = 0;  // farthest index reachable so far
 
-    for (int i = 0; i < (int)arr.size(); i++) {
-        if (i > best) {
-            return false;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        int jump = nums[i];
+        if (i > farthest) {
+            return false;  // stuck: nothing reachable gets to i
         }
-
-        best = max(best, i + arr[i]);
+        farthest = max(farthest, i + jump);
     }
 
     return true;

@@ -59,7 +59,7 @@ export const REFERENCE_TOC: TocEntry[] = [
         title: 'Binary Tree',
         links: [
             { href: '#tree-dfs-recursive', label: 'DFS (recursive)' },
-            { href: '#tree-dfs-iterative', label: 'DFS (iterative)' },
+            { href: '#tree-dfs-iterative', label: 'DFS (iterative, in-order)' },
             { href: '#tree-bfs', label: 'BFS' },
             { href: '#tree-bst-walk', label: 'BST walk (search / insert / LCA)' },
         ],

@@ -5,22 +5,34 @@
 using namespace std;
 
 
-int fn(vector<vector<int>>& graph) {
-    stack<int> stack;
+vector<int> fn(vector<vector<int>>& graph) {  // graph[node] = list of neighbors, nodes 0..n-1
     unordered_set<int> seen;
-    stack.push(START_NODE);
-    seen.insert(START_NODE);
-    int ans = 0;
+    vector<int> components;
 
-    while (!stack.empty()) {
-        int node = stack.top();
-        stack.pop();
-        // TODO: logic
-        for (int neighbor: graph[node]) {
-            if (seen.find(neighbor) == seen.end()) {
-                seen.insert(neighbor);
-                stack.push(neighbor);
+    for (int start = 0; start < (int)graph.size(); start++) {  // each unseen node starts a new component
+        if (seen.count(start)) {
+            continue;
+        }
+
+        seen.insert(start);
+        stack<int> stk;
+        stk.push(start);
+        int size = 0;  // TODO: or whatever each component reports
+
+        while (!stk.empty()) {
+            int node = stk.top();
+            stk.pop();
+            size++;
+            for (int neighbor : graph[node]) {
+                if (!seen.count(neighbor)) {
+                    seen.insert(neighbor);
+                    stk.push(neighbor);
+                }
             }
         }
+
+        components.push_back(size);
     }
+
+    return components;  // size() = number of components, max element = largest
 }

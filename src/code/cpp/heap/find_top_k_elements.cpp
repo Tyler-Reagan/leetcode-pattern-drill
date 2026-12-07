@@ -1,26 +1,25 @@
-#include <vector>
+#include <functional>
 #include <queue>
+#include <utility>
+#include <vector>
 
 using namespace std;
 
 
 vector<int> fn(vector<int>& arr, int k) {
-    priority_queue<int, vector<int>, greater<int>> min_heap;
-    vector<int> result;
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> heap;  // min-heap of the k best so far; heap.top() is the weakest of them
 
     for (int num : arr) {
-        // TODO: logic to push onto heap according to problem's criteria
-        min_heap.push(num);
-
-        if (min_heap.size() > k) {
-            min_heap.pop();
+        heap.push({PRIORITY, num});  // e.g. num, a frequency, or -distance
+        if ((int)heap.size() > k) {
+            heap.pop();  // drop the weakest so k remain
         }
     }
 
-    while (!min_heap.empty()) {
-        result.push_back(min_heap.top());
-        min_heap.pop();
+    vector<int> ans;
+    while (!heap.empty()) {
+        ans.push_back(heap.top().second);
+        heap.pop();
     }
-
-    return result;
+    return ans;
 }

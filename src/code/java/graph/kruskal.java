@@ -1,19 +1,20 @@
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 
-public List<int[]> kruskalMST(int n, List<int[]> edges) {
-    List<int[]> mst = new ArrayList<>();
+// edges = [{u, v, weight}, ...]
+public List<int[]> kruskal(int n, List<int[]> edges) {
     UnionFind uf = new UnionFind(n);
-    Collections.sort(edges, (a, b) -> Integer.compare(a[0], b[0]));
+    List<int[]> mst = new ArrayList<>();
 
-    for (int[] edge : edges) {
-        int weight = edge[0];
-        int u = edge[1];
-        int v = edge[2];
+    List<int[]> sorted = new ArrayList<>(edges);
+    sorted.sort((a, b) -> Integer.compare(a[2], b[2]));  // cheapest first
 
-        if (!uf.connected(u, v)) {
+    for (int[] edge : sorted) {
+        int u = edge[0];
+        int v = edge[1];
+
+        if (!uf.connected(u, v)) {  // skip edges that would close a cycle
             uf.union(u, v);
             mst.add(edge);
         }

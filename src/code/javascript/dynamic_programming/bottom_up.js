@@ -1,13 +1,11 @@
 const fn = (arr) => {
-    const dp = new Array(STATE_FOR_WHOLE_INPUT + 1).fill(BASE_CASE)
+    const n = arr.length
+    const best = new Array(n + 1).fill(0) // best[i] = answer for arr[0..i-1], the first i elements
+    best[0] = EMPTY // answer for no elements
 
-    for (let state = SMALLEST_SUBPROBLEM; state <= STATE_FOR_WHOLE_INPUT; state++) {
-        if (BASE_CASE) {
-            dp[state] = BASE_CASE
-        } else {
-            dp[state] = RECURRENCE_RELATION(state)
-        }
+    for (let i = 1; i <= n; i++) { // smaller prefixes first, so everything best[i] reads is filled
+        best[i] = RECURRENCE // from best[i - 1], best[i - 2], ... or best[j] for j < i
     }
 
-    return dp[STATE_FOR_WHOLE_INPUT]
+    return best[n]
 }

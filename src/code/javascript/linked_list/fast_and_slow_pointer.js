@@ -1,13 +1,12 @@
 const fn = (head) => {
-    let ans = 0
     let slow = head
     let fast = head
 
     while (fast && fast.next) {
-        // TODO: logic
         slow = slow.next
         fast = fast.next.next
+        // TODO: per-step check, e.g. slow === fast means there's a cycle
     }
 
-    return ans
+    return slow // the middle node (the second one when the length is even)
 }

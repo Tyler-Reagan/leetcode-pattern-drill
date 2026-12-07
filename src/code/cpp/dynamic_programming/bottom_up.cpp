@@ -4,20 +4,14 @@
 using namespace std;
 
 
-int fn(int arr[], int size) {
-    if (BASE_CASE) {
-        return 0;
+int fn(vector<int>& arr) {
+    int n = arr.size();
+    vector<int> best(n + 1, 0);  // best[i] = answer for arr[:i], the first i elements
+    best[0] = EMPTY;  // answer for no elements
+
+    for (int i = 1; i <= n; i++) {  // smaller prefixes first, so everything best[i] reads is filled
+        best[i] = RECURRENCE;  // from best[i - 1], best[i - 2], ... or best[j] for j < i
     }
 
-    vector<int> dp(STATE_FOR_WHOLE_INPUT + 1, BASE_CASE);
-
-    for (int state = SMALLEST_SUBPROBLEM; state <= STATE_FOR_WHOLE_INPUT; ++state) {
-        if (BASE_CASE) {
-            dp[state] = BASE_CASE;
-        } else {
-            dp[state] = RECURRENCE_RELATION(state);
-        }
-    }
-
-    return dp[STATE_FOR_WHOLE_INPUT];
+    return best[n];
 }

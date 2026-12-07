@@ -1,20 +1,18 @@
 const fn = (arr) => {
-    const dp = (STATE) => {
-        if (BASE_CASE) {
-            return 0
+    const memo = new Map()
+
+    const best = (i) => { // best(i) = answer for arr[0..i-1], the first i elements
+        if (i === 0) {
+            return EMPTY // answer for no elements
+        }
+        if (memo.has(i)) {
+            return memo.get(i)
         }
 
-        if (memo[STATE] != -1) {
-            return memo[STATE]
-        }
-
-        let ans = RECURRENCE_RELATION(STATE)
-        memo[STATE] = ans
-
+        const ans = RECURRENCE // from best(i - 1), best(i - 2), ... or best(j) for j < i
+        memo.set(i, ans)
         return ans
     }
 
-    let memo = ARRAY_SIZED_ACCORDING_TO_STATE
-
-    return dp(STATE_FOR_WHOLE_INPUT)
+    return best(arr.length)
 }

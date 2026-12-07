@@ -3,23 +3,23 @@
 using namespace std;
 
 
-bool check(int x) {
-    return BOOLEAN;
-}
-
 int fn(vector<int>& arr) {
-    int left = MINIMUM_POSSIBLE_ANSWER;
-    int right = MAXIMUM_POSSIBLE_ANSWER;
+    auto works = [&](int x) {  // as x grows: false, ..., false, true, ..., true
+        return WORKS;  // e.g. can every pile be eaten at speed x in time?
+    };
+
+    int left = SMALLEST_POSSIBLE;
+    int right = LARGEST_POSSIBLE;
 
     while (left <= right) {
         int mid = left + (right - left) / 2;
 
-        if (check(mid)) {
-            right = mid - 1;
+        if (works(mid)) {
+            right = mid - 1;  // mid works; look for something smaller
         } else {
             left = mid + 1;
         }
     }
 
-    return left;
+    return left;  // smallest x that works
 }

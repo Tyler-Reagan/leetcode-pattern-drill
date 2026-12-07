@@ -1,23 +1,25 @@
-#include <vector>
-#include <unordered_set>
+#include <algorithm>
+#include <string>
+#include <unordered_map>
 
 using namespace std;
 
 
-int fn(vector<int>& arr) {
-    unordered_set<int> window;
-    int ans = 0;
+int fn(string s) {
+    unordered_map<char, int> counts;  // char -> occurrences in s[left..right]
     int left = 0;
+    int ans = 0;
 
-    for (int right = 0; right < arr.size(); right++) {
-        // TODO: add arr[right] to window
+    for (int right = 0; right < (int)s.size(); right++) {
+        char ch = s[right];
+        counts[ch]++;
 
-        while (WINDOW_CONDITION_BROKEN) {
-            // TODO: remove arr[left] from window
+        while (WINDOW_INVALID) {  // e.g. counts[ch] > 1 for no repeats
+            counts[s[left]]--;
             left++;
         }
 
-        // TODO: update ans
+        ans = max(ans, right - left + 1);
     }
 
     return ans;

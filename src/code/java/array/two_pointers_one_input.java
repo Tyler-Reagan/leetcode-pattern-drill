@@ -1,11 +1,11 @@
 public int fn(int[] arr) {
-    int ans = 0;
     int left = 0;
     int right = arr.length - 1;
+    int ans = 0;
 
     while (left < right) {
-        // TODO: logic with left and right
-        if (CONDITION) {
+        // TODO: use arr[left] and arr[right] to update ans
+        if (MOVE_LEFT) {  // e.g. arr[left] + arr[right] < target
             left++;
         } else {
             right--;

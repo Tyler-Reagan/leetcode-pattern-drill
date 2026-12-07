@@ -1,21 +1,22 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 
-public int fn(int[] arr) {
-    Set<Integer> window = new HashSet<>();
-    int ans = 0;
+public int fn(String s) {
+    Map<Character, Integer> counts = new HashMap<>();  // char -> occurrences in s[left..right]
     int left = 0;
+    int ans = 0;
 
-    for (int right = 0; right < arr.length; right++) {
-        // TODO: add arr[right] to window
+    for (int right = 0; right < s.length(); right++) {
+        char ch = s.charAt(right);
+        counts.merge(ch, 1, Integer::sum);
 
-        while (WINDOW_CONDITION_BROKEN) {
-            // TODO: remove arr[left] from window
+        while (WINDOW_INVALID) {  // e.g. counts.get(ch) > 1 for no repeats
+            counts.merge(s.charAt(left), -1, Integer::sum);
             left++;
         }
 
-        // TODO: update ans
+        ans = Math.max(ans, right - left + 1);
     }
 
     return ans;

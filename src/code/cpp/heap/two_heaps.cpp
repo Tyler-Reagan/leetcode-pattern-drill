@@ -7,25 +7,25 @@ using namespace std;
 
 class MedianFinder {
 private:
-    priority_queue<int> small;
-    priority_queue<int, vector<int>, greater<int>> large;
+    priority_queue<int> low;  // lower half, as a max-heap
+    priority_queue<int, vector<int>, greater<int>> high;  // upper half, as a min-heap
 
 public:
     void addNum(int num) {
-        small.push(num);
-        large.push(small.top());
-        small.pop();
+        low.push(num);
+        high.push(low.top());  // move low's largest up so every low <= every high
+        low.pop();
 
-        if (large.size() > small.size()) {
-            small.push(large.top());
-            large.pop();
+        if (high.size() > low.size()) {  // keep low the same size or one larger
+            low.push(high.top());
+            high.pop();
         }
     }
 
     double findMedian() {
-        if (small.size() > large.size()) {
-            return small.top();
+        if (low.size() > high.size()) {
+            return low.top();
         }
-        return (small.top() + large.top()) / 2.0;
+        return (low.top() + high.top()) / 2.0;
     }
 };

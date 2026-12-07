@@ -1,46 +1,37 @@
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Queue;
 
 
-public static List<Integer> kahnTopologicalSort(Map<Integer, List<Integer>> graph) {
-    List<Integer> result = new ArrayList<>();
-    Map<Integer, Integer> indegree = new HashMap<>();
-    Queue<Integer> que = new LinkedList<>();
-
-    for (List<Integer> vertices : graph.values()) {
-        for (int v : vertices) {
-            indegree.put(v, indegree.getOrDefault(v, 0) + 1);
+// graph.get(node) = nodes it points to
+public static List<Integer> topologicalSort(int n, List<List<Integer>> graph) {
+    int[] indegree = new int[n];  // edges coming into each node
+    for (int node = 0; node < n; node++) {
+        for (int neighbor : graph.get(node)) {
+            indegree[neighbor]++;
         }
     }
 
-    for (Integer node : graph.keySet()) {
-        if (!indegree.containsKey(node)) {
-            que.offer(node);
+    Queue<Integer> queue = new LinkedList<>();
+    for (int node = 0; node < n; node++) {
+        if (indegree[node] == 0) {
+            queue.offer(node);
         }
     }
+    List<Integer> order = new ArrayList<>();
 
-    while (!que.isEmpty()) {
-        int node = que.poll();
-        result.add(node);
+    while (!queue.isEmpty()) {
+        int node = queue.poll();
+        order.add(node);
 
-        if (graph.containsKey(node)) {
-            for (int neighbor : graph.get(node)) {
-                indegree.put(neighbor, indegree.get(neighbor) - 1);
-
-                if (indegree.get(neighbor) == 0) {
-                    que.offer(neighbor);
-                }
+        for (int neighbor : graph.get(node)) {
+            indegree[neighbor]--;
+            if (indegree[neighbor] == 0) {  // everything pointing at it is already placed
+                queue.offer(neighbor);
             }
         }
     }
 
-    if (result.size() != graph.size()) {
-        return new ArrayList<>();
-    }
-
-    return result;
+    return order.size() == n ? order : new ArrayList<>();  // shorter means a cycle blocked some nodes
 }

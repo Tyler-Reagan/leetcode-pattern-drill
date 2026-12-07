@@ -1,38 +1,31 @@
-const kahnTopologicalSort = (graph) => {
-    const result = []
-    const queue = []
-    const indegree = new Map()
-
-    for (let nodes of Object.values(graph)) {
-        for (let node of nodes) {
-            if (indegree.has(node)) {
-                indegree.set(node, indegree.get(node) + 1)
-            } else {
-                indegree.set(node, 1)
-            }
+const kahnTopologicalSort = (n, graph) => { // graph[node] = nodes it points to
+    const indegree = new Array(n).fill(0) // edges coming into each node
+    for (let node = 0; node < n; node++) {
+        for (const neighbor of graph[node]) {
+            indegree[neighbor]++
         }
     }
 
-    for (let node of Object.keys(graph)) {
-        if (!indegree.has(node)) {
+    const queue = []
+    let head = 0 // queue[head..] is what's still waiting
+    for (let node = 0; node < n; node++) {
+        if (indegree[node] === 0) {
             queue.push(node)
         }
     }
+    const order = []
 
-    while (queue.length > 0) {
-        const node = queue.shift()
-        result.push(node)
+    while (head < queue.length) {
+        const node = queue[head++]
+        order.push(node)
 
-        if (graph[node]) {
-            for (let neighbor of graph[node]) {
-                indegree.set(neighbor, indegree.get(neighbor) - 1)
-
-                if (indegree.get(neighbor) === 0) {
-                    queue.push(neighbor)
-                }
+        for (const neighbor of graph[node]) {
+            indegree[neighbor]--
+            if (indegree[neighbor] === 0) { // everything pointing at it is already placed
+                queue.push(neighbor)
             }
         }
     }
 
-    return result.length === Object.keys(graph).length ? result : []
+    return order.length === n ? order : [] // shorter means a cycle blocked some nodes
 }

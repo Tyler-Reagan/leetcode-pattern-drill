@@ -1,12 +1,11 @@
-public boolean fn(int[] arr) {
-    int best = 0;
+public boolean fn(int[] nums) {  // Jump Game: can you reach the last index?
+    int farthest = 0;  // farthest index reachable so far
 
-    for (int i = 0; i < arr.length; i++) {
-        if (i > best) {
-            return false;
+    for (int i = 0; i < nums.length; i++) {
+        if (i > farthest) {
+            return false;  // stuck: nothing reachable gets to i
         }
-
-        best = Math.max(best, i + arr[i]);
+        farthest = Math.max(farthest, i + nums[i]);
     }
 
     return true;

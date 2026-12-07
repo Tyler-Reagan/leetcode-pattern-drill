@@ -1,24 +1,24 @@
 let fn = (arr1, arr2) => {
-    let ans = 0
     let i = 0
     let j = 0
+    let ans = 0
 
     while (i < arr1.length && j < arr2.length) {
-        // TODO: logic
-        if (CONDITION) {
+        // TODO: use arr1[i] and arr2[j] to update ans
+        if (TAKE_FROM_ARR1) { // e.g. arr1[i] <= arr2[j]
             i++
         } else {
             j++
         }
     }
 
-    while (i < arr1.length) {
-        // TODO: logic
+    while (i < arr1.length) { // leftovers once arr2 runs out
+        // TODO: use arr1[i]
         i++
     }
 
-    while (j < arr2.length) {
-        // TODO: logic
+    while (j < arr2.length) { // leftovers once arr1 runs out
+        // TODO: use arr2[j]
         j++
     }
 

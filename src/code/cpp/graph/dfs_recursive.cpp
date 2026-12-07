@@ -4,22 +4,27 @@
 using namespace std;
 
 
-unordered_set<int> seen;
-
-int fn(vector<vector<int>>& graph) {
-    seen.insert(START_NODE);
-    return dfs(START_NODE, graph);
+int dfs(int node, vector<vector<int>>& graph, unordered_set<int>& seen) {  // returns the size of node's component
+    int size = 1;  // TODO: or whatever each component reports
+    for (int neighbor : graph[node]) {
+        if (!seen.count(neighbor)) {
+            seen.insert(neighbor);
+            size += dfs(neighbor, graph, seen);
+        }
+    }
+    return size;
 }
 
-int dfs(int node, vector<vector<int>>& graph) {
-    int ans = 0;
-    // TODO: logic
-    for (int neighbor: graph[node]) {
-        if (seen.find(neighbor) == seen.end()) {
-            seen.insert(neighbor);
-            ans += dfs(neighbor, graph);
+vector<int> fn(vector<vector<int>>& graph) {  // graph[node] = list of neighbors, nodes 0..n-1
+    unordered_set<int> seen;
+    vector<int> components;
+
+    for (int start = 0; start < (int)graph.size(); start++) {  // each unseen node starts a new component
+        if (!seen.count(start)) {
+            seen.insert(start);
+            components.push_back(dfs(start, graph, seen));
         }
     }
 
-    return ans;
+    return components;  // size() = number of components, max element = largest
 }

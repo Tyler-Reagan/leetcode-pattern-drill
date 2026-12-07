@@ -1,6 +1,7 @@
 public void fn(ListNode head) {
     if (head == null || head.next == null) return;
 
+    // split: slow stops at the end of the first half
     ListNode slow = head;
     ListNode fast = head.next;
     while (fast != null && fast.next != null) {
@@ -11,6 +12,7 @@ public void fn(ListNode head) {
     ListNode second = slow.next;
     slow.next = null;
 
+    // reverse the second half
     ListNode prev = null;
     while (second != null) {
         ListNode nxt = second.next;
@@ -19,14 +21,15 @@ public void fn(ListNode head) {
         second = nxt;
     }
 
+    // merge: alternate one node from each half
     ListNode first = head;
     second = prev;
     while (second != null) {
-        ListNode tmp1 = first.next;
-        ListNode tmp2 = second.next;
+        ListNode firstNext = first.next;
+        ListNode secondNext = second.next;
         first.next = second;
-        second.next = tmp1;
-        first = tmp1;
-        second = tmp2;
+        second.next = firstNext;
+        first = firstNext;
+        second = secondNext;
     }
 }

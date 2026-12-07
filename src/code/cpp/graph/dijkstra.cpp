@@ -1,4 +1,5 @@
-#include <limits>
+#include <climits>
+#include <functional>
 #include <queue>
 #include <utility>
 #include <vector>
@@ -6,34 +7,27 @@
 using namespace std;
 
 
-vector<int> dijkstra(vector<vector<pair<int, int>>>& graph, int source) {
-    int n = graph.size();
-    vector<int> distances(n, INT_MAX);
-    distances[source] = 0;
-
+vector<int> dijkstra(vector<vector<pair<int, int>>>& graph, int source) {  // graph[node] = {(neighbor, weight), ...}, weights >= 0
+    vector<int> dist(graph.size(), INT_MAX);
+    dist[source] = 0;
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> heap;
     heap.push({0, source});
 
     while (!heap.empty()) {
-        int currDist = heap.top().first;
-        int node = heap.top().second;
+        auto [d, node] = heap.top();
         heap.pop();
 
-        if (currDist > distances[node]) {
-            continue;
+        if (d > dist[node]) {
+            continue;  // stale entry: node was already reached by a shorter path
         }
 
-        for (pair<int, int> edge : graph[node]) {
-            int neighbor = edge.first;
-            int weight = edge.second;
-            int dist = currDist + weight;
-
-            if (dist < distances[neighbor]) {
-                distances[neighbor] = dist;
-                heap.push({dist, neighbor});
+        for (auto [neighbor, weight] : graph[node]) {
+            if (d + weight < dist[neighbor]) {  // d is always finite here, so no overflow
+                dist[neighbor] = d + weight;
+                heap.push({dist[neighbor], neighbor});
             }
         }
     }
 
-    return distances;
+    return dist;
 }
