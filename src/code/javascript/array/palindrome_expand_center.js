@@ -1,10 +1,10 @@
 const fn = (s) => {
-    const expand = (lo, hi) => { // grow while the ends match
+    const expand = (lo, hi) => {
         while (lo >= 0 && hi < s.length && s[lo] === s[hi]) {
             lo -= 1
             hi += 1
         }
-        return [lo + 1, hi] // the palindrome is s.slice(lo + 1, hi)
+        return [lo + 1, hi]
     }
 
     let bestLo = 0

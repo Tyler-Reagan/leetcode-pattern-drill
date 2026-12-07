@@ -1,8 +1,8 @@
 const fn = (n, k) => { // 32-bit signed ints; use >>> for an unsigned shift
-    const isSet = (n >> k) & 1 // test bit k
-    const setK = n | (1 << k) // set bit k
-    const clearK = n & ~(1 << k) // clear bit k
-    const toggleK = n ^ (1 << k) // toggle bit k
+    const isSet = (n >> k) & 1
+    const setK = n | (1 << k)
+    const clearK = n & ~(1 << k)
+    const toggleK = n ^ (1 << k)
     const lowest = n & -n // lowest set bit, as a value
     const dropLowest = n & (n - 1) // n with its lowest set bit removed
     let count = 0

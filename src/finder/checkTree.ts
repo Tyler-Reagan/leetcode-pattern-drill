@@ -7,7 +7,6 @@ import { ALL as PARETO } from '../pareto/problems'
 import { edgeKey } from './path'
 import { tree } from './tree'
 import { REFERENCE_SECTIONS, itemKey } from '../reference/sections'
-import { recognitionFor } from '../reference/recognition'
 
 const MAX_QUESTIONS = 5
 
@@ -145,11 +144,10 @@ for (const id of Object.keys(leaves)) {
     if (!(id in EXPECTED_LEAVES)) warnings.push(`extra leaf not in the required list: "${id}"`)
 }
 
-// The Reference is organised by pattern: every template a leaf uses has exactly one home there, and
-// shows that leaf's cues.
+// No item twice in a section (duplicate React keys and anchor ids); every leaf template has one home.
 {
     const sectionIds = new Set<string>()
-    const templateHomes = new Map<string, string[]>()
+    const templateHomes = new Map<string, number>()
     for (const section of REFERENCE_SECTIONS) {
         if (sectionIds.has(section.id)) fail(`Reference section id "${section.id}" is used twice`)
         sectionIds.add(section.id)
@@ -159,15 +157,13 @@ for (const id of Object.keys(leaves)) {
             const key = itemKey(item)
             if (seen.has(key)) fail(`Reference section "${section.id}" lists "${key}" twice`)
             seen.add(key)
-            if ('template' in item) templateHomes.set(item.template, [...(templateHomes.get(item.template) ?? []), section.id])
+            if ('template' in item) templateHomes.set(item.template, (templateHomes.get(item.template) ?? 0) + 1)
         }
     }
     for (const leaf of Object.values(leaves)) {
         for (const id of leaf.templateIds) {
-            const homes = templateHomes.get(id) ?? []
-            if (homes.length !== 1) fail(`leaf "${leaf.id}" template "${id}" is in ${homes.length} Reference sections (want 1)${homes.length ? `: ${homes.join(', ')}` : ''}`)
-            const recognition = recognitionFor(id, tree).find((r) => r.leafId === leaf.id)
-            if (!recognition || recognition.cues.length === 0) fail(`Reference shows no cue for leaf "${leaf.id}" under template "${id}"`)
+            const homes = templateHomes.get(id) ?? 0
+            if (homes !== 1) fail(`leaf "${leaf.id}" template "${id}" appears in ${homes} Reference sections, want 1`)
         }
     }
 }

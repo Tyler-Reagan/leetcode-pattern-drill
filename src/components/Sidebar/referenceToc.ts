@@ -1,4 +1,3 @@
-// The Reference's table of contents, derived from the section data so it cannot drift from the page.
 import type { TocEntry } from '@components/TableOfContents/TableOfContents'
 import { getTemplate } from '@/finder/templates'
 import { REFERENCE_SECTIONS, BLOCK_LABELS, anchorId } from '@/reference/sections'

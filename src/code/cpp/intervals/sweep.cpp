@@ -21,5 +21,5 @@ int fn(vector<vector<int>>& intervals) {
         best = max(best, active);
     }
 
-    return best;  // most active at once
+    return best;
 }

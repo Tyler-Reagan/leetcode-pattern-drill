@@ -25,6 +25,11 @@ const BLOCKS: Record<BlockId, ComponentType<{ title: string }>> = {
     'bigo-sorting': SortingAlgorithmsTable,
 }
 
+function BlockItem({ id }: { id: BlockId }) {
+    const Block = BLOCKS[id]
+    return <Block title={BLOCK_LABELS[id]} />
+}
+
 function Recognize({ id }: { id: TemplateId }) {
     const leaves = recognitionFor(id, tree)
     if (leaves.length === 0) return null
@@ -66,14 +71,11 @@ export default function ReferenceSection({ section }: { section: Section }) {
     return (
         <div className={sectionStyles.container}>
             <h2 className={sectionStyles.sectionHeader}>{section.title}</h2>
-            {section.items.map((item) => {
-                const Block = 'block' in item ? BLOCKS[item.block] : null
-                return (
-                    <section key={itemKey(item)} id={anchorId(section.id, item)}>
-                        {'template' in item ? <TemplateItem id={item.template} /> : Block && <Block title={BLOCK_LABELS[item.block]} />}
-                    </section>
-                )
-            })}
+            {section.items.map((item) => (
+                <section key={itemKey(item)} id={anchorId(section.id, item)}>
+                    {'template' in item ? <TemplateItem id={item.template} /> : <BlockItem id={item.block} />}
+                </section>
+            ))}
         </div>
     )
 }

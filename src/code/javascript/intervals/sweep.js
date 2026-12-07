@@ -14,5 +14,5 @@ const fn = (intervals) => {
         best = Math.max(best, active)
     }
 
-    return best // most active at once
+    return best
 }

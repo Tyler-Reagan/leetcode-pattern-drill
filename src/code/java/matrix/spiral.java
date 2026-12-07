@@ -10,25 +10,25 @@ public List<Integer> fn(int[][] matrix) {
     int right = matrix[0].length - 1;
 
     while (top <= bottom && left <= right) {
-        for (int c = left; c <= right; c++) {  // along the top row
+        for (int c = left; c <= right; c++) {
             ans.add(matrix[top][c]);
         }
         top++;
 
-        for (int r = top; r <= bottom; r++) {  // down the right column
+        for (int r = top; r <= bottom; r++) {
             ans.add(matrix[r][right]);
         }
         right--;
 
         if (top <= bottom) {  // a row is left
-            for (int c = right; c >= left; c--) {  // back along the bottom row
+            for (int c = right; c >= left; c--) {
                 ans.add(matrix[bottom][c]);
             }
             bottom--;
         }
 
         if (left <= right) {  // a column is left
-            for (int r = bottom; r >= top; r--) {  // up the left column
+            for (int r = bottom; r >= top; r--) {
                 ans.add(matrix[r][left]);
             }
             left++;

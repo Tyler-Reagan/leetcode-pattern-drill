@@ -11,25 +11,25 @@ vector<int> fn(vector<vector<int>>& matrix) {
     int right = matrix[0].size() - 1;
 
     while (top <= bottom && left <= right) {
-        for (int c = left; c <= right; c++) {  // along the top row
+        for (int c = left; c <= right; c++) {
             ans.push_back(matrix[top][c]);
         }
         top++;
 
-        for (int r = top; r <= bottom; r++) {  // down the right column
+        for (int r = top; r <= bottom; r++) {
             ans.push_back(matrix[r][right]);
         }
         right--;
 
         if (top <= bottom) {  // a row is left
-            for (int c = right; c >= left; c--) {  // back along the bottom row
+            for (int c = right; c >= left; c--) {
                 ans.push_back(matrix[bottom][c]);
             }
             bottom--;
         }
 
         if (left <= right) {  // a column is left
-            for (int r = bottom; r >= top; r--) {  // up the left column
+            for (int r = bottom; r >= top; r--) {
                 ans.push_back(matrix[r][left]);
             }
             left++;

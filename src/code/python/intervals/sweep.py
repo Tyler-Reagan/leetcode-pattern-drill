@@ -12,4 +12,4 @@ def fn(intervals):
         active += delta
         best = max(best, active)
 
-    return best  # most active at once
+    return best

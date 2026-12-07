@@ -4,4 +4,4 @@ def fn(nums):
     for num in nums:
         ans ^= num  # x ^ x = 0 and x ^ 0 = x, so every pair cancels
 
-    return ans  # the value without a partner
+    return ans

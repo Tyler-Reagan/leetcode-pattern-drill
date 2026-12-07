@@ -14,10 +14,10 @@ public String fn(String s) {
     return s.substring(bestLo, bestHi);  // to count palindromes instead, add 1 for every step expand takes
 }
 
-private int[] expand(String s, int lo, int hi) {  // grow while the ends match
+private int[] expand(String s, int lo, int hi) {
     while (lo >= 0 && hi < s.length() && s.charAt(lo) == s.charAt(hi)) {
         lo--;
         hi++;
     }
-    return new int[]{lo + 1, hi};  // the palindrome is s.substring(lo + 1, hi)
+    return new int[]{lo + 1, hi};
 }

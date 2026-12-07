@@ -1,9 +1,9 @@
 def fn(s):
-    def expand(lo, hi):  # grow while the ends match
+    def expand(lo, hi):
         while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
             lo -= 1
             hi += 1
-        return lo + 1, hi  # the palindrome is s[lo + 1:hi]
+        return lo + 1, hi
 
     best_lo, best_hi = 0, 0
 

@@ -1,11 +1,8 @@
-// The Reference, organised by pattern. Plain data: checkTree (run with tsx) reads it, so it may only
-// `import type` from the template registry, whose code comes in through `?raw` imports.
+// checkTree reads this under tsx, which can't load the registry's `?raw` imports: keep it `import type` only.
 import type { TemplateId } from '../finder/templates'
 
-/** Non-template content rendered by a fixed component (see @sections/ReferenceSection). */
 export type BlockId = 'constraints' | 'dp-1d-variants' | 'bigo-chart' | 'bigo-operations' | 'bigo-sorting'
 
-/** Heading of each block, also its table-of-contents label. */
 export const BLOCK_LABELS: Record<BlockId, string> = {
     constraints: 'Constraints → target complexity',
     'dp-1d-variants': '1D DP variants',
@@ -115,5 +112,4 @@ export const REFERENCE_SECTIONS: ReferenceSection[] = [
 
 export const itemKey = (item: ReferenceItem): string => ('template' in item ? item.template : item.block)
 
-/** The element id an item is rendered under, and the hash its table-of-contents link points at. */
 export const anchorId = (sectionId: string, item: ReferenceItem): string => `${sectionId}-${itemKey(item)}`

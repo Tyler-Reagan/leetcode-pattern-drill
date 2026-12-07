@@ -1,6 +1,5 @@
 import styles from '@sections/table.module.sass'
 
-// Read n from the problem's constraints: the largest n tells you how slow a solution can be.
 const ROWS: Array<{ n: string; target: string; patterns: string }> = [
     { n: '≤ 10–12', target: 'O(n!)', patterns: 'permutations' },
     { n: '≤ 20–25', target: 'O(2ⁿ)', patterns: 'subsets, bitmask' },

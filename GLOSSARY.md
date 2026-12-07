@@ -19,7 +19,7 @@ A programming language the app offers templates in. The list is shared by the wh
 The view of the app where a user identifies a pattern variant by answering a sequence of cue questions.
 
 **Reference**
-The view of the app that holds every pattern's recognition cues, cost (time and space) and templates, organised by pattern to mirror the finder's leaves, and browsed freely rather than reached through the finder. The cues and summaries are read from the finder's tree, so the two cannot drift. It is the secondary view; the pattern finder is the front door.
+The view of the app that holds every pattern's recognition cues, time and space cost, and templates, organised by pattern and browsed freely rather than reached through the finder. It is the secondary view; the pattern finder is the front door.
 
 **Leaf**
 The end of a path in the finder's decision tree. A leaf is exactly one pattern variant.

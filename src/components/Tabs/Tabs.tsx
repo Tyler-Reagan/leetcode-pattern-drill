@@ -13,7 +13,6 @@ import SvgJava from '@/icons/Java'
 
 interface TabsProps {
     title: string
-    /** Shown under the title, above the language tabs (the Reference puts recognition cues and cost here). */
     lead?: ReactNode
     children: ReactNode
 }

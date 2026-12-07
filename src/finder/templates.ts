@@ -286,7 +286,6 @@ import XorCancelJS from '@code/javascript/bit_manipulation/xor_cancel.js?raw'
 import XorCancelJAVA from '@code/java/bit_manipulation/xor_cancel.java?raw'
 import XorCancelCPP from '@code/cpp/bit_manipulation/xor_cancel.cpp?raw'
 
-// time and space are the standard bounds for the template as written; letters other than n are named in the string.
 const entry = (title: string, time: string, space: string, python: string, javascript: string, java: string, cpp: string): TemplateEntry =>
     ({ title, time, space, code: { python, javascript, java, cpp } })
 
