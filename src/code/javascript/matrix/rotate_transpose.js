@@ -4,6 +4,6 @@ const fn = (matrix) => {
 
     const transposeTuple = matrix[0].map((_, i) => matrix.map(row => row[i]))
     const transpose = transposeTuple.map(row => [...row])
-    const rotateLeft = transpose.reverse()
-    const rotateRight = transpose.map(row => row.reverse())
+    const rotateLeft = [...transpose].reverse() // copy first: reverse() mutates
+    const rotateRight = transpose.map(row => [...row].reverse())
 }

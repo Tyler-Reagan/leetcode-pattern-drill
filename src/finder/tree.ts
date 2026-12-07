@@ -33,7 +33,17 @@ export const tree: FinderTree = {
                 { cue: 'the next greater or smaller element of each item', next: 'q-mono' },
                 { cue: 'counts, duplicates, membership, top K or repeated largest, brackets, words', next: 'q-lookup' },
                 { cue: 'choices over elements: generate them all, or find the best or count the ways', next: 'q-choices' },
-                { cue: 'intervals with a start and an end', next: 'sort-first' },
+                { cue: 'intervals with a start and an end', next: 'q-intervals' },
+                { cue: 'walking a 2D matrix in a fixed order: spiral, layers, rotation, or diagonals', next: 'matrix-traversal' },
+            ],
+        },
+        'q-intervals': {
+            id: 'q-intervals',
+            question: 'What about the intervals?',
+            options: [
+                { cue: 'merge overlapping ones, or insert a new one', next: 'sort-first' },
+                { cue: 'fewest to remove so none overlap, or fewest points that hit them all', next: 'intervals-greedy-end' },
+                { cue: 'most that overlap at once, like rooms or vehicles needed', next: 'intervals-max-overlap' },
             ],
         },
         'q-subarray': {
@@ -46,6 +56,7 @@ export const tree: FinderTree = {
                 { cue: 'a sum or product over a range: equal to K, between i and j, or everything except one index', next: 'q-prefix' },
                 { cue: 'maximum sum subarray of any length', next: 'dp-kadane' },
                 { cue: 'max or min inside each size-K window', next: 'monotonic-deque' },
+                { cue: 'the longest palindromic substring, or how many substrings are palindromes', next: 'palindrome-expand-center' },
             ],
         },
         'q-window-variable': {
@@ -71,6 +82,7 @@ export const tree: FinderTree = {
             options: [
                 { cue: 'a pair or triplet that hits a target, when the array is sorted or the values matter, not their positions', next: 'two-pointers-converging' },
                 { cue: 'a palindrome or other mirror-image check', next: 'two-pointers-converging' },
+                { cue: 'the longest palindromic substring, or how many substrings are palindromes', next: 'palindrome-expand-center' },
                 { cue: 'the best pair where how far apart they are is part of the score', next: 'two-pointers-converging' },
                 { cue: 'the largest rise from an earlier element to a later one', next: 'dp-kadane' },
                 { cue: 'walking two separate inputs together', next: 'two-pointers-two-inputs' },
@@ -109,7 +121,15 @@ export const tree: FinderTree = {
                 { cue: 'matching or nested structure, where the last thing opened closes first', next: 'stack-matching' },
                 { cue: 'prefix lookups over a word list', next: 'trie' },
                 { cue: 'building an output string piece by piece', next: 'string-building' },
-                { cue: 'operating on the bits of numbers', next: 'bit-manipulation' },
+                { cue: 'operating on the bits of numbers', next: 'q-bits' },
+            ],
+        },
+        'q-bits': {
+            id: 'q-bits',
+            question: 'What do you do with the bits?',
+            options: [
+                { cue: 'every value appears twice except one, or one number in 0..n is missing', next: 'xor-cancel' },
+                { cue: 'test, set, clear or count bits, or check a power of two', next: 'bit-manipulation' },
             ],
         },
         'q-choices': {
@@ -123,10 +143,12 @@ export const tree: FinderTree = {
         },
         'q-backtrack': {
             id: 'q-backtrack',
-            question: 'Can a partial choice be rejected early?',
+            question: 'What are you generating?',
             options: [
-                { cue: 'no, every candidate has to be generated', next: 'backtracking' },
-                { cue: 'yes, a constraint lets you reject a partial choice early', next: 'backtracking-pruning' },
+                { cue: 'subsets or combinations of distinct items', next: 'backtracking' },
+                { cue: 'every ordering of the items', next: 'backtracking-permutations' },
+                { cue: 'the input has duplicates and each answer must be unique', next: 'backtracking-dedupe' },
+                { cue: 'placements that must satisfy a constraint, so partial choices can be rejected early (N-Queens, Sudoku, word search)', next: 'backtracking-pruning' },
             ],
         },
         'q-dp': {
@@ -165,7 +187,8 @@ export const tree: FinderTree = {
             question: 'What does it ask about the tree?',
             options: [
                 { cue: 'what the tree looks like level by level, or from one side', next: 'tree-bfs' },
-                { cue: 'a measure of the whole tree, like its height, balance, or longest path', next: 'tree-dfs-recursive' },
+                { cue: 'a measure of the whole tree, like its height or balance', next: 'tree-dfs-recursive' },
+                { cue: 'the best path anywhere in the tree, which need not pass through the root (diameter, max path sum)', next: 'tree-dfs-global' },
                 { cue: 'a change made at every node, or whether two trees match or one appears inside the other', next: 'tree-dfs-recursive' },
                 { cue: 'a check at each node against its ancestors on the path from the root', next: 'tree-dfs-recursive' },
                 { cue: 'find, insert, or delete a value in a BST, or the lowest node above two given nodes', next: 'bst-walk' },
@@ -229,7 +252,6 @@ export const tree: FinderTree = {
             pattern: 'Two Pointers',
             summary:
                 'Sorted array pairs/triplets, palindromes, in-place reversal. Start at both ends and move the pointer whose side cannot be part of the answer.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/two-pointers',
             problems: [
                 P(167, 'Two Sum II - Input Array Is Sorted', 'two-sum-ii-input-array-is-sorted'),
                 P(15, '3Sum', '3sum'),
@@ -244,7 +266,6 @@ export const tree: FinderTree = {
             pattern: 'Two Pointers',
             summary:
                 'Merge sorted arrays, subsequence checks. One pointer per input; advance the one whose element is consumed.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/two-pointers',
             problems: [
                 P(88, 'Merge Sorted Array', 'merge-sorted-array'),
                 P(392, 'Is Subsequence', 'is-subsequence'),
@@ -258,7 +279,6 @@ export const tree: FinderTree = {
             pattern: 'Two Pointers',
             summary:
                 'Remove duplicates, move zeroes, partition in O(1) space. A fast pointer reads every element; a slow pointer marks where the next kept element is written.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/two-pointers',
             problems: [
                 P(26, 'Remove Duplicates from Sorted Array', 'remove-duplicates-from-sorted-array'),
                 P(283, 'Move Zeroes', 'move-zeroes'),
@@ -273,7 +293,6 @@ export const tree: FinderTree = {
             pattern: 'Sliding Window',
             summary:
                 'Every window of exactly K elements. Add the entering element and remove the leaving one so each step is O(1).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/sliding-window',
             problems: [
                 P(643, 'Maximum Average Subarray I', 'maximum-average-subarray-i'),
                 P(1456, 'Maximum Number of Vowels in a Substring of Given Length', 'maximum-number-of-vowels-in-a-substring-of-given-length'),
@@ -286,7 +305,6 @@ export const tree: FinderTree = {
             pattern: 'Sliding Window',
             summary:
                 'Longest/shortest subarray meeting a sum-style rule with non-negative values. Expand right, shrink left while the window is invalid (or while valid, for shortest).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/sliding-window',
             problems: [
                 P(209, 'Minimum Size Subarray Sum', 'minimum-size-subarray-sum'),
                 P(713, 'Subarray Product Less Than K', 'subarray-product-less-than-k'),
@@ -300,7 +318,6 @@ export const tree: FinderTree = {
             pattern: 'Sliding Window',
             summary:
                 '"Exactly K" is not monotonic, so count it as atMost(K) - atMost(K-1), each a standard variable window.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/sliding-window',
             problems: [
                 P(992, 'Subarrays with K Different Integers', 'subarrays-with-k-different-integers'),
                 P(1248, 'Count Number of Nice Subarrays', 'count-number-of-nice-subarrays'),
@@ -314,7 +331,6 @@ export const tree: FinderTree = {
             pattern: 'Prefix Sum',
             summary:
                 'Range totals on a fixed array, or for each index the total of everything before and after it. Precompute prefix (and suffix) sums or products; each answer is then O(1), e.g. prefix[j+1] - prefix[i].',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/prefix-sum',
             problems: [
                 P(303, 'Range Sum Query - Immutable', 'range-sum-query-immutable'),
                 P(304, 'Range Sum Query 2D - Immutable', 'range-sum-query-2d-immutable'),
@@ -329,7 +345,6 @@ export const tree: FinderTree = {
             pattern: 'Prefix Sum',
             summary:
                 'Count or find subarrays with sum K when negatives break sliding window. Store prefix-sum counts (seeded with {0: 1}) and look up prefix - K.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/prefix-sum',
             problems: [
                 P(560, 'Subarray Sum Equals K', 'subarray-sum-equals-k'),
                 P(525, 'Contiguous Array', 'contiguous-array'),
@@ -343,7 +358,6 @@ export const tree: FinderTree = {
             pattern: 'String',
             summary:
                 'Producing a new string piece by piece. Append to a list or builder and join once at the end; repeated concatenation is O(n^2).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/stack',
             problems: [
                 P(151, 'Reverse Words in a String', 'reverse-words-in-a-string'),
                 P(443, 'String Compression', 'string-compression'),
@@ -358,7 +372,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search',
             summary:
                 'Find an exact value in a sorted (or rotated) space. Halve the range each step by comparing the middle with the target.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/binary-search',
             problems: [
                 P(704, 'Binary Search', 'binary-search'),
                 P(153, 'Find Minimum in Rotated Sorted Array', 'find-minimum-in-rotated-sorted-array'),
@@ -373,7 +386,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search',
             summary:
                 'First position of X or its insertion point. Keep searching left when nums[mid] >= X to land on the leftmost index.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/binary-search',
             problems: [
                 P(35, 'Search Insert Position', 'search-insert-position'),
                 P(278, 'First Bad Version', 'first-bad-version'),
@@ -387,7 +399,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search',
             summary:
                 'Last position of X, or count of elements <= X. Search for the insertion point after every copy of X (go right when nums[mid] <= X).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/binary-search',
             problems: [
                 P(34, 'Find First and Last Position of Element in Sorted Array', 'find-first-and-last-position-of-element-in-sorted-array'),
                 P(744, 'Find Smallest Letter Greater Than Target', 'find-smallest-letter-greater-than-target'),
@@ -400,7 +411,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search',
             summary:
                 'Smallest value that still works (min capacity, min speed, minimize the max). Binary search the answer range with a greedy feasibility check.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/binary-search',
             problems: [
                 P(875, 'Koko Eating Bananas', 'koko-eating-bananas'),
                 P(1011, 'Capacity To Ship Packages Within D Days', 'capacity-to-ship-packages-within-d-days'),
@@ -414,7 +424,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search',
             summary:
                 'Largest value that still works (maximize the minimum distance). Binary search the answer range, keeping the best feasible value.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/binary-search',
             problems: [
                 P(69, 'Sqrt(x)', 'sqrtx'),
                 P(1552, 'Magnetic Force Between Two Balls', 'magnetic-force-between-two-balls'),
@@ -427,14 +436,65 @@ export const tree: FinderTree = {
             name: 'Sort first, then scan',
             pattern: 'Sorting',
             summary:
-                'Intervals, meetings, or anything easier in order. Sort (often by start or end), then apply a linear scan, greedy, heap, or two pointers.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/sorting',
+                'Merge or insert intervals, or anything easier in order. Sort (often by start), then one linear scan that extends or closes the current run.',
             problems: [
                 P(56, 'Merge Intervals', 'merge-intervals'),
-                P(435, 'Non-overlapping Intervals', 'non-overlapping-intervals'),
                 P(57, 'Insert Interval', 'insert-interval'),
             ],
             templateIds: ['sort-first'],
+        },
+
+        'intervals-greedy-end': {
+            id: 'intervals-greedy-end',
+            name: 'Intervals, greedy by end',
+            pattern: 'Intervals',
+            summary:
+                'Fewest intervals to remove so the rest do not overlap, fewest points that hit every interval, or the longest chain. Sort by end; keep an interval when it starts at or after the last kept end.',
+            problems: [
+                P(435, 'Non-overlapping Intervals', 'non-overlapping-intervals'),
+                P(452, 'Minimum Number of Arrows to Burst Balloons', 'minimum-number-of-arrows-to-burst-balloons'),
+                P(646, 'Maximum Length of Pair Chain', 'maximum-length-of-pair-chain'),
+            ],
+            templateIds: ['intervals-greedy-end'],
+        },
+        'intervals-max-overlap': {
+            id: 'intervals-max-overlap',
+            name: 'Intervals, most at once',
+            pattern: 'Intervals',
+            summary:
+                'The most intervals active at the same moment: rooms, seats, or groups needed. Turn each interval into +1 at its start and -1 at its end, sort the events, and track the running maximum.',
+            problems: [
+                P(253, 'Meeting Rooms II', 'meeting-rooms-ii'),
+                P(1094, 'Car Pooling', 'car-pooling'),
+                P(2406, 'Divide Intervals Into Minimum Number of Groups', 'divide-intervals-into-minimum-number-of-groups'),
+            ],
+            templateIds: ['intervals-sweep'],
+        },
+        'palindrome-expand-center': {
+            id: 'palindrome-expand-center',
+            name: 'Palindromes, expand around centre',
+            pattern: 'Two Pointers',
+            summary:
+                'Longest palindromic substring, or counting palindromic substrings. Every palindrome has a centre: expand outwards from each index (odd length) and each gap (even length) while the ends match. O(n^2) time, O(1) space.',
+            problems: [
+                P(5, 'Longest Palindromic Substring', 'longest-palindromic-substring'),
+                P(647, 'Palindromic Substrings', 'palindromic-substrings'),
+            ],
+            templateIds: ['palindrome-expand-center'],
+        },
+        'matrix-traversal': {
+            id: 'matrix-traversal',
+            name: 'Matrix, fixed-order traversal',
+            pattern: 'Matrix',
+            summary:
+                'Spiral order, filling a matrix in a spiral, rotating it in place, or walking its diagonals. Shrink four boundaries for a spiral; transpose then reverse each row to rotate; group cells by r + c or r - c for diagonals.',
+            problems: [
+                P(54, 'Spiral Matrix', 'spiral-matrix'),
+                P(59, 'Spiral Matrix II', 'spiral-matrix-ii'),
+                P(48, 'Rotate Image', 'rotate-image'),
+                P(498, 'Diagonal Traverse', 'diagonal-traverse'),
+            ],
+            templateIds: ['matrix-spiral', 'matrix-rotate-transpose', 'matrix-diagonals'],
         },
 
         'hashmap-frequency': {
@@ -443,7 +503,6 @@ export const tree: FinderTree = {
             pattern: 'Hash Map',
             summary:
                 'Counting, duplicates, anagrams, grouping, or unsorted two-sum. Store counts or complements so each lookup is O(1).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/hashmap',
             problems: [
                 P(1, 'Two Sum', 'two-sum'),
                 P(217, 'Contains Duplicate', 'contains-duplicate'),
@@ -460,7 +519,6 @@ export const tree: FinderTree = {
             pattern: 'Sliding Window',
             summary:
                 'Substring with no repeats, at most K distinct, or containing all of T. A frequency map tracks the window so you know when to shrink.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/sliding-window',
             problems: [
                 P(3, 'Longest Substring Without Repeating Characters', 'longest-substring-without-repeating-characters'),
                 P(76, 'Minimum Window Substring', 'minimum-window-substring'),
@@ -474,7 +532,6 @@ export const tree: FinderTree = {
             pattern: 'Stack',
             summary:
                 'Brackets, expression evaluation, path simplification, undo, or a stack that also tracks extra state. Push openings, or state alongside each value; pop when the match arrives or to restore earlier state.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/stack',
             problems: [
                 P(20, 'Valid Parentheses', 'valid-parentheses'),
                 P(71, 'Simplify Path', 'simplify-path'),
@@ -489,7 +546,6 @@ export const tree: FinderTree = {
             pattern: 'Monotonic Stack',
             summary:
                 'Next/previous smaller element. Keep the stack increasing; a smaller arrival pops and resolves the taller entries.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/monotonic-stack',
             problems: [
                 P(84, 'Largest Rectangle in Histogram', 'largest-rectangle-in-histogram'),
                 P(85, 'Maximal Rectangle', 'maximal-rectangle'),
@@ -502,7 +558,6 @@ export const tree: FinderTree = {
             pattern: 'Monotonic Stack',
             summary:
                 'Next/previous greater element. Keep the stack decreasing; a larger arrival pops and resolves the smaller entries.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/monotonic-stack',
             problems: [
                 P(739, 'Daily Temperatures', 'daily-temperatures'),
                 P(496, 'Next Greater Element I', 'next-greater-element-i'),
@@ -517,7 +572,6 @@ export const tree: FinderTree = {
             pattern: 'Monotonic Deque',
             summary:
                 'Max or min of every window of size K. Keep a deque of indices in monotonic order; drop expired indices from the front.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/queue',
             problems: [
                 P(239, 'Sliding Window Maximum', 'sliding-window-maximum'),
                 P(1438, 'Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit', 'longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit'),
@@ -530,7 +584,6 @@ export const tree: FinderTree = {
             pattern: 'Queue',
             summary:
                 'Rolling windows over recent items, rate limiting, fixed-size queues. FIFO of values or timestamps, evicting from the front as they expire.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/queue',
             problems: [
                 P(933, 'Number of Recent Calls', 'number-of-recent-calls'),
                 P(622, 'Design Circular Queue', 'design-circular-queue'),
@@ -544,7 +597,6 @@ export const tree: FinderTree = {
             pattern: 'Design',
             summary:
                 "Constant-time lookup plus constant-time reordering or eviction by recency. A hash map finds a key's node; a doubly linked list keeps items in recency order, oldest at one end.",
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/linked-list',
             problems: [
                 P(146, 'LRU Cache', 'lru-cache'),
                 P(460, 'LFU Cache', 'lfu-cache', true),
@@ -557,7 +609,6 @@ export const tree: FinderTree = {
             pattern: 'Heap',
             summary:
                 'K largest, K most frequent, Kth element (also in a stream), or taking the current largest again and again. A min-heap of size K for top K; a max-heap of everything when you must keep pulling the largest.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/heap',
             problems: [
                 P(215, 'Kth Largest Element in an Array', 'kth-largest-element-in-an-array'),
                 P(347, 'Top K Frequent Elements', 'top-k-frequent-elements'),
@@ -573,7 +624,6 @@ export const tree: FinderTree = {
             pattern: 'Heap',
             summary:
                 'Merge K sorted lists or streams. Push each head into a min-heap; pop the smallest and push its successor.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/heap',
             problems: [
                 P(23, 'Merge k Sorted Lists', 'merge-k-sorted-lists'),
                 P(378, 'Kth Smallest Element in a Sorted Matrix', 'kth-smallest-element-in-a-sorted-matrix'),
@@ -588,7 +638,6 @@ export const tree: FinderTree = {
             pattern: 'Heap',
             summary:
                 'Running median of a stream. A max-heap holds the lower half and a min-heap the upper half, rebalanced so sizes differ by at most one.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/heap',
             problems: [
                 P(295, 'Find Median from Data Stream', 'find-median-from-data-stream'),
                 P(480, 'Sliding Window Median', 'sliding-window-median'),
@@ -601,7 +650,6 @@ export const tree: FinderTree = {
             pattern: 'Trie',
             summary:
                 'Prefix matching, autocomplete, word dictionaries. Store words character by character in a tree so prefix lookups cost O(length).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/trie',
             problems: [
                 P(208, 'Implement Trie (Prefix Tree)', 'implement-trie-prefix-tree'),
                 P(211, 'Design Add and Search Words Data Structure', 'design-add-and-search-words-data-structure'),
@@ -615,7 +663,6 @@ export const tree: FinderTree = {
             pattern: 'Linked List',
             summary:
                 "Cycle detection, middle node, Nth from end. Move one pointer twice as fast (Floyd's) or give one a head start.",
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/linked-list',
             problems: [
                 P(141, 'Linked List Cycle', 'linked-list-cycle'),
                 P(876, 'Middle of the Linked List', 'middle-of-the-linked-list'),
@@ -630,7 +677,6 @@ export const tree: FinderTree = {
             pattern: 'Linked List',
             summary:
                 'Reverse a whole list, a sublist, or k-groups. Walk with prev/curr/next and flip each pointer.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/linked-list',
             problems: [
                 P(206, 'Reverse Linked List', 'reverse-linked-list'),
                 P(92, 'Reverse Linked List II', 'reverse-linked-list-ii'),
@@ -644,7 +690,6 @@ export const tree: FinderTree = {
             pattern: 'Linked List',
             summary:
                 'Merge two sorted lists. Use a dummy head and always attach the smaller of the two current nodes.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/linked-list',
             problems: [
                 P(21, 'Merge Two Sorted Lists', 'merge-two-sorted-lists'),
                 P(148, 'Sort List', 'sort-list'),
@@ -657,7 +702,6 @@ export const tree: FinderTree = {
             pattern: 'Linked List',
             summary:
                 'Interleave or compare the two halves of a list. Find the middle with fast and slow pointers, reverse the second half, then merge or compare it with the first.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/linked-list',
             problems: [
                 P(143, 'Reorder List', 'reorder-list'),
                 P(234, 'Palindrome Linked List', 'palindrome-linked-list'),
@@ -672,11 +716,9 @@ export const tree: FinderTree = {
             pattern: 'DFS',
             summary:
                 'Anything computed at each node from its children, or checked against values passed down from its ancestors. Recurse into each child; combine answers on the way up, or pass bounds and running values down.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dfs',
             problems: [
                 P(226, 'Invert Binary Tree', 'invert-binary-tree'),
                 P(104, 'Maximum Depth of Binary Tree', 'maximum-depth-of-binary-tree'),
-                P(543, 'Diameter of Binary Tree', 'diameter-of-binary-tree'),
                 P(110, 'Balanced Binary Tree', 'balanced-binary-tree'),
                 P(100, 'Same Tree', 'same-tree'),
                 P(572, 'Subtree of Another Tree', 'subtree-of-another-tree'),
@@ -686,13 +728,25 @@ export const tree: FinderTree = {
             ],
             templateIds: ['tree-dfs-recursive'],
         },
+        'tree-dfs-global': {
+            id: 'tree-dfs-global',
+            name: 'Tree DFS, global answer',
+            pattern: 'DFS',
+            summary:
+                'The best path anywhere in the tree, not just from the root: diameter, max path sum, longest same-value path. Each call returns the best single branch down from its node; the answer that bends through the node (left + right) updates a variable outside the recursion.',
+            problems: [
+                P(543, 'Diameter of Binary Tree', 'diameter-of-binary-tree'),
+                P(124, 'Binary Tree Maximum Path Sum', 'binary-tree-maximum-path-sum'),
+                P(687, 'Longest Univalue Path', 'longest-univalue-path'),
+            ],
+            templateIds: ['tree-dfs-global'],
+        },
         'tree-dfs-iterative': {
             id: 'tree-dfs-iterative',
             name: 'Tree DFS, iterative',
             pattern: 'DFS',
             summary:
                 'Traversals you must pause, or trees too deep to recurse. Replace recursion with an explicit stack, often for an in-order walk you can pause.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dfs',
             problems: [
                 P(173, 'Binary Search Tree Iterator', 'binary-search-tree-iterator'),
                 P(230, 'Kth Smallest Element in a BST', 'kth-smallest-element-in-a-bst'),
@@ -706,7 +760,6 @@ export const tree: FinderTree = {
             pattern: 'Binary Search Tree',
             summary:
                 'Search, insert, delete, or a lowest common ancestor in a BST. Compare with the node and step to the one child that can hold the answer: O(height), no full traversal.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dfs',
             problems: [
                 P(235, 'Lowest Common Ancestor of a Binary Search Tree', 'lowest-common-ancestor-of-a-binary-search-tree'),
                 P(700, 'Search in a Binary Search Tree', 'search-in-a-binary-search-tree'),
@@ -721,7 +774,6 @@ export const tree: FinderTree = {
             pattern: 'BFS',
             summary:
                 'Anything computed per level. Process the queue one level at a time using its size as a snapshot.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/bfs',
             problems: [
                 P(102, 'Binary Tree Level Order Traversal', 'binary-tree-level-order-traversal'),
                 P(199, 'Binary Tree Right Side View', 'binary-tree-right-side-view'),
@@ -735,7 +787,6 @@ export const tree: FinderTree = {
             pattern: 'DFS',
             summary:
                 'Connected components, region sizes, copying a structure, or which cells connect to the border. Explore fully from each unvisited node (or from every border cell), marking visited.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dfs',
             problems: [
                 P(200, 'Number of Islands', 'number-of-islands'),
                 P(695, 'Max Area of Island', 'max-area-of-island'),
@@ -751,7 +802,6 @@ export const tree: FinderTree = {
             pattern: 'BFS',
             summary:
                 'Fewest steps in an unweighted graph or grid. BFS from the start; the level at which you reach the target is the distance.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/bfs',
             problems: [
                 P(127, 'Word Ladder', 'word-ladder'),
                 P(1091, 'Shortest Path in Binary Matrix', 'shortest-path-in-binary-matrix'),
@@ -765,7 +815,6 @@ export const tree: FinderTree = {
             pattern: 'BFS',
             summary:
                 'Something spreads from many cells at once. Enqueue every source first, then run one BFS.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/bfs',
             problems: [
                 P(994, 'Rotting Oranges', 'rotting-oranges'),
                 P(542, '01 Matrix', '01-matrix'),
@@ -780,7 +829,6 @@ export const tree: FinderTree = {
             pattern: 'Graph Algorithms',
             summary:
                 'Shortest path with edge weights. Dijkstra (min-heap) for non-negative weights; Bellman-Ford for negatives or at most K edges.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/graph-algorithms',
             problems: [
                 P(743, 'Network Delay Time', 'network-delay-time'),
                 P(787, 'Cheapest Flights Within K Stops', 'cheapest-flights-within-k-stops'),
@@ -794,7 +842,6 @@ export const tree: FinderTree = {
             pattern: 'Graph Algorithms',
             summary:
                 "Ordering with dependencies, or detecting that none exists. Kahn's algorithm: repeatedly take nodes with in-degree 0.",
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/graph-algorithms',
             problems: [
                 P(207, 'Course Schedule', 'course-schedule'),
                 P(210, 'Course Schedule II', 'course-schedule-ii'),
@@ -807,7 +854,6 @@ export const tree: FinderTree = {
             pattern: 'Union Find',
             summary:
                 'Are two items in the same group, merging groups, redundant edges (undirected cycles). Keep a parent array with path compression and union by rank.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/union-find',
             problems: [
                 P(684, 'Redundant Connection', 'redundant-connection'),
                 P(721, 'Accounts Merge', 'accounts-merge'),
@@ -821,7 +867,6 @@ export const tree: FinderTree = {
             pattern: 'Graph Algorithms',
             summary:
                 'Minimum cost to connect all points. Kruskal (sort edges + Union Find) or Prim (grow from a node with a min-heap).',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/graph-algorithms',
             problems: [
                 P(1584, 'Min Cost to Connect All Points', 'min-cost-to-connect-all-points'),
             ],
@@ -833,15 +878,38 @@ export const tree: FinderTree = {
             name: 'Backtracking',
             pattern: 'Backtracking',
             summary:
-                'Generate all subsets, permutations, or combinations. Choose, recurse, un-choose, recording each complete candidate.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/backtracking',
+                'Generate all subsets or combinations of distinct items. Choose, recurse, un-choose, recording each candidate; with n up to about 20, a bitmask loop over 0..2^n-1 lists the same subsets.',
             problems: [
                 P(78, 'Subsets', 'subsets'),
-                P(46, 'Permutations', 'permutations'),
                 P(77, 'Combinations', 'combinations'),
                 P(39, 'Combination Sum', 'combination-sum'),
             ],
-            templateIds: ['backtracking'],
+            templateIds: ['backtracking', 'bitmask-subsets'],
+        },
+        'backtracking-permutations': {
+            id: 'backtracking-permutations',
+            name: 'Backtracking, permutations',
+            pattern: 'Backtracking',
+            summary:
+                'Every ordering of the items. Each level picks any item not yet used, tracked in a used[] array, so there are n! complete answers.',
+            problems: [
+                P(46, 'Permutations', 'permutations'),
+                P(526, 'Beautiful Arrangement', 'beautiful-arrangement'),
+            ],
+            templateIds: ['backtracking-permutations'],
+        },
+        'backtracking-dedupe': {
+            id: 'backtracking-dedupe',
+            name: 'Backtracking, skip duplicates',
+            pattern: 'Backtracking',
+            summary:
+                'The input has repeated values but each answer must appear once. Sort first, then at each level skip a value equal to the one just tried at that same level.',
+            problems: [
+                P(90, 'Subsets II', 'subsets-ii'),
+                P(40, 'Combination Sum II', 'combination-sum-ii'),
+                P(47, 'Permutations II', 'permutations-ii'),
+            ],
+            templateIds: ['backtracking-dedupe'],
         },
         'backtracking-pruning': {
             id: 'backtracking-pruning',
@@ -849,7 +917,6 @@ export const tree: FinderTree = {
             pattern: 'Backtracking',
             summary:
                 'Constraint puzzles where a partial choice can be checked early. Backtrack, but reject a partial choice as soon as it breaks a constraint.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/backtracking',
             problems: [
                 P(51, 'N-Queens', 'n-queens'),
                 P(37, 'Sudoku Solver', 'sudoku-solver'),
@@ -863,7 +930,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Overlapping subproblems where the recursion is the natural statement. Write the recursive choice, then cache results by state.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(139, 'Word Break', 'word-break'),
                 P(91, 'Decode Ways', 'decode-ways'),
@@ -876,7 +942,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Each state depends on earlier indices or neighbor cells. Fill a dp table from the base cases forward.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(198, 'House Robber', 'house-robber'),
                 P(62, 'Unique Paths', 'unique-paths'),
@@ -891,7 +956,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Maximum sum subarray, or the best gain of a later value over an earlier one. At each element, either extend the running best or restart from it (for a gain, track the lowest value so far); keep the best seen.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(53, 'Maximum Subarray', 'maximum-subarray'),
                 P(152, 'Maximum Product Subarray', 'maximum-product-subarray'),
@@ -906,7 +970,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Items reusable any number of times: fewest items, or number of ways, to reach a total. 1D dp over the target, looping capacity forward.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(322, 'Coin Change', 'coin-change'),
                 P(518, 'Coin Change II', 'coin-change-ii'),
@@ -920,7 +983,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Each item used at most once: can a subset, or how many subsets, reach a total. dp over capacity, looping capacity backwards per item.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(416, 'Partition Equal Subset Sum', 'partition-equal-subset-sum'),
                 P(494, 'Target Sum', 'target-sum'),
@@ -934,7 +996,6 @@ export const tree: FinderTree = {
             pattern: 'Dynamic Programming',
             summary:
                 'Longest increasing or common subsequence, edit distance. dp[i] over one sequence or dp[i][j] over prefixes of two.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/dynamic-programming',
             problems: [
                 P(300, 'Longest Increasing Subsequence', 'longest-increasing-subsequence'),
                 P(1143, 'Longest Common Subsequence', 'longest-common-subsequence'),
@@ -948,7 +1009,6 @@ export const tree: FinderTree = {
             pattern: 'Greedy',
             summary:
                 'Take the locally best move in one pass when an exchange argument shows it is never worse.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/greedy',
             problems: [
                 P(121, 'Best Time to Buy and Sell Stock', 'best-time-to-buy-and-sell-stock', true),
                 P(55, 'Jump Game', 'jump-game'),
@@ -962,26 +1022,26 @@ export const tree: FinderTree = {
             name: 'Bit manipulation',
             pattern: 'Bit Manipulation',
             summary:
-                'Single number among pairs, set bits, powers of two. Use XOR, masks, and shifts to work on bits directly in O(1) space.',
-            docsUrl: 'https://resources.devweekends.com/dsa-patterns/bit-manipulation',
+                'Set bits, powers of two, bit counts. Test, set, clear and toggle with masks and shifts; n & (n-1) drops the lowest set bit.',
             problems: [
-                P(136, 'Single Number', 'single-number'),
                 P(191, 'Number of 1 Bits', 'number-of-1-bits'),
                 P(231, 'Power of Two', 'power-of-two'),
                 P(338, 'Counting Bits', 'counting-bits'),
             ],
-            templateIds: [
-                'bitmanipulation-test-kth-bit',
-                'bitmanipulation-set-kth-bit',
-                'bitmanipulation-clear-kth-bit',
-                'bitmanipulation-toggle-kth-bit',
-                'bitmanipulation-get-rightmost-bit',
-                'bitmanipulation-count-set-bits',
-                'bitmanipulation-multiply-power-of-two',
-                'bitmanipulation-divide-power-of-two',
-                'bitmanipulation-check-power-of-two',
-                'bitmanipulation-swap-variables',
+            templateIds: ['bit-tricks'],
+        },
+        'xor-cancel': {
+            id: 'xor-cancel',
+            name: 'XOR cancellation',
+            pattern: 'Bit Manipulation',
+            summary:
+                'Every value appears twice except one, or one value is missing from 0..n. x ^ x = 0 and x ^ 0 = x, so XOR-ing everything together leaves only the odd one out, in O(1) space.',
+            problems: [
+                P(136, 'Single Number', 'single-number'),
+                P(268, 'Missing Number', 'missing-number'),
+                P(389, 'Find the Difference', 'find-the-difference'),
             ],
+            templateIds: ['xor-cancel'],
         },
     },
 }

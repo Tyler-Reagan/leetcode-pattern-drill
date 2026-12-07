@@ -1,7 +1,7 @@
 # Glossary
 
 **Pattern**
-A reusable algorithmic approach that a LeetCode problem can be mapped to, such as two pointers or sliding window. The set of patterns follows the devweekends DSA patterns docs.
+A reusable algorithmic approach that a LeetCode problem can be mapped to, such as two pointers or sliding window. The set of patterns is defined by this app's Pattern Finder and Reference.
 
 **Pattern variant**
 A specific form of a pattern that a problem's wording points to, such as sliding window with a variable size, or binary search on the answer. A pattern variant is what a leaf of the finder identifies. Several pattern variants can share one template.
@@ -19,7 +19,7 @@ A programming language the app offers templates in. The list is shared by the wh
 The view of the app where a user identifies a pattern variant by answering a sequence of cue questions.
 
 **Reference**
-The view of the app that holds the full cheatsheet: every pattern's explanation and templates, browsed freely rather than reached through the finder. It is the secondary view; the pattern finder is the front door.
+The view of the app that holds every pattern's recognition cues, time and space cost, and templates, organised by pattern and browsed freely rather than reached through the finder. It is the secondary view; the pattern finder is the front door.
 
 **Leaf**
 The end of a path in the finder's decision tree. A leaf is exactly one pattern variant.

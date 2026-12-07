@@ -35,14 +35,6 @@ export function ModeSwitch({ mode, onMode }: { mode: FinderMode; onMode: (mode: 
     )
 }
 
-export function DocsLink({ leaf }: { leaf: Leaf }) {
-    return (
-        <a className={styles.docsLink} href={leaf.docsUrl} target="_blank" rel="noreferrer">
-            Read the docs for this pattern
-        </a>
-    )
-}
-
 const PARETO_LC = new Set(PARETO.map((q) => q.lc))
 
 // Pareto first, then the rest, looser fits last; stable within each band.
@@ -90,7 +82,6 @@ export function Templates({ leaf }: { leaf: Leaf }) {
             <div className={clsx(styles.templates, styles.note)}>
                 <p><strong>No template yet</strong> for this pattern variant.</p>
                 <p>{leaf.summary}</p>
-                    <DocsLink leaf={leaf} />
             </div>
         )
     }
@@ -104,7 +95,6 @@ export function Templates({ leaf }: { leaf: Leaf }) {
                     ))}
                 </Tabs>
             ))}
-            <DocsLink leaf={leaf} />
         </div>
     )
 }

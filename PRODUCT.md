@@ -19,8 +19,8 @@ The timed decision tree is the mechanism: recognition is trained under a 30-seco
 Used beside a LeetCode problem in another tab or window, in repeated short runs. A drill run starts the countdown at the root and ends at a leaf or on reset; going over the budget is overtime and does not end the run. Backtracking is allowed and the clock keeps running. Templates exist in Python, JavaScript, Java and C++.
 
 ## Capabilities and Constraints
-- Three views: Pattern Finder (default, front door), Pareto Set (the curator's 49 core problems, grouped by pattern, each linked out to LeetCode; a fixed list, not tracked) and Reference (full cheatsheet, kept aligned with the Finder's templates).
-- Finder: 52 leaves, at most 5 questions per path; all 52 leaves have solution templates (TEMPLATE-TODO.md).
+- Three views: Pattern Finder (default, front door), Pareto Set (the curator's 49 core problems, grouped by pattern, each linked out to LeetCode; a fixed list, not tracked) and Reference (every pattern's cues, cost and templates, organised to mirror the Finder).
+- Finder: 60 leaves, at most 5 questions per path; all 60 leaves have solution templates (TEMPLATE-TODO.md).
 - Stateless: nothing about a run is stored. Only the selected language and the theme choice persist, in localStorage.
 - Static site deployed from the committed `docs/` build to GitHub Pages under `/leetcode-pattern-drill/`.
 - No router, no backend, no accounts.
@@ -31,7 +31,7 @@ Used beside a LeetCode problem in another tab or window, in repeated short runs.
 Name: Pattern Drill. Wordmark only, no logo mark. Dark by default, following the system theme, with light supported and a remembered toggle. The look should read as focused and calm, not as a developer-tool costume. The repo is derived from jwl-7's MIT-licensed leetcode-cheatsheet; its notice stays in LICENSE.
 
 ## Evidence on Hand
-Real content only: the decision tree in `src/finder/tree.ts`, templates in `src/code/`, the devweekends-sourced pattern docs. There are no users, testimonials, benchmarks or usage numbers, and none may be invented.
+Real content only: the decision tree in `src/finder/tree.ts`, templates in `src/code/`. There are no users, testimonials, benchmarks or usage numbers, and none may be invented.
 
 ## Product Principles
 - Speed over exploration: every extra tap or glance costs the 30 seconds.

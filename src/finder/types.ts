@@ -27,7 +27,6 @@ export interface Leaf {
     name: string
     pattern: string
     summary: string
-    docsUrl: string
     problems: LeafProblem[]
     /** Ids understood by getTemplates(); empty means "no template yet". */
     templateIds: string[]
@@ -41,5 +40,8 @@ export interface FinderTree {
 
 export interface TemplateEntry {
     title: string
+    time: string
+    /** Beyond the input. */
+    space: string
     code: Record<Language, string>
 }

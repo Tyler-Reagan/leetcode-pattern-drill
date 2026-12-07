@@ -5,6 +5,14 @@ import BacktrackingPY from '@code/python/backtracking/backtracking.py?raw'
 import BacktrackingJS from '@code/javascript/backtracking/backtracking.js?raw'
 import BacktrackingJAVA from '@code/java/backtracking/backtracking.java?raw'
 import BacktrackingCPP from '@code/cpp/backtracking/backtracking.cpp?raw'
+import BacktrackingDedupePY from '@code/python/backtracking/dedupe.py?raw'
+import BacktrackingDedupeJS from '@code/javascript/backtracking/dedupe.js?raw'
+import BacktrackingDedupeJAVA from '@code/java/backtracking/dedupe.java?raw'
+import BacktrackingDedupeCPP from '@code/cpp/backtracking/dedupe.cpp?raw'
+import BacktrackingPermutationsPY from '@code/python/backtracking/permutations.py?raw'
+import BacktrackingPermutationsJS from '@code/javascript/backtracking/permutations.js?raw'
+import BacktrackingPermutationsJAVA from '@code/java/backtracking/permutations.java?raw'
+import BacktrackingPermutationsCPP from '@code/cpp/backtracking/permutations.cpp?raw'
 import BacktrackingPruningPY from '@code/python/backtracking/pruning.py?raw'
 import BacktrackingPruningJS from '@code/javascript/backtracking/pruning.js?raw'
 import BacktrackingPruningJAVA from '@code/java/backtracking/pruning.java?raw'
@@ -29,46 +37,14 @@ import BinarySearchRightInsertionPY from '@code/python/binary_search/duplicate_e
 import BinarySearchRightInsertionJS from '@code/javascript/binary_search/duplicate_elements_right_insertion.js?raw'
 import BinarySearchRightInsertionJAVA from '@code/java/binary_search/duplicate_elements_right_insertion.java?raw'
 import BinarySearchRightInsertionCPP from '@code/cpp/binary_search/duplicate_elements_right_insertion.cpp?raw'
-import BitmanipulationCheckPowerOfTwoPY from '@code/python/bit_manipulation/check_power_of_two.py?raw'
-import BitmanipulationCheckPowerOfTwoJS from '@code/javascript/bit_manipulation/check_power_of_two.js?raw'
-import BitmanipulationCheckPowerOfTwoJAVA from '@code/java/bit_manipulation/check_power_of_two.java?raw'
-import BitmanipulationCheckPowerOfTwoCPP from '@code/cpp/bit_manipulation/check_power_of_two.cpp?raw'
-import BitmanipulationClearKthBitPY from '@code/python/bit_manipulation/clear_kth_bit.py?raw'
-import BitmanipulationClearKthBitJS from '@code/javascript/bit_manipulation/clear_kth_bit.js?raw'
-import BitmanipulationClearKthBitJAVA from '@code/java/bit_manipulation/clear_kth_bit.java?raw'
-import BitmanipulationClearKthBitCPP from '@code/cpp/bit_manipulation/clear_kth_bit.cpp?raw'
-import BitmanipulationCountSetBitsPY from '@code/python/bit_manipulation/count_set_bits.py?raw'
-import BitmanipulationCountSetBitsJS from '@code/javascript/bit_manipulation/count_set_bits.js?raw'
-import BitmanipulationCountSetBitsJAVA from '@code/java/bit_manipulation/count_set_bits.java?raw'
-import BitmanipulationCountSetBitsCPP from '@code/cpp/bit_manipulation/count_set_bits.cpp?raw'
-import BitmanipulationDividePowerOfTwoPY from '@code/python/bit_manipulation/divide_power_of_two.py?raw'
-import BitmanipulationDividePowerOfTwoJS from '@code/javascript/bit_manipulation/divide_power_of_two.js?raw'
-import BitmanipulationDividePowerOfTwoJAVA from '@code/java/bit_manipulation/divide_power_of_two.java?raw'
-import BitmanipulationDividePowerOfTwoCPP from '@code/cpp/bit_manipulation/divide_power_of_two.cpp?raw'
-import BitmanipulationGetRightmostBitPY from '@code/python/bit_manipulation/get_rightmost_bit.py?raw'
-import BitmanipulationGetRightmostBitJS from '@code/javascript/bit_manipulation/get_rightmost_bit.js?raw'
-import BitmanipulationGetRightmostBitJAVA from '@code/java/bit_manipulation/get_rightmost_bit.java?raw'
-import BitmanipulationGetRightmostBitCPP from '@code/cpp/bit_manipulation/get_rightmost_bit.cpp?raw'
-import BitmanipulationMultiplyPowerOfTwoPY from '@code/python/bit_manipulation/multiply_power_of_two.py?raw'
-import BitmanipulationMultiplyPowerOfTwoJS from '@code/javascript/bit_manipulation/multiply_power_of_two.js?raw'
-import BitmanipulationMultiplyPowerOfTwoJAVA from '@code/java/bit_manipulation/multiply_power_of_two.java?raw'
-import BitmanipulationMultiplyPowerOfTwoCPP from '@code/cpp/bit_manipulation/multiply_power_of_two.cpp?raw'
-import BitmanipulationSetKthBitPY from '@code/python/bit_manipulation/set_kth_bit.py?raw'
-import BitmanipulationSetKthBitJS from '@code/javascript/bit_manipulation/set_kth_bit.js?raw'
-import BitmanipulationSetKthBitJAVA from '@code/java/bit_manipulation/set_kth_bit.java?raw'
-import BitmanipulationSetKthBitCPP from '@code/cpp/bit_manipulation/set_kth_bit.cpp?raw'
-import BitmanipulationSwapVariablesPY from '@code/python/bit_manipulation/swap_variables.py?raw'
-import BitmanipulationSwapVariablesJS from '@code/javascript/bit_manipulation/swap_variables.js?raw'
-import BitmanipulationSwapVariablesJAVA from '@code/java/bit_manipulation/swap_variables.java?raw'
-import BitmanipulationSwapVariablesCPP from '@code/cpp/bit_manipulation/swap_variables.cpp?raw'
-import BitmanipulationTestKthBitPY from '@code/python/bit_manipulation/test_kth_bit.py?raw'
-import BitmanipulationTestKthBitJS from '@code/javascript/bit_manipulation/test_kth_bit.js?raw'
-import BitmanipulationTestKthBitJAVA from '@code/java/bit_manipulation/test_kth_bit.java?raw'
-import BitmanipulationTestKthBitCPP from '@code/cpp/bit_manipulation/test_kth_bit.cpp?raw'
-import BitmanipulationToggleKthBitPY from '@code/python/bit_manipulation/toggle_kth_bit.py?raw'
-import BitmanipulationToggleKthBitJS from '@code/javascript/bit_manipulation/toggle_kth_bit.js?raw'
-import BitmanipulationToggleKthBitJAVA from '@code/java/bit_manipulation/toggle_kth_bit.java?raw'
-import BitmanipulationToggleKthBitCPP from '@code/cpp/bit_manipulation/toggle_kth_bit.cpp?raw'
+import BitTricksPY from '@code/python/bit_manipulation/bit_tricks.py?raw'
+import BitTricksJS from '@code/javascript/bit_manipulation/bit_tricks.js?raw'
+import BitTricksJAVA from '@code/java/bit_manipulation/bit_tricks.java?raw'
+import BitTricksCPP from '@code/cpp/bit_manipulation/bit_tricks.cpp?raw'
+import BitmaskSubsetsPY from '@code/python/bit_manipulation/bitmask_subsets.py?raw'
+import BitmaskSubsetsJS from '@code/javascript/bit_manipulation/bitmask_subsets.js?raw'
+import BitmaskSubsetsJAVA from '@code/java/bit_manipulation/bitmask_subsets.java?raw'
+import BitmaskSubsetsCPP from '@code/cpp/bit_manipulation/bitmask_subsets.cpp?raw'
 import Dp01KnapsackPY from '@code/python/dynamic_programming/zero_one_knapsack.py?raw'
 import Dp01KnapsackJS from '@code/javascript/dynamic_programming/zero_one_knapsack.js?raw'
 import Dp01KnapsackJAVA from '@code/java/dynamic_programming/zero_one_knapsack.java?raw'
@@ -97,10 +73,6 @@ import DpUnboundedKnapsackPY from '@code/python/dynamic_programming/unbounded_kn
 import DpUnboundedKnapsackJS from '@code/javascript/dynamic_programming/unbounded_knapsack.js?raw'
 import DpUnboundedKnapsackJAVA from '@code/java/dynamic_programming/unbounded_knapsack.java?raw'
 import DpUnboundedKnapsackCPP from '@code/cpp/dynamic_programming/unbounded_knapsack.cpp?raw'
-import DsHashMapPY from '@code/python/data_structures/hash_map.py?raw'
-import DsHashMapJS from '@code/javascript/data_structures/hash_map.js?raw'
-import DsHashMapJAVA from '@code/java/data_structures/hash_map.java?raw'
-import DsHashMapCPP from '@code/cpp/data_structures/hash_map.cpp?raw'
 import DsLruCachePY from '@code/python/data_structures/lru_cache.py?raw'
 import DsLruCacheJS from '@code/javascript/data_structures/lru_cache.js?raw'
 import DsLruCacheJAVA from '@code/java/data_structures/lru_cache.java?raw'
@@ -125,10 +97,6 @@ import GraphBfsPY from '@code/python/graph/bfs.py?raw'
 import GraphBfsJS from '@code/javascript/graph/bfs.js?raw'
 import GraphBfsJAVA from '@code/java/graph/bfs.java?raw'
 import GraphBfsCPP from '@code/cpp/graph/bfs.cpp?raw'
-import GraphMultiSourceBfsPY from '@code/python/graph/multi_source_bfs.py?raw'
-import GraphMultiSourceBfsJS from '@code/javascript/graph/multi_source_bfs.js?raw'
-import GraphMultiSourceBfsJAVA from '@code/java/graph/multi_source_bfs.java?raw'
-import GraphMultiSourceBfsCPP from '@code/cpp/graph/multi_source_bfs.cpp?raw'
 import GraphDfsIterativePY from '@code/python/graph/dfs_iterative.py?raw'
 import GraphDfsIterativeJS from '@code/javascript/graph/dfs_iterative.js?raw'
 import GraphDfsIterativeJAVA from '@code/java/graph/dfs_iterative.java?raw'
@@ -149,6 +117,10 @@ import GraphKruskalPY from '@code/python/graph/kruskal.py?raw'
 import GraphKruskalJS from '@code/javascript/graph/kruskal.js?raw'
 import GraphKruskalJAVA from '@code/java/graph/kruskal.java?raw'
 import GraphKruskalCPP from '@code/cpp/graph/kruskal.cpp?raw'
+import GraphMultiSourceBfsPY from '@code/python/graph/multi_source_bfs.py?raw'
+import GraphMultiSourceBfsJS from '@code/javascript/graph/multi_source_bfs.js?raw'
+import GraphMultiSourceBfsJAVA from '@code/java/graph/multi_source_bfs.java?raw'
+import GraphMultiSourceBfsCPP from '@code/cpp/graph/multi_source_bfs.cpp?raw'
 import GraphPrimPY from '@code/python/graph/prim.py?raw'
 import GraphPrimJS from '@code/javascript/graph/prim.js?raw'
 import GraphPrimJAVA from '@code/java/graph/prim.java?raw'
@@ -181,6 +153,14 @@ import HeapTwoHeapsPY from '@code/python/heap/two_heaps.py?raw'
 import HeapTwoHeapsJS from '@code/javascript/heap/two_heaps.js?raw'
 import HeapTwoHeapsJAVA from '@code/java/heap/two_heaps.java?raw'
 import HeapTwoHeapsCPP from '@code/cpp/heap/two_heaps.cpp?raw'
+import IntervalsGreedyEndPY from '@code/python/intervals/greedy_end.py?raw'
+import IntervalsGreedyEndJS from '@code/javascript/intervals/greedy_end.js?raw'
+import IntervalsGreedyEndJAVA from '@code/java/intervals/greedy_end.java?raw'
+import IntervalsGreedyEndCPP from '@code/cpp/intervals/greedy_end.cpp?raw'
+import IntervalsSweepPY from '@code/python/intervals/sweep.py?raw'
+import IntervalsSweepJS from '@code/javascript/intervals/sweep.js?raw'
+import IntervalsSweepJAVA from '@code/java/intervals/sweep.java?raw'
+import IntervalsSweepCPP from '@code/cpp/intervals/sweep.cpp?raw'
 import LinkedlistFastAndSlowPointerPY from '@code/python/linked_list/fast_and_slow_pointer.py?raw'
 import LinkedlistFastAndSlowPointerJS from '@code/javascript/linked_list/fast_and_slow_pointer.js?raw'
 import LinkedlistFastAndSlowPointerJAVA from '@code/java/linked_list/fast_and_slow_pointer.java?raw'
@@ -197,6 +177,22 @@ import LinkedlistSplitReverseMergePY from '@code/python/linked_list/split_revers
 import LinkedlistSplitReverseMergeJS from '@code/javascript/linked_list/split_reverse_merge.js?raw'
 import LinkedlistSplitReverseMergeJAVA from '@code/java/linked_list/split_reverse_merge.java?raw'
 import LinkedlistSplitReverseMergeCPP from '@code/cpp/linked_list/split_reverse_merge.cpp?raw'
+import MatrixDiagonalsPY from '@code/python/matrix/diagonals.py?raw'
+import MatrixDiagonalsJS from '@code/javascript/matrix/diagonals.js?raw'
+import MatrixDiagonalsJAVA from '@code/java/matrix/diagonals.java?raw'
+import MatrixDiagonalsCPP from '@code/cpp/matrix/diagonals.cpp?raw'
+import MatrixRotateTransposePY from '@code/python/matrix/rotate_transpose.py?raw'
+import MatrixRotateTransposeJS from '@code/javascript/matrix/rotate_transpose.js?raw'
+import MatrixRotateTransposeJAVA from '@code/java/matrix/rotate_transpose.java?raw'
+import MatrixRotateTransposeCPP from '@code/cpp/matrix/rotate_transpose.cpp?raw'
+import MatrixSpiralPY from '@code/python/matrix/spiral.py?raw'
+import MatrixSpiralJS from '@code/javascript/matrix/spiral.js?raw'
+import MatrixSpiralJAVA from '@code/java/matrix/spiral.java?raw'
+import MatrixSpiralCPP from '@code/cpp/matrix/spiral.cpp?raw'
+import PalindromeExpandCenterPY from '@code/python/array/palindrome_expand_center.py?raw'
+import PalindromeExpandCenterJS from '@code/javascript/array/palindrome_expand_center.js?raw'
+import PalindromeExpandCenterJAVA from '@code/java/array/palindrome_expand_center.java?raw'
+import PalindromeExpandCenterCPP from '@code/cpp/array/palindrome_expand_center.cpp?raw'
 import PrefixSumPY from '@code/python/array/prefix_sum.py?raw'
 import PrefixSumJS from '@code/javascript/array/prefix_sum.js?raw'
 import PrefixSumJAVA from '@code/java/array/prefix_sum.java?raw'
@@ -217,10 +213,26 @@ import SlidingWindowExactlyKPY from '@code/python/array/sliding_window_exactly_k
 import SlidingWindowExactlyKJS from '@code/javascript/array/sliding_window_exactly_k.js?raw'
 import SlidingWindowExactlyKJAVA from '@code/java/array/sliding_window_exactly_k.java?raw'
 import SlidingWindowExactlyKCPP from '@code/cpp/array/sliding_window_exactly_k.cpp?raw'
+import SortBucketPY from '@code/python/sorting_algorithms/bucket_sort.py?raw'
+import SortBucketJS from '@code/javascript/sorting_algorithms/bucket_sort.js?raw'
+import SortBucketJAVA from '@code/java/sorting_algorithms/bucket_sort.java?raw'
+import SortBucketCPP from '@code/cpp/sorting_algorithms/bucket_sort.cpp?raw'
+import SortCountingPY from '@code/python/sorting_algorithms/counting_sort.py?raw'
+import SortCountingJS from '@code/javascript/sorting_algorithms/counting_sort.js?raw'
+import SortCountingJAVA from '@code/java/sorting_algorithms/counting_sort.java?raw'
+import SortCountingCPP from '@code/cpp/sorting_algorithms/counting_sort.cpp?raw'
 import SortFirstPY from '@code/python/array/sort_first.py?raw'
 import SortFirstJS from '@code/javascript/array/sort_first.js?raw'
 import SortFirstJAVA from '@code/java/array/sort_first.java?raw'
 import SortFirstCPP from '@code/cpp/array/sort_first.cpp?raw'
+import SortMergePY from '@code/python/sorting_algorithms/merge_sort.py?raw'
+import SortMergeJS from '@code/javascript/sorting_algorithms/merge_sort.js?raw'
+import SortMergeJAVA from '@code/java/sorting_algorithms/merge_sort.java?raw'
+import SortMergeCPP from '@code/cpp/sorting_algorithms/merge_sort.cpp?raw'
+import SortQuickPY from '@code/python/sorting_algorithms/quick_sort.py?raw'
+import SortQuickJS from '@code/javascript/sorting_algorithms/quick_sort.js?raw'
+import SortQuickJAVA from '@code/java/sorting_algorithms/quick_sort.java?raw'
+import SortQuickCPP from '@code/cpp/sorting_algorithms/quick_sort.cpp?raw'
 import StackMatchingPY from '@code/python/stack/matching.py?raw'
 import StackMatchingJS from '@code/javascript/stack/matching.js?raw'
 import StackMatchingJAVA from '@code/java/stack/matching.java?raw'
@@ -245,6 +257,10 @@ import TreeBstWalkPY from '@code/python/binary_tree/bst_walk.py?raw'
 import TreeBstWalkJS from '@code/javascript/binary_tree/bst_walk.js?raw'
 import TreeBstWalkJAVA from '@code/java/binary_tree/bst_walk.java?raw'
 import TreeBstWalkCPP from '@code/cpp/binary_tree/bst_walk.cpp?raw'
+import TreeDfsGlobalPY from '@code/python/binary_tree/dfs_global.py?raw'
+import TreeDfsGlobalJS from '@code/javascript/binary_tree/dfs_global.js?raw'
+import TreeDfsGlobalJAVA from '@code/java/binary_tree/dfs_global.java?raw'
+import TreeDfsGlobalCPP from '@code/cpp/binary_tree/dfs_global.cpp?raw'
 import TreeDfsIterativePY from '@code/python/binary_tree/dfs_iterative.py?raw'
 import TreeDfsIterativeJS from '@code/javascript/binary_tree/dfs_iterative.js?raw'
 import TreeDfsIterativeJAVA from '@code/java/binary_tree/dfs_iterative.java?raw'
@@ -265,81 +281,98 @@ import TwoPointersTwoInputsPY from '@code/python/array/two_pointers_two_inputs.p
 import TwoPointersTwoInputsJS from '@code/javascript/array/two_pointers_two_inputs.js?raw'
 import TwoPointersTwoInputsJAVA from '@code/java/array/two_pointers_two_inputs.java?raw'
 import TwoPointersTwoInputsCPP from '@code/cpp/array/two_pointers_two_inputs.cpp?raw'
+import XorCancelPY from '@code/python/bit_manipulation/xor_cancel.py?raw'
+import XorCancelJS from '@code/javascript/bit_manipulation/xor_cancel.js?raw'
+import XorCancelJAVA from '@code/java/bit_manipulation/xor_cancel.java?raw'
+import XorCancelCPP from '@code/cpp/bit_manipulation/xor_cancel.cpp?raw'
 
-const entry = (title: string, python: string, javascript: string, java: string, cpp: string): TemplateEntry =>
-    ({ title, code: { python, javascript, java, cpp } })
+const entry = (title: string, time: string, space: string, python: string, javascript: string, java: string, cpp: string): TemplateEntry =>
+    ({ title, time, space, code: { python, javascript, java, cpp } })
 
-const TEMPLATES: Record<string, TemplateEntry> = {
-    'backtracking': entry('backtracking', BacktrackingPY, BacktrackingJS, BacktrackingJAVA, BacktrackingCPP),
-    'backtracking-pruning': entry('backtracking with pruning', BacktrackingPruningPY, BacktrackingPruningJS, BacktrackingPruningJAVA, BacktrackingPruningCPP),
-    'binary-search': entry('binary search', BinarySearchPY, BinarySearchJS, BinarySearchJAVA, BinarySearchCPP),
-    'binary-search-greedy-maximum': entry('greedy (maximum)', BinarySearchGreedyMaximumPY, BinarySearchGreedyMaximumJS, BinarySearchGreedyMaximumJAVA, BinarySearchGreedyMaximumCPP),
-    'binary-search-greedy-minimum': entry('greedy (minimum)', BinarySearchGreedyMinimumPY, BinarySearchGreedyMinimumJS, BinarySearchGreedyMinimumJAVA, BinarySearchGreedyMinimumCPP),
-    'binary-search-left-insertion': entry('duplicate elements, left-most insertion point', BinarySearchLeftInsertionPY, BinarySearchLeftInsertionJS, BinarySearchLeftInsertionJAVA, BinarySearchLeftInsertionCPP),
-    'binary-search-right-insertion': entry('duplicate elements, right-most insertion point', BinarySearchRightInsertionPY, BinarySearchRightInsertionJS, BinarySearchRightInsertionJAVA, BinarySearchRightInsertionCPP),
-    'bitmanipulation-check-power-of-two': entry('check if number is power of 2', BitmanipulationCheckPowerOfTwoPY, BitmanipulationCheckPowerOfTwoJS, BitmanipulationCheckPowerOfTwoJAVA, BitmanipulationCheckPowerOfTwoCPP),
-    'bitmanipulation-clear-kth-bit': entry('clear kth bit', BitmanipulationClearKthBitPY, BitmanipulationClearKthBitJS, BitmanipulationClearKthBitJAVA, BitmanipulationClearKthBitCPP),
-    'bitmanipulation-count-set-bits': entry('count set bits', BitmanipulationCountSetBitsPY, BitmanipulationCountSetBitsJS, BitmanipulationCountSetBitsJAVA, BitmanipulationCountSetBitsCPP),
-    'bitmanipulation-divide-power-of-two': entry('divide by 2^k', BitmanipulationDividePowerOfTwoPY, BitmanipulationDividePowerOfTwoJS, BitmanipulationDividePowerOfTwoJAVA, BitmanipulationDividePowerOfTwoCPP),
-    'bitmanipulation-get-rightmost-bit': entry('get rightmost bit', BitmanipulationGetRightmostBitPY, BitmanipulationGetRightmostBitJS, BitmanipulationGetRightmostBitJAVA, BitmanipulationGetRightmostBitCPP),
-    'bitmanipulation-multiply-power-of-two': entry('multiply by 2^k', BitmanipulationMultiplyPowerOfTwoPY, BitmanipulationMultiplyPowerOfTwoJS, BitmanipulationMultiplyPowerOfTwoJAVA, BitmanipulationMultiplyPowerOfTwoCPP),
-    'bitmanipulation-set-kth-bit': entry('set kth bit', BitmanipulationSetKthBitPY, BitmanipulationSetKthBitJS, BitmanipulationSetKthBitJAVA, BitmanipulationSetKthBitCPP),
-    'bitmanipulation-swap-variables': entry('swap two variables', BitmanipulationSwapVariablesPY, BitmanipulationSwapVariablesJS, BitmanipulationSwapVariablesJAVA, BitmanipulationSwapVariablesCPP),
-    'bitmanipulation-test-kth-bit': entry('test kth-bit', BitmanipulationTestKthBitPY, BitmanipulationTestKthBitJS, BitmanipulationTestKthBitJAVA, BitmanipulationTestKthBitCPP),
-    'bitmanipulation-toggle-kth-bit': entry('toggle kth bit', BitmanipulationToggleKthBitPY, BitmanipulationToggleKthBitJS, BitmanipulationToggleKthBitJAVA, BitmanipulationToggleKthBitCPP),
-    'dp-01-knapsack': entry('0/1 knapsack', Dp01KnapsackPY, Dp01KnapsackJS, Dp01KnapsackJAVA, Dp01KnapsackCPP),
-    'dp-bottom-up': entry('DP bottom-up', DpBottomUpPY, DpBottomUpJS, DpBottomUpJAVA, DpBottomUpCPP),
-    'dp-kadane': entry('Kadane (max-sum subarray)', DpKadanePY, DpKadaneJS, DpKadaneJAVA, DpKadaneCPP),
-    'dp-sequence-1d': entry('1D sequence DP (LIS)', DpSequence1dPY, DpSequence1dJS, DpSequence1dJAVA, DpSequence1dCPP),
-    'dp-sequence-2d': entry('2D two-sequence DP (LCS)', DpSequence2dPY, DpSequence2dJS, DpSequence2dJAVA, DpSequence2dCPP),
-    'dp-top-down': entry('DP top-down', DpTopDownPY, DpTopDownJS, DpTopDownJAVA, DpTopDownCPP),
-    'dp-unbounded-knapsack': entry('unbounded knapsack', DpUnboundedKnapsackPY, DpUnboundedKnapsackJS, DpUnboundedKnapsackJAVA, DpUnboundedKnapsackCPP),
-    'ds-hash-map': entry('hash map', DsHashMapPY, DsHashMapJS, DsHashMapJAVA, DsHashMapCPP),
-    'ds-lru-cache': entry('LRU cache (hash map + doubly linked list)', DsLruCachePY, DsLruCacheJS, DsLruCacheJAVA, DsLruCacheCPP),
-    'ds-trie': entry('trie', DsTriePY, DsTrieJS, DsTrieJAVA, DsTrieCPP),
-    'ds-union-find': entry('union find', DsUnionFindPY, DsUnionFindJS, DsUnionFindJAVA, DsUnionFindCPP),
-    'ds-union-find-optimized': entry('union find optimized', DsUnionFindOptimizedPY, DsUnionFindOptimizedJS, DsUnionFindOptimizedJAVA, DsUnionFindOptimizedCPP),
-    'graph-bellman-ford': entry('Bellman-Ford (shortest path)', GraphBellmanFordPY, GraphBellmanFordJS, GraphBellmanFordJAVA, GraphBellmanFordCPP),
-    'graph-bfs': entry('BFS', GraphBfsPY, GraphBfsJS, GraphBfsJAVA, GraphBfsCPP),
-    'graph-dfs-iterative': entry('DFS (iterative)', GraphDfsIterativePY, GraphDfsIterativeJS, GraphDfsIterativeJAVA, GraphDfsIterativeCPP),
-    'graph-dfs-recursive': entry('DFS (recursive)', GraphDfsRecursivePY, GraphDfsRecursiveJS, GraphDfsRecursiveJAVA, GraphDfsRecursiveCPP),
-    'graph-dijkstra': entry('Dijkstra (shortest path)', GraphDijkstraPY, GraphDijkstraJS, GraphDijkstraJAVA, GraphDijkstraCPP),
-    'graph-kahn': entry('Kahn (topological sort)', GraphKahnPY, GraphKahnJS, GraphKahnJAVA, GraphKahnCPP),
-    'graph-kruskal': entry('Kruskal (mst)', GraphKruskalPY, GraphKruskalJS, GraphKruskalJAVA, GraphKruskalCPP),
-    'graph-multi-source-bfs': entry('multi-source BFS', GraphMultiSourceBfsPY, GraphMultiSourceBfsJS, GraphMultiSourceBfsJAVA, GraphMultiSourceBfsCPP),
-    'graph-prim': entry('Prim (mst)', GraphPrimPY, GraphPrimJS, GraphPrimJAVA, GraphPrimCPP),
-    'greedy': entry('greedy (single-pass exchange)', GreedyPY, GreedyJS, GreedyJAVA, GreedyCPP),
-    'hashmap-find-number-of-subarrays': entry('find number of subarrays that fit an exact criteria', HashmapFindNumberOfSubarraysPY, HashmapFindNumberOfSubarraysJS, HashmapFindNumberOfSubarraysJAVA, HashmapFindNumberOfSubarraysCPP),
-    'hashmap-frequency': entry('hash map: frequency & complement lookup', HashmapFrequencyPY, HashmapFrequencyJS, HashmapFrequencyJAVA, HashmapFrequencyCPP),
-    'hashmap-sliding-window': entry('sliding window', HashmapSlidingWindowPY, HashmapSlidingWindowJS, HashmapSlidingWindowJAVA, HashmapSlidingWindowCPP),
-    'heap-find-top-k-elements': entry('find top k elements', HeapFindTopKElementsPY, HeapFindTopKElementsJS, HeapFindTopKElementsJAVA, HeapFindTopKElementsCPP),
-    'heap-merge-k': entry('merge K sorted lists', HeapMergeKPY, HeapMergeKJS, HeapMergeKJAVA, HeapMergeKCPP),
-    'heap-two-heaps': entry('two heaps (running median)', HeapTwoHeapsPY, HeapTwoHeapsJS, HeapTwoHeapsJAVA, HeapTwoHeapsCPP),
-    'linkedlist-fast-and-slow-pointer': entry('fast and slow pointer', LinkedlistFastAndSlowPointerPY, LinkedlistFastAndSlowPointerJS, LinkedlistFastAndSlowPointerJAVA, LinkedlistFastAndSlowPointerCPP),
-    'linkedlist-merge-sorted': entry('merge two sorted lists', LinkedlistMergeSortedPY, LinkedlistMergeSortedJS, LinkedlistMergeSortedJAVA, LinkedlistMergeSortedCPP),
-    'linkedlist-reverse': entry('reverse linked list', LinkedlistReversePY, LinkedlistReverseJS, LinkedlistReverseJAVA, LinkedlistReverseCPP),
-    'linkedlist-split-reverse-merge': entry('split, reverse second half, merge', LinkedlistSplitReverseMergePY, LinkedlistSplitReverseMergeJS, LinkedlistSplitReverseMergeJAVA, LinkedlistSplitReverseMergeCPP),
-    'prefix-sum': entry('prefix sum', PrefixSumPY, PrefixSumJS, PrefixSumJAVA, PrefixSumCPP),
-    'queue-design': entry('rolling queue (expire by window)', QueueDesignPY, QueueDesignJS, QueueDesignJAVA, QueueDesignCPP),
-    'queue-monotonic-deque': entry('monotonic deque (sliding window max)', QueueMonotonicDequePY, QueueMonotonicDequeJS, QueueMonotonicDequeJAVA, QueueMonotonicDequeCPP),
-    'sliding-window': entry('sliding window', SlidingWindowPY, SlidingWindowJS, SlidingWindowJAVA, SlidingWindowCPP),
-    'sliding-window-exactly-k': entry('sliding window: exactly K', SlidingWindowExactlyKPY, SlidingWindowExactlyKJS, SlidingWindowExactlyKJAVA, SlidingWindowExactlyKCPP),
-    'sort-first': entry('sort first, then scan (intervals)', SortFirstPY, SortFirstJS, SortFirstJAVA, SortFirstCPP),
-    'stack-matching': entry('stack: matching and saved state', StackMatchingPY, StackMatchingJS, StackMatchingJAVA, StackMatchingCPP),
-    'stack-monotonic-decreasing': entry('monotonic decreasing stack', StackMonotonicDecreasingPY, StackMonotonicDecreasingJS, StackMonotonicDecreasingJAVA, StackMonotonicDecreasingCPP),
-    'stack-monotonic-increasing': entry('monotonic increasing stack', StackMonotonicIncreasingPY, StackMonotonicIncreasingJS, StackMonotonicIncreasingJAVA, StackMonotonicIncreasingCPP),
-    'string-building': entry('efficient string building', StringBuildingPY, StringBuildingJS, StringBuildingJAVA, StringBuildingCPP),
-    'tree-bfs': entry('BFS', TreeBfsPY, TreeBfsJS, TreeBfsJAVA, TreeBfsCPP),
-    'tree-bst-walk': entry('BST walk (search / insert / LCA)', TreeBstWalkPY, TreeBstWalkJS, TreeBstWalkJAVA, TreeBstWalkCPP),
-    'tree-dfs-iterative': entry('DFS (iterative, in-order)', TreeDfsIterativePY, TreeDfsIterativeJS, TreeDfsIterativeJAVA, TreeDfsIterativeCPP),
-    'tree-dfs-recursive': entry('DFS (recursive)', TreeDfsRecursivePY, TreeDfsRecursiveJS, TreeDfsRecursiveJAVA, TreeDfsRecursiveCPP),
-    'two-pointers-fast-slow-inplace': entry('two pointers: read/write in place', TwoPointersFastSlowInplacePY, TwoPointersFastSlowInplaceJS, TwoPointersFastSlowInplaceJAVA, TwoPointersFastSlowInplaceCPP),
-    'two-pointers-one-input': entry('two pointers: one input, opposite ends', TwoPointersOneInputPY, TwoPointersOneInputJS, TwoPointersOneInputJAVA, TwoPointersOneInputCPP),
-    'two-pointers-two-inputs': entry('two pointers: two inputs, exhaust both', TwoPointersTwoInputsPY, TwoPointersTwoInputsJS, TwoPointersTwoInputsJAVA, TwoPointersTwoInputsCPP),
+export const TEMPLATES = {
+    'backtracking': entry('backtracking: subsets and combinations', 'O(n·2ⁿ)', 'O(n) recursion, excluding the output', BacktrackingPY, BacktrackingJS, BacktrackingJAVA, BacktrackingCPP),
+    'backtracking-dedupe': entry('backtracking: skip duplicates', 'O(n·2ⁿ)', 'O(n) recursion, excluding the output', BacktrackingDedupePY, BacktrackingDedupeJS, BacktrackingDedupeJAVA, BacktrackingDedupeCPP),
+    'backtracking-permutations': entry('backtracking: permutations', 'O(n·n!)', 'O(n) recursion, excluding the output', BacktrackingPermutationsPY, BacktrackingPermutationsJS, BacktrackingPermutationsJAVA, BacktrackingPermutationsCPP),
+    'backtracking-pruning': entry('backtracking with pruning', 'O(bᵈ) worst case, b = choices per step, d = depth', 'O(d)', BacktrackingPruningPY, BacktrackingPruningJS, BacktrackingPruningJAVA, BacktrackingPruningCPP),
+    'binary-search': entry('binary search', 'O(log n)', 'O(1)', BinarySearchPY, BinarySearchJS, BinarySearchJAVA, BinarySearchCPP),
+    'binary-search-greedy-maximum': entry('binary search on answer: maximum that works', 'O(n log R), R = answer range', 'O(1)', BinarySearchGreedyMaximumPY, BinarySearchGreedyMaximumJS, BinarySearchGreedyMaximumJAVA, BinarySearchGreedyMaximumCPP),
+    'binary-search-greedy-minimum': entry('binary search on answer: minimum that works', 'O(n log R), R = answer range', 'O(1)', BinarySearchGreedyMinimumPY, BinarySearchGreedyMinimumJS, BinarySearchGreedyMinimumJAVA, BinarySearchGreedyMinimumCPP),
+    'binary-search-left-insertion': entry('duplicate elements, left-most insertion point', 'O(log n)', 'O(1)', BinarySearchLeftInsertionPY, BinarySearchLeftInsertionJS, BinarySearchLeftInsertionJAVA, BinarySearchLeftInsertionCPP),
+    'binary-search-right-insertion': entry('duplicate elements, right-most insertion point', 'O(log n)', 'O(1)', BinarySearchRightInsertionPY, BinarySearchRightInsertionJS, BinarySearchRightInsertionJAVA, BinarySearchRightInsertionCPP),
+    'bit-tricks': entry('bit tricks: test, set, clear, toggle, count', 'O(1)', 'O(1)', BitTricksPY, BitTricksJS, BitTricksJAVA, BitTricksCPP),
+    'bitmask-subsets': entry('bitmask subsets', 'O(n·2ⁿ)', 'O(n) per subset, excluding the output', BitmaskSubsetsPY, BitmaskSubsetsJS, BitmaskSubsetsJAVA, BitmaskSubsetsCPP),
+    'dp-01-knapsack': entry('0/1 knapsack', 'O(n·T), T = target total', 'O(T)', Dp01KnapsackPY, Dp01KnapsackJS, Dp01KnapsackJAVA, Dp01KnapsackCPP),
+    'dp-bottom-up': entry('DP bottom-up', 'O(states × work per state)', 'O(states)', DpBottomUpPY, DpBottomUpJS, DpBottomUpJAVA, DpBottomUpCPP),
+    'dp-kadane': entry('Kadane (max-sum subarray)', 'O(n)', 'O(1)', DpKadanePY, DpKadaneJS, DpKadaneJAVA, DpKadaneCPP),
+    'dp-sequence-1d': entry('1D sequence DP (LIS)', 'O(n²)', 'O(n)', DpSequence1dPY, DpSequence1dJS, DpSequence1dJAVA, DpSequence1dCPP),
+    'dp-sequence-2d': entry('2D two-sequence DP (LCS)', 'O(m·n)', 'O(m·n)', DpSequence2dPY, DpSequence2dJS, DpSequence2dJAVA, DpSequence2dCPP),
+    'dp-top-down': entry('DP top-down', 'O(states × work per state)', 'O(states)', DpTopDownPY, DpTopDownJS, DpTopDownJAVA, DpTopDownCPP),
+    'dp-unbounded-knapsack': entry('unbounded knapsack', 'O(n·T), T = target total', 'O(T)', DpUnboundedKnapsackPY, DpUnboundedKnapsackJS, DpUnboundedKnapsackJAVA, DpUnboundedKnapsackCPP),
+    'ds-lru-cache': entry('LRU cache (hash map + doubly linked list)', 'O(1) per get and put', 'O(capacity)', DsLruCachePY, DsLruCacheJS, DsLruCacheJAVA, DsLruCacheCPP),
+    'ds-trie': entry('trie', 'O(L) per insert or lookup, L = word length', 'O(total characters)', DsTriePY, DsTrieJS, DsTrieJAVA, DsTrieCPP),
+    'ds-union-find': entry('union find', 'O(n) per operation worst case', 'O(n)', DsUnionFindPY, DsUnionFindJS, DsUnionFindJAVA, DsUnionFindCPP),
+    'ds-union-find-optimized': entry('union find optimized (path compression + rank)', 'O(α(n)) per operation, effectively O(1)', 'O(n)', DsUnionFindOptimizedPY, DsUnionFindOptimizedJS, DsUnionFindOptimizedJAVA, DsUnionFindOptimizedCPP),
+    'graph-bellman-ford': entry('Bellman-Ford (shortest path)', 'O(V·E)', 'O(V)', GraphBellmanFordPY, GraphBellmanFordJS, GraphBellmanFordJAVA, GraphBellmanFordCPP),
+    'graph-bfs': entry('BFS (shortest path, unweighted)', 'O(V + E)', 'O(V)', GraphBfsPY, GraphBfsJS, GraphBfsJAVA, GraphBfsCPP),
+    'graph-dfs-iterative': entry('DFS (iterative)', 'O(V + E)', 'O(V)', GraphDfsIterativePY, GraphDfsIterativeJS, GraphDfsIterativeJAVA, GraphDfsIterativeCPP),
+    'graph-dfs-recursive': entry('DFS (recursive)', 'O(V + E)', 'O(V)', GraphDfsRecursivePY, GraphDfsRecursiveJS, GraphDfsRecursiveJAVA, GraphDfsRecursiveCPP),
+    'graph-dijkstra': entry('Dijkstra (shortest path)', 'O((V + E) log V)', 'O(V + E)', GraphDijkstraPY, GraphDijkstraJS, GraphDijkstraJAVA, GraphDijkstraCPP),
+    'graph-kahn': entry('Kahn (topological sort)', 'O(V + E)', 'O(V)', GraphKahnPY, GraphKahnJS, GraphKahnJAVA, GraphKahnCPP),
+    'graph-kruskal': entry('Kruskal (MST)', 'O(E log E)', 'O(V)', GraphKruskalPY, GraphKruskalJS, GraphKruskalJAVA, GraphKruskalCPP),
+    'graph-multi-source-bfs': entry('multi-source BFS', 'O(V + E)', 'O(V)', GraphMultiSourceBfsPY, GraphMultiSourceBfsJS, GraphMultiSourceBfsJAVA, GraphMultiSourceBfsCPP),
+    'graph-prim': entry('Prim (MST)', 'O(E log V)', 'O(V + E)', GraphPrimPY, GraphPrimJS, GraphPrimJAVA, GraphPrimCPP),
+    'greedy': entry('greedy (single-pass exchange)', 'O(n), or O(n log n) with a sort', 'O(1)', GreedyPY, GreedyJS, GreedyJAVA, GreedyCPP),
+    'hashmap-find-number-of-subarrays': entry('prefix sum + hash map: count subarrays with an exact total', 'O(n)', 'O(n)', HashmapFindNumberOfSubarraysPY, HashmapFindNumberOfSubarraysJS, HashmapFindNumberOfSubarraysJAVA, HashmapFindNumberOfSubarraysCPP),
+    'hashmap-frequency': entry('hash map: frequency & complement lookup', 'O(n)', 'O(n)', HashmapFrequencyPY, HashmapFrequencyJS, HashmapFrequencyJAVA, HashmapFrequencyCPP),
+    'hashmap-sliding-window': entry('sliding window with a hash map of counts', 'O(n)', 'O(k), k = distinct values in the window', HashmapSlidingWindowPY, HashmapSlidingWindowJS, HashmapSlidingWindowJAVA, HashmapSlidingWindowCPP),
+    'heap-find-top-k-elements': entry('heap: top k elements', 'O(n log k)', 'O(k)', HeapFindTopKElementsPY, HeapFindTopKElementsJS, HeapFindTopKElementsJAVA, HeapFindTopKElementsCPP),
+    'heap-merge-k': entry('heap: merge K sorted lists', 'O(N log k), N = total nodes', 'O(k)', HeapMergeKPY, HeapMergeKJS, HeapMergeKJAVA, HeapMergeKCPP),
+    'heap-two-heaps': entry('two heaps (running median)', 'O(log n) per add, O(1) per median', 'O(n)', HeapTwoHeapsPY, HeapTwoHeapsJS, HeapTwoHeapsJAVA, HeapTwoHeapsCPP),
+    'intervals-greedy-end': entry('intervals: greedy by end', 'O(n log n)', 'O(1) beyond the sort', IntervalsGreedyEndPY, IntervalsGreedyEndJS, IntervalsGreedyEndJAVA, IntervalsGreedyEndCPP),
+    'intervals-sweep': entry('intervals: sweep line, most at once', 'O(n log n)', 'O(n)', IntervalsSweepPY, IntervalsSweepJS, IntervalsSweepJAVA, IntervalsSweepCPP),
+    'linkedlist-fast-and-slow-pointer': entry('fast and slow pointer', 'O(n)', 'O(1)', LinkedlistFastAndSlowPointerPY, LinkedlistFastAndSlowPointerJS, LinkedlistFastAndSlowPointerJAVA, LinkedlistFastAndSlowPointerCPP),
+    'linkedlist-merge-sorted': entry('merge two sorted lists', 'O(n + m)', 'O(1)', LinkedlistMergeSortedPY, LinkedlistMergeSortedJS, LinkedlistMergeSortedJAVA, LinkedlistMergeSortedCPP),
+    'linkedlist-reverse': entry('reverse linked list', 'O(n)', 'O(1)', LinkedlistReversePY, LinkedlistReverseJS, LinkedlistReverseJAVA, LinkedlistReverseCPP),
+    'linkedlist-split-reverse-merge': entry('split, reverse second half, merge', 'O(n)', 'O(1)', LinkedlistSplitReverseMergePY, LinkedlistSplitReverseMergeJS, LinkedlistSplitReverseMergeJAVA, LinkedlistSplitReverseMergeCPP),
+    'matrix-diagonals': entry('diagonals / anti-diagonals', 'O(r·c)', 'O(r·c)', MatrixDiagonalsPY, MatrixDiagonalsJS, MatrixDiagonalsJAVA, MatrixDiagonalsCPP),
+    'matrix-rotate-transpose': entry('rotate / transpose', 'O(r·c)', 'O(r·c); O(1) when square and done in place', MatrixRotateTransposePY, MatrixRotateTransposeJS, MatrixRotateTransposeJAVA, MatrixRotateTransposeCPP),
+    'matrix-spiral': entry('spiral order (four boundaries)', 'O(r·c)', 'O(1) beyond the output', MatrixSpiralPY, MatrixSpiralJS, MatrixSpiralJAVA, MatrixSpiralCPP),
+    'palindrome-expand-center': entry('palindromes: expand around centre', 'O(n²)', 'O(1)', PalindromeExpandCenterPY, PalindromeExpandCenterJS, PalindromeExpandCenterJAVA, PalindromeExpandCenterCPP),
+    'prefix-sum': entry('prefix sum', 'O(n) to build, O(1) per query', 'O(n)', PrefixSumPY, PrefixSumJS, PrefixSumJAVA, PrefixSumCPP),
+    'queue-design': entry('rolling queue (expire by window)', 'O(1) amortised per call', 'O(window)', QueueDesignPY, QueueDesignJS, QueueDesignJAVA, QueueDesignCPP),
+    'queue-monotonic-deque': entry('monotonic deque (sliding window max)', 'O(n)', 'O(k), k = window size', QueueMonotonicDequePY, QueueMonotonicDequeJS, QueueMonotonicDequeJAVA, QueueMonotonicDequeCPP),
+    'sliding-window': entry('sliding window', 'O(n)', 'O(1)', SlidingWindowPY, SlidingWindowJS, SlidingWindowJAVA, SlidingWindowCPP),
+    'sliding-window-exactly-k': entry('sliding window: exactly K', 'O(n)', 'O(k)', SlidingWindowExactlyKPY, SlidingWindowExactlyKJS, SlidingWindowExactlyKJAVA, SlidingWindowExactlyKCPP),
+    'sort-bucket': entry('bucket sort', 'O(n + k) average, O(n²) worst', 'O(n + k)', SortBucketPY, SortBucketJS, SortBucketJAVA, SortBucketCPP),
+    'sort-counting': entry('counting sort', 'O(n + k), k = value range', 'O(n + k)', SortCountingPY, SortCountingJS, SortCountingJAVA, SortCountingCPP),
+    'sort-first': entry('sort first, then scan (merge intervals)', 'O(n log n)', 'O(n)', SortFirstPY, SortFirstJS, SortFirstJAVA, SortFirstCPP),
+    'sort-merge': entry('merge sort', 'O(n log n)', 'O(n)', SortMergePY, SortMergeJS, SortMergeJAVA, SortMergeCPP),
+    'sort-quick': entry('quick sort', 'O(n log n) average, O(n²) worst', 'O(n) as written (O(log n) in place)', SortQuickPY, SortQuickJS, SortQuickJAVA, SortQuickCPP),
+    'stack-matching': entry('stack: matching and saved state', 'O(n)', 'O(n)', StackMatchingPY, StackMatchingJS, StackMatchingJAVA, StackMatchingCPP),
+    'stack-monotonic-decreasing': entry('monotonic decreasing stack', 'O(n)', 'O(n)', StackMonotonicDecreasingPY, StackMonotonicDecreasingJS, StackMonotonicDecreasingJAVA, StackMonotonicDecreasingCPP),
+    'stack-monotonic-increasing': entry('monotonic increasing stack', 'O(n)', 'O(n)', StackMonotonicIncreasingPY, StackMonotonicIncreasingJS, StackMonotonicIncreasingJAVA, StackMonotonicIncreasingCPP),
+    'string-building': entry('efficient string building', 'O(n)', 'O(n)', StringBuildingPY, StringBuildingJS, StringBuildingJAVA, StringBuildingCPP),
+    'tree-bfs': entry('BFS (level order)', 'O(n)', 'O(w), w = widest level', TreeBfsPY, TreeBfsJS, TreeBfsJAVA, TreeBfsCPP),
+    'tree-bst-walk': entry('BST walk (search / insert / LCA)', 'O(h), h = tree height', 'O(1) iterative', TreeBstWalkPY, TreeBstWalkJS, TreeBstWalkJAVA, TreeBstWalkCPP),
+    'tree-dfs-global': entry('DFS with a global answer (best path anywhere)', 'O(n)', 'O(h), h = tree height', TreeDfsGlobalPY, TreeDfsGlobalJS, TreeDfsGlobalJAVA, TreeDfsGlobalCPP),
+    'tree-dfs-iterative': entry('DFS (iterative, in-order)', 'O(n)', 'O(h), h = tree height', TreeDfsIterativePY, TreeDfsIterativeJS, TreeDfsIterativeJAVA, TreeDfsIterativeCPP),
+    'tree-dfs-recursive': entry('DFS (recursive)', 'O(n)', 'O(h), h = tree height', TreeDfsRecursivePY, TreeDfsRecursiveJS, TreeDfsRecursiveJAVA, TreeDfsRecursiveCPP),
+    'two-pointers-fast-slow-inplace': entry('two pointers: read/write in place', 'O(n)', 'O(1)', TwoPointersFastSlowInplacePY, TwoPointersFastSlowInplaceJS, TwoPointersFastSlowInplaceJAVA, TwoPointersFastSlowInplaceCPP),
+    'two-pointers-one-input': entry('two pointers: one input, opposite ends', 'O(n)', 'O(1)', TwoPointersOneInputPY, TwoPointersOneInputJS, TwoPointersOneInputJAVA, TwoPointersOneInputCPP),
+    'two-pointers-two-inputs': entry('two pointers: two inputs, exhaust both', 'O(n + m)', 'O(1)', TwoPointersTwoInputsPY, TwoPointersTwoInputsJS, TwoPointersTwoInputsJAVA, TwoPointersTwoInputsCPP),
+    'xor-cancel': entry('XOR cancellation (single number)', 'O(n)', 'O(1)', XorCancelPY, XorCancelJS, XorCancelJAVA, XorCancelCPP),
+} satisfies Record<string, TemplateEntry>
+
+export type TemplateId = keyof typeof TEMPLATES
+
+export function getTemplate(id: TemplateId): TemplateEntry {
+    return TEMPLATES[id]
 }
 
 export function getTemplates(leafId: string): TemplateEntry[] {
     const leaf = tree.leaves[leafId]
     if (!leaf) return []
-    return leaf.templateIds.map(id => TEMPLATES[id]).filter((t): t is TemplateEntry => Boolean(t))
+    return leaf.templateIds
+        .map((id) => (id in TEMPLATES ? TEMPLATES[id as TemplateId] : undefined))
+        .filter((t): t is TemplateEntry => Boolean(t))
 }

@@ -6,8 +6,9 @@ import { buildGraph } from './graph'
 import { ALL as PARETO } from '../pareto/problems'
 import { edgeKey } from './path'
 import { tree } from './tree'
+import { REFERENCE_SECTIONS, itemKey } from '../reference/sections'
 
-const MAX_QUESTIONS = 6
+const MAX_QUESTIONS = 5
 
 const EXPECTED_LEAVES: Record<string, string[]> = {
     'two-pointers-converging': ['two-pointers-one-input'],
@@ -52,7 +53,7 @@ const EXPECTED_LEAVES: Record<string, string[]> = {
     'topological-sort': ['graph-kahn'],
     'union-find': ['ds-union-find', 'ds-union-find-optimized'],
     mst: ['graph-kruskal', 'graph-prim'],
-    backtracking: ['backtracking'],
+    backtracking: ['backtracking', 'bitmask-subsets'],
     'backtracking-pruning': ['backtracking-pruning'],
     'dp-top-down': ['dp-top-down'],
     'dp-bottom-up': ['dp-bottom-up'],
@@ -61,18 +62,15 @@ const EXPECTED_LEAVES: Record<string, string[]> = {
     'dp-01-knapsack': ['dp-01-knapsack'],
     'dp-sequences': ['dp-sequence-1d', 'dp-sequence-2d'],
     greedy: ['greedy'],
-    'bit-manipulation': [
-        'bitmanipulation-test-kth-bit',
-        'bitmanipulation-set-kth-bit',
-        'bitmanipulation-clear-kth-bit',
-        'bitmanipulation-toggle-kth-bit',
-        'bitmanipulation-get-rightmost-bit',
-        'bitmanipulation-count-set-bits',
-        'bitmanipulation-multiply-power-of-two',
-        'bitmanipulation-divide-power-of-two',
-        'bitmanipulation-check-power-of-two',
-        'bitmanipulation-swap-variables',
-    ],
+    'bit-manipulation': ['bit-tricks'],
+    'xor-cancel': ['xor-cancel'],
+    'intervals-greedy-end': ['intervals-greedy-end'],
+    'intervals-max-overlap': ['intervals-sweep'],
+    'palindrome-expand-center': ['palindrome-expand-center'],
+    'tree-dfs-global': ['tree-dfs-global'],
+    'backtracking-permutations': ['backtracking-permutations'],
+    'backtracking-dedupe': ['backtracking-dedupe'],
+    'matrix-traversal': ['matrix-spiral', 'matrix-rotate-transpose', 'matrix-diagonals'],
 }
 
 const errors: string[] = []
@@ -103,7 +101,7 @@ const problemsByLc = new Map<number, { name: string; slug: string }>()
 for (const [key, leaf] of Object.entries(leaves)) {
     if (leaf.id !== key) fail(`leaf key "${key}" has id "${leaf.id}"`)
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key)) fail(`leaf id "${key}" is not kebab-case`)
-    for (const field of ['name', 'pattern', 'summary', 'docsUrl'] as const) {
+    for (const field of ['name', 'pattern', 'summary'] as const) {
         if (!leaf[field].trim()) fail(`leaf "${key}" has empty ${field}`)
     }
     if (leaf.problems.length === 0) fail(`leaf "${key}" lists no common problems`)
@@ -118,9 +116,6 @@ for (const [key, leaf] of Object.entries(leaves)) {
             fail(`LC ${problem.lc} is listed with different names or slugs: "${known.name}" vs "${problem.name}"`)
         }
         problemsByLc.set(problem.lc, problem)
-    }
-    if (!leaf.docsUrl.startsWith('https://resources.devweekends.com/dsa-patterns/')) {
-        fail(`leaf "${key}" docsUrl is not a devweekends dsa-patterns page: ${leaf.docsUrl}`)
     }
 }
 
@@ -147,6 +142,30 @@ for (const [id, templateIds] of Object.entries(EXPECTED_LEAVES)) {
 }
 for (const id of Object.keys(leaves)) {
     if (!(id in EXPECTED_LEAVES)) warnings.push(`extra leaf not in the required list: "${id}"`)
+}
+
+// No item twice in a section (duplicate React keys and anchor ids); every leaf template has one home.
+{
+    const sectionIds = new Set<string>()
+    const templateHomes = new Map<string, number>()
+    for (const section of REFERENCE_SECTIONS) {
+        if (sectionIds.has(section.id)) fail(`Reference section id "${section.id}" is used twice`)
+        sectionIds.add(section.id)
+        if (section.items.length === 0) fail(`Reference section "${section.id}" has no items`)
+        const seen = new Set<string>()
+        for (const item of section.items) {
+            const key = itemKey(item)
+            if (seen.has(key)) fail(`Reference section "${section.id}" lists "${key}" twice`)
+            seen.add(key)
+            if ('template' in item) templateHomes.set(item.template, (templateHomes.get(item.template) ?? 0) + 1)
+        }
+    }
+    for (const leaf of Object.values(leaves)) {
+        for (const id of leaf.templateIds) {
+            const homes = templateHomes.get(id) ?? 0
+            if (homes !== 1) fail(`leaf "${leaf.id}" template "${id}" appears in ${homes} Reference sections, want 1`)
+        }
+    }
 }
 
 const paths: string[][] = []
@@ -240,6 +259,7 @@ console.log('Pattern Finder tree check')
 console.log(`  nodes:  ${Object.keys(nodes).length}`)
 console.log(`  leaves: ${Object.keys(leaves).length}`)
 console.log(`  graph: ${graph.nodes.length} nodes, ${graph.edges.length} edges`)
+console.log(`  reference: ${REFERENCE_SECTIONS.length} sections, ${REFERENCE_SECTIONS.reduce((n, s) => n + s.items.length, 0)} items`)
 console.log(`  root-to-leaf paths: ${paths.length}`)
 console.log(`  options per node: min ${Math.min(...optionCounts)}, max ${Math.max(...optionCounts)}`)
 console.log(`  max questions on any path: ${maxDepth} (cap ${MAX_QUESTIONS})`)
