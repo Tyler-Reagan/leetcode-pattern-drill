@@ -89,7 +89,7 @@ export function Templates({ leaf }: { leaf: Leaf }) {
     return (
         <div className={styles.templates}>
             {templates.map((entry, index) => (
-                <Tabs key={`${leaf.id}-${index}`} title={entry.title}>
+                <Tabs key={`${leaf.id}-${index}`} title={entry.title} flat>
                     {LANGUAGES.map((language) => (
                         <Tabs.Tab key={language} language={language} code={entry.code[language]} />
                     ))}

@@ -14,7 +14,8 @@
     display: block
     border-left: 1px solid var(--code-gutter-rule)
     padding-left: 1em
-    min-height: 1em
+    // a blank line keeps a full line box, so the gutter numbers stay on the rhythm
+    min-height: calc(var(--code-line-height) * 1em)
     cursor: default
 
     &::before

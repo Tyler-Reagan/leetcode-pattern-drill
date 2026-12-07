@@ -1,25 +1,35 @@
+// Recognition text is prose: held to a reading measure while code and tables use the full card.
+$measure: 72ch
+
 .recognize
     display: flex
     flex-direction: column
     gap: 10px
-    margin-bottom: 12px
+    margin-bottom: 16px
+    max-width: $measure
 
     h4
         color: var(--pd-text-muted)
-        font-size: 0.8125rem
-        letter-spacing: 0.04em
+        font-family: var(--pd-font-display)
+        font-size: 0.875rem
+        font-weight: 600
+        letter-spacing: 0.1em
         margin: 0
         text-transform: uppercase
 
 .leaf
     display: flex
     flex-direction: column
-    gap: 4px
+    gap: 6px
 
 .leafSummary
-    font-size: 0.9375rem
-    line-height: 1.45
+    font-size: 1rem
+    line-height: 1.5
     margin: 0
+    text-wrap: pretty
+
+    strong
+        font-weight: 600
 
 .cues
     border-bottom: 1px solid var(--pd-rule)
@@ -29,7 +39,7 @@
 
     li
         border-top: 1px solid var(--pd-rule)
-        color: var(--pd-text)
+        color: var(--pd-text-muted)
         font-size: 0.875rem
         line-height: 1.45
         padding: 6px 0
@@ -38,4 +48,5 @@
     color: var(--pd-text-muted)
     font-size: 0.875rem
     font-variant-numeric: tabular-nums
-    margin: 0 0 12px
+    margin: 0 0 16px
+    max-width: $measure

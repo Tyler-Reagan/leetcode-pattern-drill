@@ -3,6 +3,7 @@ import styles from './Tabs.module.sass'
 import { Children, ReactElement, ReactNode } from 'react'
 import { useLanguage } from '@components/Language/LanguageProvider'
 
+import clsx from '@utils/clsx'
 import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
 
@@ -14,6 +15,8 @@ import SvgJava from '@/icons/Java'
 interface TabsProps {
     title: string
     lead?: ReactNode
+    // flat: no box of its own, for use inside a surface that is already a card
+    flat?: boolean
     children: ReactNode
 }
 
@@ -36,7 +39,7 @@ const LANGUAGE_LABELS = {
     cpp: { short: 'C++', full: 'C++' },
 }
 
-export default function Tabs({ title, lead, children }: TabsProps) {
+export default function Tabs({ title, lead, flat = false, children }: TabsProps) {
     const { selectedLanguage, setSelectedLanguage } = useLanguage()
     const tabs = Children.toArray(children) as ReactElement<TabProps>[]
     const matchIndex = tabs.findIndex(
@@ -74,7 +77,7 @@ export default function Tabs({ title, lead, children }: TabsProps) {
     }
 
     return (
-        <div className={styles.container}>
+        <div className={clsx(styles.container, flat && styles.flat)}>
             <h3>{title}</h3>
             {lead}
             <div className={styles.buttonContainer}>

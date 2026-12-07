@@ -5,6 +5,9 @@
     font-family: var(--pd-font-body)
     padding: 20px
 
+    @media (max-width: 576px)
+        padding: 16px 12px
+
 .tableWrapper
     background-color: var(--pd-ground)
     border: 1px solid var(--pd-rule)
@@ -20,6 +23,10 @@
     th
         white-space: nowrap
 
+    // the key column holds short values ("≤ 10⁵–10⁶"): wide enough that they never break
+    td:first-child
+        min-width: 6.5em
+
     thead th
         border-bottom: 1px solid var(--pd-rule)
 
@@ -31,3 +38,13 @@
         border-radius: var(--pd-radius)
         padding: 1px 4px
         white-space: nowrap
+
+    @media (max-width: 576px)
+        font-size: 0.9375rem
+
+        th, td
+            padding: 8px
+
+        // targets wrap at their spaces (the data keeps each complexity unbroken with  )
+        code
+            white-space: normal

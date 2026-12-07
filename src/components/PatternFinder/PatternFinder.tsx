@@ -278,9 +278,10 @@ export default function PatternFinder() {
                         >
                             <ToggleLabel open={run.showTemplate} show="View template" hide="Hide template" /> <Kbd>T</Kbd>
                         </button>
+                        {/* One rust action per screen: the template is the answer, the problems are a follow-up. */}
                         <button
                             type="button"
-                            className={styles.primary}
+                            className={styles.plain}
                             aria-expanded={run.showProblems}
                             aria-keyshortcuts="P"
                             onClick={run.toggleProblems}
