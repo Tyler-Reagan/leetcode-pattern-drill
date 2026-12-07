@@ -1,5 +1,5 @@
 const fn = (nums) => { // Jump Game: can you reach the last index?
-    let farthest = 0 // farthest index reachable so far
+    let farthest = 0
 
     for (let i = 0; i < nums.length; i++) {
         if (i > farthest) {

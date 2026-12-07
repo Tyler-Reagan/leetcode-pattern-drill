@@ -8,9 +8,6 @@ using namespace std;
 // EMPTY         0              1            0
 // EXTEND(r)     r + 1          r            r + value
 // MERGE(a, b)   min(a, b)      a + b        max(a, b)
-//
-// C++ ints overflow where Python's inf + 1 stays inf, so EXTEND is skipped
-// whenever best[x - size] is still NOTHING (INF + 1 or -INF + value would overflow).
 
 
 int fn(vector<int>& sizes, int goal) {
@@ -19,7 +16,7 @@ int fn(vector<int>& sizes, int goal) {
 
     for (int size : sizes) {  // items outer: counts combinations, not orderings
         for (int x = size; x <= goal; x++) {  // forward: best[x - size] may already use this item, so it can repeat
-            if (best[x - size] != NOTHING) {  // guard: don't extend NOTHING (see above)
+            if (best[x - size] != NOTHING) {  // EXTEND(NOTHING) would overflow
                 best[x] = MERGE(best[x], EXTEND(best[x - size]));
             }
         }

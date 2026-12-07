@@ -1,5 +1,5 @@
 def fn(nums):  # Jump Game: can you reach the last index?
-    farthest = 0  # farthest index reachable so far
+    farthest = 0
 
     for i, jump in enumerate(nums):
         if i > farthest:

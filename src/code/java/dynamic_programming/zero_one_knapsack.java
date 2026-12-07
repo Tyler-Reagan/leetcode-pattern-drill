@@ -5,8 +5,7 @@ import java.util.Arrays;
 // NOTHING       false (0)   0            -INF
 // EMPTY         true (1)    1            0
 // EXTEND(r)     r           r            r + value
-// MERGE(a, b)   a or b      a + b        max(a, b)
-// (best is int[]: for "can reach" store 0 / 1 and use max(a, b) as "or")
+// MERGE(a, b)   a | b       a + b        max(a, b)
 
 public int fn(int[] sizes, int goal) {
     final int INF = Integer.MAX_VALUE;
@@ -16,8 +15,7 @@ public int fn(int[] sizes, int goal) {
 
     for (int size : sizes) {
         for (int x = goal; x >= size; x--) {  // backward: best[x - size] doesn't use this item yet, so it's used at most once
-            // NOTHING can be INF / -INF: skip unreachable totals so EXTEND can't overflow (Python's -inf + value stays -inf)
-            if (best[x - size] != INF && best[x - size] != -INF) {
+            if (best[x - size] != NOTHING) {  // EXTEND(NOTHING) would overflow
                 best[x] = MERGE(best[x], EXTEND(best[x - size]));
             }
         }

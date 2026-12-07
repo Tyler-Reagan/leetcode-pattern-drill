@@ -9,7 +9,7 @@ vector<tuple<int, int, int>> kruskal(int n, vector<tuple<int, int, int>>& edges)
     UnionFind uf(n);
     vector<tuple<int, int, int>> mst;
 
-    vector<tuple<int, int, int>> sorted_edges = edges;  // sort a copy, like Python's sorted()
+    vector<tuple<int, int, int>> sorted_edges = edges;
     sort(sorted_edges.begin(), sorted_edges.end(), [](const auto& a, const auto& b) {
         return get<2>(a) < get<2>(b);  // cheapest first
     });

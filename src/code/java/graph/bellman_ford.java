@@ -17,8 +17,7 @@ public int[] bellmanFord(int n, List<int[]> edges, int source) {
             int v = edge[1];
             int weight = edge[2];
 
-            // != INF guard: INF + weight would overflow (Python's inf + x stays inf)
-            if (prev[u] != INF && prev[u] + weight < dist[v]) {
+            if (prev[u] != INF && prev[u] + weight < dist[v]) {  // INF + weight would overflow
                 dist[v] = prev[u] + weight;
             }
         }

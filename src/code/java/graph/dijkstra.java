@@ -26,8 +26,7 @@ public int[] dijkstra(List<List<int[]>> graph, int source) {
             int neighbor = edge[0];
             int weight = edge[1];
 
-            // d is always finite here (only reached nodes are queued), so d + weight can't hit INF
-            if (d + weight < dist[neighbor]) {
+            if (d + weight < dist[neighbor]) {  // d is always finite here, so no overflow
                 dist[neighbor] = d + weight;
                 heap.offer(new int[]{dist[neighbor], neighbor});
             }

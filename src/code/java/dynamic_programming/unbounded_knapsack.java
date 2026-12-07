@@ -15,8 +15,7 @@ public int fn(int[] sizes, int goal) {
 
     for (int size : sizes) {  // items outer: counts combinations, not orderings
         for (int x = size; x <= goal; x++) {  // forward: best[x - size] may already use this item, so it can repeat
-            // NOTHING can be INF / -INF: skip unreachable totals so EXTEND can't overflow (Python's inf + 1 stays inf)
-            if (best[x - size] != INF && best[x - size] != -INF) {
+            if (best[x - size] != NOTHING) {  // EXTEND(NOTHING) would overflow
                 best[x] = MERGE(best[x], EXTEND(best[x - size]));
             }
         }

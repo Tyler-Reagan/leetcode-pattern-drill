@@ -5,7 +5,7 @@ using namespace std;
 
 
 bool fn(vector<int>& nums) {  // Jump Game: can you reach the last index?
-    int farthest = 0;  // farthest index reachable so far
+    int farthest = 0;
 
     for (int i = 0; i < (int)nums.size(); i++) {
         int jump = nums[i];
