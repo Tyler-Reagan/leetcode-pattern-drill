@@ -1,4 +1,4 @@
-import { HLJSApi, Language } from 'highlight.js'
+import type { HLJSApi, Language, Mode } from 'highlight.js'
 
 export default function python(hljs: HLJSApi): Language {
     const regex = hljs.regex
@@ -224,7 +224,7 @@ export default function python(hljs: HLJSApi): Language {
         begin: /^(>>>|\.\.\.) /
     }
 
-    const SUBST = {
+    const SUBST: Mode = {
         className: 'subst',
         begin: /\{/,
         end: /\}/,
@@ -237,7 +237,7 @@ export default function python(hljs: HLJSApi): Language {
         relevance: 0
     }
 
-    const STRING = {
+    const STRING: Mode = {
         className: 'string',
         contains: [hljs.BACKSLASH_ESCAPE],
         variants: [
@@ -369,7 +369,7 @@ export default function python(hljs: HLJSApi): Language {
         ]
     }
 
-    const PARAMS = {
+    const PARAMS: Mode = {
         className: 'params',
         variants: [
             {

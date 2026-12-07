@@ -1,6 +1,6 @@
 # Pattern Finder: leaves without templates
 
-0 of 52 leaves in `src/finder/tree.ts` have `templateIds: []`. All 52 leaves have solution templates in Python, JavaScript, Java, and C++.
+0 of 60 leaves in `src/finder/tree.ts` have `templateIds: []`. All 60 leaves have solution templates in Python, JavaScript, Java, and C++.
 
 ## Notes
 

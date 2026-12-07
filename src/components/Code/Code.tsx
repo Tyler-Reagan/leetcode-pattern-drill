@@ -9,7 +9,7 @@ import hljs from 'highlight.js/lib/core'
 import javascript from 'highlight.js/lib/languages/javascript'
 import java from 'highlight.js/lib/languages/java'
 import cpp from 'highlight.js/lib/languages/cpp'
-import python from './Python'
+import python from './python'
 
 hljs.registerLanguage('python', python)
 hljs.registerLanguage('javascript', javascript)

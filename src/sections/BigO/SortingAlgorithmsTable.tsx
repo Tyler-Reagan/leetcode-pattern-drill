@@ -1,4 +1,4 @@
-import styles from './BigO.module.sass'
+import styles from './bigo.module.sass'
 
 export default function SortingAlgorithmsTable({ title }: { title: string }) {
     return (
