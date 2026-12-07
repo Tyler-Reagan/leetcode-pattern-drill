@@ -40,5 +40,9 @@ export interface FinderTree {
 
 export interface TemplateEntry {
     title: string
+    /** Time bound for the template as written, e.g. 'O(n log n)'. */
+    time: string
+    /** Extra space beyond the input, e.g. 'O(n)'. */
+    space: string
     code: Record<Language, string>
 }

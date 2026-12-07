@@ -11,7 +11,6 @@ import BinarySearch from '@sections/BinarySearch/BinarySearch'
 import Backtracking from '@sections/Backtracking/Backtracking'
 import DynamicProgramming from '@sections/DynamicProgramming/DynamicProgramming'
 import Greedy from '@sections/Greedy/Greedy'
-import BitManipulation from '@/sections/BitManipulation/BitManipulation'
 import Matrix from '@/sections/Matrix/Matrix'
 import DataStructures from '@sections/DataStructures/DataStructures'
 import SortingAlgorithms from '@/sections/SortingAlgorithms/SortingAlgorithms'
@@ -32,7 +31,6 @@ export default function Cheatsheet() {
             <Backtracking />
             <DynamicProgramming />
             <Greedy />
-            <BitManipulation />
             <Matrix />
             <DataStructures />
             <SortingAlgorithms />
