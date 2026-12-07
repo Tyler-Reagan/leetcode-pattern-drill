@@ -33,7 +33,17 @@ export const tree: FinderTree = {
                 { cue: 'the next greater or smaller element of each item', next: 'q-mono' },
                 { cue: 'counts, duplicates, membership, top K or repeated largest, brackets, words', next: 'q-lookup' },
                 { cue: 'choices over elements: generate them all, or find the best or count the ways', next: 'q-choices' },
-                { cue: 'intervals with a start and an end', next: 'sort-first' },
+                { cue: 'intervals with a start and an end', next: 'q-intervals' },
+                { cue: 'walking a 2D matrix in a fixed order: spiral, layers, rotation, or diagonals', next: 'matrix-traversal' },
+            ],
+        },
+        'q-intervals': {
+            id: 'q-intervals',
+            question: 'What about the intervals?',
+            options: [
+                { cue: 'merge overlapping ones, or insert a new one', next: 'sort-first' },
+                { cue: 'fewest to remove so none overlap, or fewest points that hit them all', next: 'intervals-greedy-end' },
+                { cue: 'most that overlap at once, like rooms or vehicles needed', next: 'intervals-max-overlap' },
             ],
         },
         'q-subarray': {
@@ -46,6 +56,7 @@ export const tree: FinderTree = {
                 { cue: 'a sum or product over a range: equal to K, between i and j, or everything except one index', next: 'q-prefix' },
                 { cue: 'maximum sum subarray of any length', next: 'dp-kadane' },
                 { cue: 'max or min inside each size-K window', next: 'monotonic-deque' },
+                { cue: 'the longest palindromic substring, or how many substrings are palindromes', next: 'palindrome-expand-center' },
             ],
         },
         'q-window-variable': {
@@ -71,6 +82,7 @@ export const tree: FinderTree = {
             options: [
                 { cue: 'a pair or triplet that hits a target, when the array is sorted or the values matter, not their positions', next: 'two-pointers-converging' },
                 { cue: 'a palindrome or other mirror-image check', next: 'two-pointers-converging' },
+                { cue: 'the longest palindromic substring, or how many substrings are palindromes', next: 'palindrome-expand-center' },
                 { cue: 'the best pair where how far apart they are is part of the score', next: 'two-pointers-converging' },
                 { cue: 'the largest rise from an earlier element to a later one', next: 'dp-kadane' },
                 { cue: 'walking two separate inputs together', next: 'two-pointers-two-inputs' },
@@ -109,7 +121,15 @@ export const tree: FinderTree = {
                 { cue: 'matching or nested structure, where the last thing opened closes first', next: 'stack-matching' },
                 { cue: 'prefix lookups over a word list', next: 'trie' },
                 { cue: 'building an output string piece by piece', next: 'string-building' },
-                { cue: 'operating on the bits of numbers', next: 'bit-manipulation' },
+                { cue: 'operating on the bits of numbers', next: 'q-bits' },
+            ],
+        },
+        'q-bits': {
+            id: 'q-bits',
+            question: 'What do you do with the bits?',
+            options: [
+                { cue: 'every value appears twice except one, or one number in 0..n is missing', next: 'xor-cancel' },
+                { cue: 'test, set, clear or count bits, or check a power of two', next: 'bit-manipulation' },
             ],
         },
         'q-choices': {
@@ -123,10 +143,12 @@ export const tree: FinderTree = {
         },
         'q-backtrack': {
             id: 'q-backtrack',
-            question: 'Can a partial choice be rejected early?',
+            question: 'What are you generating?',
             options: [
-                { cue: 'no, every candidate has to be generated', next: 'backtracking' },
-                { cue: 'yes, a constraint lets you reject a partial choice early', next: 'backtracking-pruning' },
+                { cue: 'subsets or combinations of distinct items', next: 'backtracking' },
+                { cue: 'every ordering of the items', next: 'backtracking-permutations' },
+                { cue: 'the input has duplicates and each answer must be unique', next: 'backtracking-dedupe' },
+                { cue: 'placements that must satisfy a constraint, so partial choices can be rejected early (N-Queens, Sudoku, word search)', next: 'backtracking-pruning' },
             ],
         },
         'q-dp': {
@@ -165,7 +187,8 @@ export const tree: FinderTree = {
             question: 'What does it ask about the tree?',
             options: [
                 { cue: 'what the tree looks like level by level, or from one side', next: 'tree-bfs' },
-                { cue: 'a measure of the whole tree, like its height, balance, or longest path', next: 'tree-dfs-recursive' },
+                { cue: 'a measure of the whole tree, like its height or balance', next: 'tree-dfs-recursive' },
+                { cue: 'the best path anywhere in the tree, which need not pass through the root (diameter, max path sum)', next: 'tree-dfs-global' },
                 { cue: 'a change made at every node, or whether two trees match or one appears inside the other', next: 'tree-dfs-recursive' },
                 { cue: 'a check at each node against its ancestors on the path from the root', next: 'tree-dfs-recursive' },
                 { cue: 'find, insert, or delete a value in a BST, or the lowest node above two given nodes', next: 'bst-walk' },
@@ -413,13 +436,65 @@ export const tree: FinderTree = {
             name: 'Sort first, then scan',
             pattern: 'Sorting',
             summary:
-                'Intervals, meetings, or anything easier in order. Sort (often by start or end), then apply a linear scan, greedy, heap, or two pointers.',
+                'Merge or insert intervals, or anything easier in order. Sort (often by start), then one linear scan that extends or closes the current run.',
             problems: [
                 P(56, 'Merge Intervals', 'merge-intervals'),
-                P(435, 'Non-overlapping Intervals', 'non-overlapping-intervals'),
                 P(57, 'Insert Interval', 'insert-interval'),
             ],
             templateIds: ['sort-first'],
+        },
+
+        'intervals-greedy-end': {
+            id: 'intervals-greedy-end',
+            name: 'Intervals, greedy by end',
+            pattern: 'Intervals',
+            summary:
+                'Fewest intervals to remove so the rest do not overlap, fewest points that hit every interval, or the longest chain. Sort by end; keep an interval when it starts at or after the last kept end.',
+            problems: [
+                P(435, 'Non-overlapping Intervals', 'non-overlapping-intervals'),
+                P(452, 'Minimum Number of Arrows to Burst Balloons', 'minimum-number-of-arrows-to-burst-balloons'),
+                P(646, 'Maximum Length of Pair Chain', 'maximum-length-of-pair-chain'),
+            ],
+            templateIds: ['intervals-greedy-end'],
+        },
+        'intervals-max-overlap': {
+            id: 'intervals-max-overlap',
+            name: 'Intervals, most at once',
+            pattern: 'Intervals',
+            summary:
+                'The most intervals active at the same moment: rooms, seats, or groups needed. Turn each interval into +1 at its start and -1 at its end, sort the events, and track the running maximum.',
+            problems: [
+                P(253, 'Meeting Rooms II', 'meeting-rooms-ii'),
+                P(1094, 'Car Pooling', 'car-pooling'),
+                P(2406, 'Divide Intervals Into Minimum Number of Groups', 'divide-intervals-into-minimum-number-of-groups'),
+            ],
+            templateIds: ['intervals-sweep'],
+        },
+        'palindrome-expand-center': {
+            id: 'palindrome-expand-center',
+            name: 'Palindromes, expand around centre',
+            pattern: 'Two Pointers',
+            summary:
+                'Longest palindromic substring, or counting palindromic substrings. Every palindrome has a centre: expand outwards from each index (odd length) and each gap (even length) while the ends match. O(n^2) time, O(1) space.',
+            problems: [
+                P(5, 'Longest Palindromic Substring', 'longest-palindromic-substring'),
+                P(647, 'Palindromic Substrings', 'palindromic-substrings'),
+            ],
+            templateIds: ['palindrome-expand-center'],
+        },
+        'matrix-traversal': {
+            id: 'matrix-traversal',
+            name: 'Matrix, fixed-order traversal',
+            pattern: 'Matrix',
+            summary:
+                'Spiral order, filling a matrix in a spiral, rotating it in place, or walking its diagonals. Shrink four boundaries for a spiral; transpose then reverse each row to rotate; group cells by r + c or r - c for diagonals.',
+            problems: [
+                P(54, 'Spiral Matrix', 'spiral-matrix'),
+                P(59, 'Spiral Matrix II', 'spiral-matrix-ii'),
+                P(48, 'Rotate Image', 'rotate-image'),
+                P(498, 'Diagonal Traverse', 'diagonal-traverse'),
+            ],
+            templateIds: ['matrix-spiral', 'matrix-rotate-transpose', 'matrix-diagonals'],
         },
 
         'hashmap-frequency': {
@@ -644,7 +719,6 @@ export const tree: FinderTree = {
             problems: [
                 P(226, 'Invert Binary Tree', 'invert-binary-tree'),
                 P(104, 'Maximum Depth of Binary Tree', 'maximum-depth-of-binary-tree'),
-                P(543, 'Diameter of Binary Tree', 'diameter-of-binary-tree'),
                 P(110, 'Balanced Binary Tree', 'balanced-binary-tree'),
                 P(100, 'Same Tree', 'same-tree'),
                 P(572, 'Subtree of Another Tree', 'subtree-of-another-tree'),
@@ -653,6 +727,19 @@ export const tree: FinderTree = {
                 P(98, 'Validate Binary Search Tree', 'validate-binary-search-tree'),
             ],
             templateIds: ['tree-dfs-recursive'],
+        },
+        'tree-dfs-global': {
+            id: 'tree-dfs-global',
+            name: 'Tree DFS, global answer',
+            pattern: 'DFS',
+            summary:
+                'The best path anywhere in the tree, not just from the root: diameter, max path sum, longest same-value path. Each call returns the best single branch down from its node; the answer that bends through the node (left + right) updates a variable outside the recursion.',
+            problems: [
+                P(543, 'Diameter of Binary Tree', 'diameter-of-binary-tree'),
+                P(124, 'Binary Tree Maximum Path Sum', 'binary-tree-maximum-path-sum'),
+                P(687, 'Longest Univalue Path', 'longest-univalue-path'),
+            ],
+            templateIds: ['tree-dfs-global'],
         },
         'tree-dfs-iterative': {
             id: 'tree-dfs-iterative',
@@ -791,14 +878,38 @@ export const tree: FinderTree = {
             name: 'Backtracking',
             pattern: 'Backtracking',
             summary:
-                'Generate all subsets, permutations, or combinations. Choose, recurse, un-choose, recording each complete candidate.',
+                'Generate all subsets or combinations of distinct items. Choose, recurse, un-choose, recording each candidate; with n up to about 20, a bitmask loop over 0..2^n-1 lists the same subsets.',
             problems: [
                 P(78, 'Subsets', 'subsets'),
-                P(46, 'Permutations', 'permutations'),
                 P(77, 'Combinations', 'combinations'),
                 P(39, 'Combination Sum', 'combination-sum'),
             ],
-            templateIds: ['backtracking'],
+            templateIds: ['backtracking', 'bitmask-subsets'],
+        },
+        'backtracking-permutations': {
+            id: 'backtracking-permutations',
+            name: 'Backtracking, permutations',
+            pattern: 'Backtracking',
+            summary:
+                'Every ordering of the items. Each level picks any item not yet used, tracked in a used[] array, so there are n! complete answers.',
+            problems: [
+                P(46, 'Permutations', 'permutations'),
+                P(526, 'Beautiful Arrangement', 'beautiful-arrangement'),
+            ],
+            templateIds: ['backtracking-permutations'],
+        },
+        'backtracking-dedupe': {
+            id: 'backtracking-dedupe',
+            name: 'Backtracking, skip duplicates',
+            pattern: 'Backtracking',
+            summary:
+                'The input has repeated values but each answer must appear once. Sort first, then at each level skip a value equal to the one just tried at that same level.',
+            problems: [
+                P(90, 'Subsets II', 'subsets-ii'),
+                P(40, 'Combination Sum II', 'combination-sum-ii'),
+                P(47, 'Permutations II', 'permutations-ii'),
+            ],
+            templateIds: ['backtracking-dedupe'],
         },
         'backtracking-pruning': {
             id: 'backtracking-pruning',
@@ -911,25 +1022,26 @@ export const tree: FinderTree = {
             name: 'Bit manipulation',
             pattern: 'Bit Manipulation',
             summary:
-                'Single number among pairs, set bits, powers of two. Use XOR, masks, and shifts to work on bits directly in O(1) space.',
+                'Set bits, powers of two, bit counts. Test, set, clear and toggle with masks and shifts; n & (n-1) drops the lowest set bit.',
             problems: [
-                P(136, 'Single Number', 'single-number'),
                 P(191, 'Number of 1 Bits', 'number-of-1-bits'),
                 P(231, 'Power of Two', 'power-of-two'),
                 P(338, 'Counting Bits', 'counting-bits'),
             ],
-            templateIds: [
-                'bitmanipulation-test-kth-bit',
-                'bitmanipulation-set-kth-bit',
-                'bitmanipulation-clear-kth-bit',
-                'bitmanipulation-toggle-kth-bit',
-                'bitmanipulation-get-rightmost-bit',
-                'bitmanipulation-count-set-bits',
-                'bitmanipulation-multiply-power-of-two',
-                'bitmanipulation-divide-power-of-two',
-                'bitmanipulation-check-power-of-two',
-                'bitmanipulation-swap-variables',
+            templateIds: ['bit-tricks'],
+        },
+        'xor-cancel': {
+            id: 'xor-cancel',
+            name: 'XOR cancellation',
+            pattern: 'Bit Manipulation',
+            summary:
+                'Every value appears twice except one, or one value is missing from 0..n. x ^ x = 0 and x ^ 0 = x, so XOR-ing everything together leaves only the odd one out, in O(1) space.',
+            problems: [
+                P(136, 'Single Number', 'single-number'),
+                P(268, 'Missing Number', 'missing-number'),
+                P(389, 'Find the Difference', 'find-the-difference'),
             ],
+            templateIds: ['xor-cancel'],
         },
     },
 }

@@ -7,7 +7,7 @@ import { ALL as PARETO } from '../pareto/problems'
 import { edgeKey } from './path'
 import { tree } from './tree'
 
-const MAX_QUESTIONS = 6
+const MAX_QUESTIONS = 5
 
 const EXPECTED_LEAVES: Record<string, string[]> = {
     'two-pointers-converging': ['two-pointers-one-input'],
@@ -52,7 +52,7 @@ const EXPECTED_LEAVES: Record<string, string[]> = {
     'topological-sort': ['graph-kahn'],
     'union-find': ['ds-union-find', 'ds-union-find-optimized'],
     mst: ['graph-kruskal', 'graph-prim'],
-    backtracking: ['backtracking'],
+    backtracking: ['backtracking', 'bitmask-subsets'],
     'backtracking-pruning': ['backtracking-pruning'],
     'dp-top-down': ['dp-top-down'],
     'dp-bottom-up': ['dp-bottom-up'],
@@ -61,18 +61,15 @@ const EXPECTED_LEAVES: Record<string, string[]> = {
     'dp-01-knapsack': ['dp-01-knapsack'],
     'dp-sequences': ['dp-sequence-1d', 'dp-sequence-2d'],
     greedy: ['greedy'],
-    'bit-manipulation': [
-        'bitmanipulation-test-kth-bit',
-        'bitmanipulation-set-kth-bit',
-        'bitmanipulation-clear-kth-bit',
-        'bitmanipulation-toggle-kth-bit',
-        'bitmanipulation-get-rightmost-bit',
-        'bitmanipulation-count-set-bits',
-        'bitmanipulation-multiply-power-of-two',
-        'bitmanipulation-divide-power-of-two',
-        'bitmanipulation-check-power-of-two',
-        'bitmanipulation-swap-variables',
-    ],
+    'bit-manipulation': ['bit-tricks'],
+    'xor-cancel': ['xor-cancel'],
+    'intervals-greedy-end': ['intervals-greedy-end'],
+    'intervals-max-overlap': ['intervals-sweep'],
+    'palindrome-expand-center': ['palindrome-expand-center'],
+    'tree-dfs-global': ['tree-dfs-global'],
+    'backtracking-permutations': ['backtracking-permutations'],
+    'backtracking-dedupe': ['backtracking-dedupe'],
+    'matrix-traversal': ['matrix-spiral', 'matrix-rotate-transpose', 'matrix-diagonals'],
 }
 
 const errors: string[] = []
