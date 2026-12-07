@@ -1,6 +1,6 @@
 /**
  * Structural checks for the Pattern Finder decision tree.
- * Run with: npx --yes tsx src/finder/checkTree.ts
+ * Run with: pnpm dlx tsx src/finder/checkTree.ts
  */
 import { buildGraph } from './graph'
 import { ALL as PARETO } from '../pareto/problems'
