@@ -15,13 +15,12 @@ import SvgJava from '@/icons/Java'
 interface TabsProps {
     title: string
     lead?: ReactNode
-    // flat: no box of its own, for use inside a surface that is already a card
+    // no box of its own, for use inside a card
     flat?: boolean
     children: ReactNode
 }
 
 interface TabProps {
-    /** null while the sources are still loading */
     code: string | null
     language: 'python' | 'javascript' | 'java' | 'cpp'
 }

@@ -10,8 +10,7 @@
         background-color: var(--pd-accent)
         color: var(--pd-on-accent)
 
-// Sources still loading (rare: they are preloaded once the page is idle). Holds a few lines of
-// height so the card does not collapse and then jump.
+// holds space while the code loads, so the card doesn't jump
 .pending
     min-height: calc(var(--code-line-height) * 1em * 8)
 
@@ -19,7 +18,7 @@
     display: block
     border-left: 1px solid var(--code-gutter-rule)
     padding-left: 1em
-    // a blank line keeps a full line box, so the gutter numbers stay on the rhythm
+    // blank lines too: the absolutely positioned line numbers add no height
     min-height: calc(var(--code-line-height) * 1em)
     cursor: default
 

@@ -1,11 +1,11 @@
 import { tree } from './tree'
-import type { Language, TemplateEntry } from './types'
+import type { TemplateEntry } from './types'
 
-// Titles and costs only: the sidebar, the Reference and the Finder need them at once. The
-// sources live in templateCode.ts and load on demand through loadTemplateCode().
+import { lazyValue } from '@utils/lazyValue'
+
 const entry = (title: string, time: string, space: string) => ({ title, time, space })
 
-const META = {
+const TEMPLATES = {
     'backtracking': entry('backtracking: subsets and combinations', 'O(n·2ⁿ)', 'O(n) recursion, excluding the output'),
     'backtracking-dedupe': entry('backtracking: skip duplicates', 'O(n·2ⁿ)', 'O(n) recursion, excluding the output'),
     'backtracking-permutations': entry('backtracking: permutations', 'O(n·n!)', 'O(n) recursion, excluding the output'),
@@ -79,34 +79,18 @@ const META = {
     'xor-cancel': entry('XOR cancellation (single number)', 'O(n)', 'O(1)'),
 } satisfies Record<string, Omit<TemplateEntry, 'id'>>
 
-export type TemplateId = keyof typeof META
+export type TemplateId = keyof typeof TEMPLATES
 
 export function getTemplate(id: TemplateId): TemplateEntry {
-    return { id, ...META[id] }
+    return { id, ...TEMPLATES[id] }
 }
 
 export function getTemplates(leafId: string): TemplateEntry[] {
     const leaf = tree.leaves[leafId]
     if (!leaf) return []
     return leaf.templateIds
-        .filter((id): id is TemplateId => id in META)
+        .filter((id): id is TemplateId => id in TEMPLATES)
         .map((id) => getTemplate(id))
 }
 
-// ------------------------------------------------------------------ sources, on demand
-
-export type TemplateCode = Record<TemplateId, Record<Language, string>>
-
-let loaded: TemplateCode | null = null
-let pending: Promise<TemplateCode> | null = null
-
-/** The sources if they have arrived, else null. */
-export function templateCodeIfLoaded(): TemplateCode | null {
-    return loaded
-}
-
-/** Starts (or joins) the one download of every template source. */
-export function loadTemplateCode(): Promise<TemplateCode> {
-    pending ??= import('./templateCode').then((module) => (loaded = module.TEMPLATE_CODE))
-    return pending
-}
+export const templateCode = lazyValue(() => import('./templateCode').then((module) => module.TEMPLATE_CODE))

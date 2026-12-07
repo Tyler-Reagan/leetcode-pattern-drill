@@ -23,7 +23,7 @@
     th
         white-space: nowrap
 
-    // the key column holds short values ("≤ 10⁵–10⁶"): wide enough that they never break
+    // fits "≤ 10⁵–10⁶" on one line
     td:first-child
         min-width: 6.5em
 
@@ -45,6 +45,6 @@
         th, td
             padding: 8px
 
-        // targets wrap at their spaces (the data keeps each complexity unbroken with  )
+        // breaks only where ConstraintsTable leaves a plain space
         code
             white-space: normal

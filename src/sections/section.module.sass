@@ -1,11 +1,9 @@
-// A Reference section: its title binds to its cards (24px), sections stay apart (the
-// Content column's 56px), so the title reads as the head of what follows.
 .container
     display: flex
     flex-direction: column
     row-gap: 24px
 
-    // the cards in a section are siblings, a step further apart than title and first card
+    // cards 32px apart, the title 24px above the first
     > section + section
         margin-top: 8px
 

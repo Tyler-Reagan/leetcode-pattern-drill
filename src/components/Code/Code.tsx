@@ -2,14 +2,15 @@ import styles from './Code.module.sass'
 
 import { useEffect, useRef, useState } from 'react'
 import { useClickOutside } from '@/hooks/useClickOutside'
+import { useLazyValue } from '@/hooks/useLazyValue'
 
 import clsx from '@utils/clsx'
-import { highlighterIfLoaded, loadHighlighter } from './loadHighlighter'
+import { highlighter } from './loadHighlighter'
 
 import type { Language } from '@/finder/types'
 
 interface CodeProps {
-    /** null while the template sources are still loading */
+    // null while the code loads
     code: string | null
     language: Language
 }
@@ -21,15 +22,7 @@ export default function Code({ code, language }: CodeProps) {
     const ref = useRef<HTMLPreElement>(null)
     const [selectedLine, setSelectedLine] = useState<string>('')
     const [parsedCode, setParsedCode] = useState<string>('')
-    // highlight.js arrives in its own chunk; until then the same lines render unhighlighted
-    const [highlighterReady, setHighlighterReady] = useState(() => highlighterIfLoaded() !== null)
-
-    useEffect(() => {
-        if (highlighterReady) return
-        let live = true
-        loadHighlighter().then(() => { if (live) setHighlighterReady(true) })
-        return () => { live = false }
-    }, [highlighterReady])
+    const highlightLine = useLazyValue(highlighter)
 
     const classes = clsx(
         'hljs',
@@ -44,7 +37,6 @@ export default function Code({ code, language }: CodeProps) {
             return
         }
 
-        const highlightLine = highlighterIfLoaded()
         const highlighted = code.split('\n').map((line, index) => {
             const highlightedLine = highlightLine ? highlightLine(line, language) : escapeHtml(line)
             return `<span class=${styles.line} data-line-number=${index + 1}>${highlightedLine}</span>`
@@ -91,7 +83,7 @@ export default function Code({ code, language }: CodeProps) {
         addEventListeners()
 
         return () => removeEventListeners()
-    }, [code, parsedCode, selectedLine, highlighterReady])
+    }, [code, parsedCode, selectedLine, highlightLine])
 
     return (
         <pre ref={ref} aria-busy={code === null || undefined}>

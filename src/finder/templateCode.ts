@@ -1,5 +1,4 @@
-// Template sources, in every supported language. Loaded on demand (see loadTemplateCode in
-// templates.ts) so the ~190 kB of source text stays out of the entry chunk.
+// Loaded lazily (templates.ts) to keep ~190 kB of source text out of the entry chunk.
 import type { Language } from './types'
 import type { TemplateId } from './templates'
 

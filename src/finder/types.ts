@@ -40,7 +40,6 @@ export interface FinderTree {
     leaves: Record<string, Leaf>
 }
 
-/** A template's title and cost. Its sources load on demand: see loadTemplateCode() in templates.ts. */
 export interface TemplateEntry {
     id: TemplateId
     title: string
