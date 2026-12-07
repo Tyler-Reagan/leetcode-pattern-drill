@@ -6,6 +6,8 @@ import { buildGraph } from './graph'
 import { ALL as PARETO } from '../pareto/problems'
 import { edgeKey } from './path'
 import { tree } from './tree'
+import { REFERENCE_SECTIONS, itemKey } from '../reference/sections'
+import { recognitionFor } from '../reference/recognition'
 
 const MAX_QUESTIONS = 5
 
@@ -143,6 +145,33 @@ for (const id of Object.keys(leaves)) {
     if (!(id in EXPECTED_LEAVES)) warnings.push(`extra leaf not in the required list: "${id}"`)
 }
 
+// The Reference is organised by pattern: every template a leaf uses has exactly one home there, and
+// shows that leaf's cues.
+{
+    const sectionIds = new Set<string>()
+    const templateHomes = new Map<string, string[]>()
+    for (const section of REFERENCE_SECTIONS) {
+        if (sectionIds.has(section.id)) fail(`Reference section id "${section.id}" is used twice`)
+        sectionIds.add(section.id)
+        if (section.items.length === 0) fail(`Reference section "${section.id}" has no items`)
+        const seen = new Set<string>()
+        for (const item of section.items) {
+            const key = itemKey(item)
+            if (seen.has(key)) fail(`Reference section "${section.id}" lists "${key}" twice`)
+            seen.add(key)
+            if ('template' in item) templateHomes.set(item.template, [...(templateHomes.get(item.template) ?? []), section.id])
+        }
+    }
+    for (const leaf of Object.values(leaves)) {
+        for (const id of leaf.templateIds) {
+            const homes = templateHomes.get(id) ?? []
+            if (homes.length !== 1) fail(`leaf "${leaf.id}" template "${id}" is in ${homes.length} Reference sections (want 1)${homes.length ? `: ${homes.join(', ')}` : ''}`)
+            const recognition = recognitionFor(id, tree).find((r) => r.leafId === leaf.id)
+            if (!recognition || recognition.cues.length === 0) fail(`Reference shows no cue for leaf "${leaf.id}" under template "${id}"`)
+        }
+    }
+}
+
 const paths: string[][] = []
 const reachedNodes = new Set<string>()
 const reachedLeaves = new Set<string>()
@@ -234,6 +263,7 @@ console.log('Pattern Finder tree check')
 console.log(`  nodes:  ${Object.keys(nodes).length}`)
 console.log(`  leaves: ${Object.keys(leaves).length}`)
 console.log(`  graph: ${graph.nodes.length} nodes, ${graph.edges.length} edges`)
+console.log(`  reference: ${REFERENCE_SECTIONS.length} sections, ${REFERENCE_SECTIONS.reduce((n, s) => n + s.items.length, 0)} items`)
 console.log(`  root-to-leaf paths: ${paths.length}`)
 console.log(`  options per node: min ${Math.min(...optionCounts)}, max ${Math.max(...optionCounts)}`)
 console.log(`  max questions on any path: ${maxDepth} (cap ${MAX_QUESTIONS})`)

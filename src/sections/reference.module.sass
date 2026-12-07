@@ -1,0 +1,44 @@
+// Recognition cues and cost, shown inside each Reference template card above the language tabs.
+// Flat and ruled like the rest of the Reference (DESIGN.md, Reference surfaces).
+
+.recognize
+    display: flex
+    flex-direction: column
+    gap: 10px
+    margin-bottom: 12px
+
+    h4
+        color: var(--pd-text-muted)
+        font-size: 0.8125rem
+        letter-spacing: 0.04em
+        margin: 0
+        text-transform: uppercase
+
+.leaf
+    display: flex
+    flex-direction: column
+    gap: 4px
+
+.leafSummary
+    font-size: 0.9375rem
+    line-height: 1.45
+    margin: 0
+
+.cues
+    border-bottom: 1px solid var(--pd-rule)
+    list-style: none
+    margin: 0
+    padding: 0
+
+    li
+        border-top: 1px solid var(--pd-rule)
+        color: var(--pd-text)
+        font-size: 0.875rem
+        line-height: 1.45
+        padding: 6px 0
+
+.cost
+    color: var(--pd-text-muted)
+    font-size: 0.875rem
+    font-variant-numeric: tabular-nums
+    margin: 0 0 12px

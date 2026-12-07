@@ -13,6 +13,8 @@ import SvgJava from '@/icons/Java'
 
 interface TabsProps {
     title: string
+    /** Shown under the title, above the language tabs (the Reference puts recognition cues and cost here). */
+    lead?: ReactNode
     children: ReactNode
 }
 
@@ -35,7 +37,7 @@ const LANGUAGE_LABELS = {
     cpp: { short: 'C++', full: 'C++' },
 }
 
-export default function Tabs({ title, children }: TabsProps) {
+export default function Tabs({ title, lead, children }: TabsProps) {
     const { selectedLanguage, setSelectedLanguage } = useLanguage()
     const tabs = Children.toArray(children) as ReactElement<TabProps>[]
     const matchIndex = tabs.findIndex(
@@ -75,6 +77,7 @@ export default function Tabs({ title, children }: TabsProps) {
     return (
         <div className={styles.container}>
             <h3>{title}</h3>
+            {lead}
             <div className={styles.buttonContainer}>
                 <div role="tablist" className={styles.tabButtonContainer}>
                     {renderTabButtons()}
