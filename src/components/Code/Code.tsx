@@ -4,27 +4,32 @@ import { useEffect, useRef, useState } from 'react'
 import { useClickOutside } from '@/hooks/useClickOutside'
 
 import clsx from '@utils/clsx'
-import hljs from 'highlight.js/lib/core'
+import { highlighterIfLoaded, loadHighlighter } from './loadHighlighter'
 
-import javascript from 'highlight.js/lib/languages/javascript'
-import java from 'highlight.js/lib/languages/java'
-import cpp from 'highlight.js/lib/languages/cpp'
-import python from './python'
-
-hljs.registerLanguage('python', python)
-hljs.registerLanguage('javascript', javascript)
-hljs.registerLanguage('java', java)
-hljs.registerLanguage('cpp', cpp)
+import type { Language } from '@/finder/types'
 
 interface CodeProps {
-    code: string
-    language: 'python' | 'javascript' | 'java' | 'cpp'
+    /** null while the template sources are still loading */
+    code: string | null
+    language: Language
 }
+
+const escapeHtml = (text: string) =>
+    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export default function Code({ code, language }: CodeProps) {
     const ref = useRef<HTMLPreElement>(null)
     const [selectedLine, setSelectedLine] = useState<string>('')
     const [parsedCode, setParsedCode] = useState<string>('')
+    // highlight.js arrives in its own chunk; until then the same lines render unhighlighted
+    const [highlighterReady, setHighlighterReady] = useState(() => highlighterIfLoaded() !== null)
+
+    useEffect(() => {
+        if (highlighterReady) return
+        let live = true
+        loadHighlighter().then(() => { if (live) setHighlighterReady(true) })
+        return () => { live = false }
+    }, [highlighterReady])
 
     const classes = clsx(
         'hljs',
@@ -33,16 +38,18 @@ export default function Code({ code, language }: CodeProps) {
     )
 
     const highlight = () => {
-        const element = ref.current
-
-        if (element) {
-            const highlighted = code.split('\n').map((line, index) => {
-                const highlightedLine = hljs.highlight(line, { language: language }).value
-                return `<span class=${styles.line} data-line-number=${index + 1}>${highlightedLine}</span>`
-            })
-            const parsed = highlighted.join('')
-            setParsedCode(parsed)
+        if (!ref.current) return
+        if (code === null) {
+            setParsedCode('')
+            return
         }
+
+        const highlightLine = highlighterIfLoaded()
+        const highlighted = code.split('\n').map((line, index) => {
+            const highlightedLine = highlightLine ? highlightLine(line, language) : escapeHtml(line)
+            return `<span class=${styles.line} data-line-number=${index + 1}>${highlightedLine}</span>`
+        })
+        setParsedCode(highlighted.join(''))
     }
 
     const addEventListeners = () => {
@@ -84,11 +91,11 @@ export default function Code({ code, language }: CodeProps) {
         addEventListeners()
 
         return () => removeEventListeners()
-    }, [code, parsedCode, selectedLine])
+    }, [code, parsedCode, selectedLine, highlighterReady])
 
     return (
-        <pre ref={ref}>
-            <code className={classes} dangerouslySetInnerHTML={{ __html: parsedCode }} />
+        <pre ref={ref} aria-busy={code === null || undefined}>
+            <code className={clsx(classes, code === null && styles.pending)} dangerouslySetInnerHTML={{ __html: parsedCode }} />
         </pre>
     )
 }

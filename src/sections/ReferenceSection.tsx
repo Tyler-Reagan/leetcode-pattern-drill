@@ -8,8 +8,7 @@ import { tree } from '@/finder/tree'
 import { recognitionFor } from '@/reference/recognition'
 import { anchorId, itemKey, BLOCK_LABELS, type BlockId, type ReferenceSection as Section } from '@/reference/sections'
 
-import Tabs from '@components/Tabs/Tabs'
-import { LANGUAGES } from '@components/Language/LanguageProvider'
+import TemplateTabs from '@components/Tabs/TemplateTabs'
 
 import ConstraintsTable from '@sections/Constraints/ConstraintsTable'
 import OneDimensionalVariantsTable from '@sections/DynamicProgramming/OneDimensionalVariantsTable'
@@ -58,13 +57,7 @@ function TemplateItem({ id }: { id: TemplateId }) {
         </>
     )
 
-    return (
-        <Tabs title={entry.title} lead={lead}>
-            {LANGUAGES.map((language) => (
-                <Tabs.Tab key={language} language={language} code={entry.code[language]} />
-            ))}
-        </Tabs>
-    )
+    return <TemplateTabs id={id} title={entry.title} lead={lead} />
 }
 
 export default function ReferenceSection({ section }: { section: Section }) {

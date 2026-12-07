@@ -21,7 +21,8 @@ interface TabsProps {
 }
 
 interface TabProps {
-    code: string
+    /** null while the sources are still loading */
+    code: string | null
     language: 'python' | 'javascript' | 'java' | 'cpp'
 }
 
@@ -46,13 +47,13 @@ export default function Tabs({ title, lead, flat = false, children }: TabsProps)
         (tab) => tab.props.language === selectedLanguage
     )
     const activeIndex = matchIndex === -1 ? 0 : matchIndex
-    const code = tabs[activeIndex]?.props.code ?? ''
+    const code = tabs[activeIndex]?.props.code ?? null
     const language = tabs[activeIndex]?.props.language
 
     const changeTab = (index: number) => {
         setSelectedLanguage(tabs[index].props.language)
     }
-    const handleCopy = () => navigator.clipboard.writeText(code)
+    const handleCopy = () => navigator.clipboard.writeText(code ?? '')
 
     const renderTabButtons = () => {
         return tabs.map((tab, index) => {

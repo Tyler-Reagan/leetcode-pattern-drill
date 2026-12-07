@@ -7,8 +7,7 @@ import { ALL as PARETO } from '@/pareto/problems'
 import type { Leaf } from '@/finder/types'
 
 import clsx from '@utils/clsx'
-import Tabs from '@components/Tabs/Tabs'
-import { LANGUAGES } from '@components/Language/LanguageProvider'
+import TemplateTabs from '@components/Tabs/TemplateTabs'
 import type { FinderMode, FinderRun } from './useFinderRun'
 
 // Not in PatternFinder.tsx: the lazy map would otherwise import the card that loads it.
@@ -88,12 +87,8 @@ export function Templates({ leaf }: { leaf: Leaf }) {
 
     return (
         <div className={styles.templates}>
-            {templates.map((entry, index) => (
-                <Tabs key={`${leaf.id}-${index}`} title={entry.title} flat>
-                    {LANGUAGES.map((language) => (
-                        <Tabs.Tab key={language} language={language} code={entry.code[language]} />
-                    ))}
-                </Tabs>
+            {templates.map((entry) => (
+                <TemplateTabs key={`${leaf.id}-${entry.id}`} id={entry.id} title={entry.title} flat />
             ))}
         </div>
     )

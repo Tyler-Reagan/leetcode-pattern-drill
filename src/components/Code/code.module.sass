@@ -10,6 +10,11 @@
         background-color: var(--pd-accent)
         color: var(--pd-on-accent)
 
+// Sources still loading (rare: they are preloaded once the page is idle). Holds a few lines of
+// height so the card does not collapse and then jump.
+.pending
+    min-height: calc(var(--code-line-height) * 1em * 8)
+
 .line
     display: block
     border-left: 1px solid var(--code-gutter-rule)
