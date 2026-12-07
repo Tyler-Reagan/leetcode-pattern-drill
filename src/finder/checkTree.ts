@@ -103,7 +103,7 @@ const problemsByLc = new Map<number, { name: string; slug: string }>()
 for (const [key, leaf] of Object.entries(leaves)) {
     if (leaf.id !== key) fail(`leaf key "${key}" has id "${leaf.id}"`)
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key)) fail(`leaf id "${key}" is not kebab-case`)
-    for (const field of ['name', 'pattern', 'summary', 'docsUrl'] as const) {
+    for (const field of ['name', 'pattern', 'summary'] as const) {
         if (!leaf[field].trim()) fail(`leaf "${key}" has empty ${field}`)
     }
     if (leaf.problems.length === 0) fail(`leaf "${key}" lists no common problems`)
@@ -118,9 +118,6 @@ for (const [key, leaf] of Object.entries(leaves)) {
             fail(`LC ${problem.lc} is listed with different names or slugs: "${known.name}" vs "${problem.name}"`)
         }
         problemsByLc.set(problem.lc, problem)
-    }
-    if (!leaf.docsUrl.startsWith('https://resources.devweekends.com/dsa-patterns/')) {
-        fail(`leaf "${key}" docsUrl is not a devweekends dsa-patterns page: ${leaf.docsUrl}`)
     }
 }
 

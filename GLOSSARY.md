@@ -1,7 +1,7 @@
 # Glossary
 
 **Pattern**
-A reusable algorithmic approach that a LeetCode problem can be mapped to, such as two pointers or sliding window. The set of patterns follows the devweekends DSA patterns docs.
+A reusable algorithmic approach that a LeetCode problem can be mapped to, such as two pointers or sliding window. The set of patterns is defined by this app's Pattern Finder and Reference.
 
 **Pattern variant**
 A specific form of a pattern that a problem's wording points to, such as sliding window with a variable size, or binary search on the answer. A pattern variant is what a leaf of the finder identifies. Several pattern variants can share one template.

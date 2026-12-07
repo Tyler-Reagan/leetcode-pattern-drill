@@ -27,7 +27,6 @@ export interface Leaf {
     name: string
     pattern: string
     summary: string
-    docsUrl: string
     problems: LeafProblem[]
     /** Ids understood by getTemplates(); empty means "no template yet". */
     templateIds: string[]

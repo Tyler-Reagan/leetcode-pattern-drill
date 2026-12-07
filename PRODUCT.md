@@ -31,7 +31,7 @@ Used beside a LeetCode problem in another tab or window, in repeated short runs.
 Name: Pattern Drill. Wordmark only, no logo mark. Dark by default, following the system theme, with light supported and a remembered toggle. The look should read as focused and calm, not as a developer-tool costume. The repo is derived from jwl-7's MIT-licensed leetcode-cheatsheet; its notice stays in LICENSE.
 
 ## Evidence on Hand
-Real content only: the decision tree in `src/finder/tree.ts`, templates in `src/code/`, the devweekends-sourced pattern docs. There are no users, testimonials, benchmarks or usage numbers, and none may be invented.
+Real content only: the decision tree in `src/finder/tree.ts`, templates in `src/code/`. There are no users, testimonials, benchmarks or usage numbers, and none may be invented.
 
 ## Product Principles
 - Speed over exploration: every extra tap or glance costs the 30 seconds.

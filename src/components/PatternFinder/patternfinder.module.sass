@@ -804,16 +804,6 @@ $log-pad: 24px
     margin-left: 6px
 
 // beats the global `a:not([role=button])` colour rule
-.finder .docsLink
-    align-self: flex-start
-    color: var(--pd-accent-text)
-    text-decoration: underline
-    text-decoration-thickness: 1px
-    text-underline-offset: 3px
-
-    &:hover
-        color: var(--pd-text)
-
 .srOnly
     border: 0
     clip: rect(0 0 0 0)
@@ -847,11 +837,11 @@ $log-pad: 24px
     .row, .rowNum, .rowBack, .segButton
         transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out
 
-    .option, .plain, .primary, .kbd, .finder .docsLink
+    .option, .plain, .primary, .kbd
         transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out
 
 @media (prefers-reduced-motion: reduce)
-    .stopButton, .row, .rowNum, .rowBack, .segButton, .option, .plain, .primary, .kbd, .finder .docsLink
+    .stopButton, .row, .rowNum, .rowBack, .segButton, .option, .plain, .primary, .kbd
         transition: none
 
 // Problem tiles
