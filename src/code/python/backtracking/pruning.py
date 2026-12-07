@@ -1,20 +1,19 @@
-def fn(candidates):
+def fn(n):
     ans = []
+    path = []  # choices made so far
 
-    def backtrack(curr, state):
-        if BASE_CASE:
-            ans.append(list(curr))
+    def backtrack():
+        if IS_COMPLETE:  # e.g. len(path) == n
+            ans.append(path[:])  # copy: path keeps changing
             return
 
-        for choice in candidates:
-            if not is_valid(choice, state):
+        for choice in CHOICES:  # e.g. range(n)
+            if not IS_VALID(choice):  # prune: this branch can't lead to an answer
                 continue
 
-            # TODO: update state
-            curr.append(choice)
-            backtrack(curr, state)
-            # TODO: undo state
-            curr.pop()
+            path.append(choice)  # TODO: also mark choice in any lookup sets
+            backtrack()
+            path.pop()  # TODO: and unmark it
 
-    backtrack([], INITIAL_STATE)
+    backtrack()
     return ans

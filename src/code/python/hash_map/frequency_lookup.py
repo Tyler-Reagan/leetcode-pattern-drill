@@ -1,17 +1,9 @@
-from collections import defaultdict
-
-
 def fn(arr, target):
-    counts = defaultdict(int)
-    seen = {}
+    counts = {}  # value -> occurrences so far
     ans = 0
 
-    for i, x in enumerate(arr):
-        complement = target - x
-        if complement in seen:
-            ans += counts[complement]
-
-        seen[x] = i
-        counts[x] += 1
+    for num in arr:
+        ans += counts.get(target - num, 0)  # pairs with an earlier value that sum to target
+        counts[num] = counts.get(num, 0) + 1
 
     return ans

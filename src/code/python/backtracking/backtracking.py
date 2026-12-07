@@ -1,13 +1,16 @@
-def backtrack(curr, OTHER_ARGUMENTS...):
-    if (BASE_CASE):
-        # TODO: modify answer
-        return
+def fn(nums):
+    ans = []
+    path = []  # choices made so far
 
-    ans = 0
+    def backtrack(start):
+        if IS_COMPLETE:  # e.g. len(path) == k; for subsets, record every path and skip the return
+            ans.append(path[:])  # copy: path keeps changing
+            return
 
-    for (ITERATE_OVER_INPUT):
-        # TODO: modify current state
-        ans += backtrack(curr, OTHER_ARGUMENTS...)
-        # TODO: undo modification of current state
+        for i in range(start, len(nums)):
+            path.append(nums[i])  # choose
+            backtrack(i + 1)  # explore; pass i to allow reuse, or loop from 0 with a used set for permutations
+            path.pop()  # un-choose
 
+    backtrack(0)
     return ans

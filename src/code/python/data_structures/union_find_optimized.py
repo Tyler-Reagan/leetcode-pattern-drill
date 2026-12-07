@@ -4,7 +4,9 @@ class UnionFind:
         self.rank = [1] * n
 
     def find(self, a: int) -> int:
-        return a if a == self.root[a] else self.find(self.root[a])
+        if self.root[a] != a:
+            self.root[a] = self.find(self.root[a])  # path compression: point straight at the root
+        return self.root[a]
 
     def union(self, a: int, b: int) -> None:
         root_a = self.find(a)

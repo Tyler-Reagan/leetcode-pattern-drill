@@ -1,8 +1,8 @@
 def fn(arr):
-    n = len(arr)
-    prefix = [arr[0]]
+    prefix = [0] * (len(arr) + 1)  # prefix[i] = sum of arr[:i]
 
-    for i in range(1, n):
-        prefix.append(prefix[-1] + arr[i])
+    for i, num in enumerate(arr):
+        prefix[i + 1] = prefix[i] + num
 
+    # sum of arr[left..right], inclusive: prefix[right + 1] - prefix[left]
     return prefix

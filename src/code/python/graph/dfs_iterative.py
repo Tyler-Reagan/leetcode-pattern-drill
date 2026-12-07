@@ -1,14 +1,23 @@
-def fn(graph):
-    stack = [START_NODE]
-    seen = {START_NODE}
-    ans = 0
+def fn(graph):  # graph[node] = list of neighbors, nodes 0..n-1
+    seen = set()
+    components = []
 
-    while stack:
-        node = stack.pop()
-        # TODO: logic
-        for neighbor in graph[node]:
-            if neighbor not in seen:
-                seen.add(neighbor)
-                stack.append(neighbor)
+    for start in range(len(graph)):  # each unseen node starts a new component
+        if start in seen:
+            continue
 
-    return ans
+        seen.add(start)
+        stack = [start]
+        size = 0  # TODO: or whatever each component reports
+
+        while stack:
+            node = stack.pop()
+            size += 1
+            for neighbor in graph[node]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+
+        components.append(size)
+
+    return components  # len() = number of components, max() = largest

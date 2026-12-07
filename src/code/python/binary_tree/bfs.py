@@ -2,18 +2,23 @@ from collections import deque
 
 
 def fn(root):
-    que = deque([root])
-    ans = 0
+    if not root:
+        return []
 
-    while que:
-        current_length = len(que)
-        # TODO: logic for current level
-        for _ in range(current_length):
-            node = que.popleft()
-            # TODO: logic
+    queue = deque([root])
+    ans = []
+
+    while queue:
+        level = []
+
+        for _ in range(len(queue)):  # the queue holds exactly one level right now
+            node = queue.popleft()
+            level.append(node.val)
             if node.left:
-                que.append(node.left)
+                queue.append(node.left)
             if node.right:
-                que.append(node.right)
+                queue.append(node.right)
+
+        ans.append(level)  # TODO: or whatever each level contributes
 
     return ans

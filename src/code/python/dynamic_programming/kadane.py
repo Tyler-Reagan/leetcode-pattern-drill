@@ -1,8 +1,8 @@
 def kadane(arr: list[int]) -> int:
-    curr_sub = max_sub = arr[0]
+    best_ending_here = best = arr[0]
 
     for num in arr[1:]:
-        curr_sub = max(curr_sub + num, num)
-        max_sub = max(max_sub, curr_sub)
+        best_ending_here = max(best_ending_here + num, num)  # extend the run, or start over at num
+        best = max(best, best_ending_here)
 
-    return max_sub
+    return best

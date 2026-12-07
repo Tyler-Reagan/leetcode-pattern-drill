@@ -1,14 +1,15 @@
-def bellman_ford(n: int, edges: list[tuple[int, int, int]], source: int) -> list[int]:
-    distances = [float('inf')] * n
-    distances[source] = 0
+def bellman_ford(n: int, edges: list[tuple[int, int, int]], source: int) -> list[float] | None:  # edges = [(u, v, weight), ...]
+    dist = [float('inf')] * n
+    dist[source] = 0
 
-    for _ in range(n - 1):
-        for u, v, w in edges:
-            if distances[u] != float('inf') and distances[u] + w < distances[v]:
-                distances[v] = distances[u] + w
+    for _ in range(n - 1):  # after round r, dist covers paths of up to r edges; "at most k edges": k rounds, no cycle check
+        prev = dist[:]  # read last round's values so each round adds at most one edge
+        for u, v, weight in edges:
+            if prev[u] + weight < dist[v]:
+                dist[v] = prev[u] + weight
 
-    for u, v, w in edges:
-        if distances[u] != float('inf') and distances[u] + w < distances[v]:
-            return []
+    for u, v, weight in edges:
+        if dist[u] + weight < dist[v]:
+            return None  # still improving after n - 1 rounds: negative cycle
 
-    return distances
+    return dist

@@ -1,13 +1,12 @@
 def fn(arr):
-    n = len(arr)
-    if n == 0:
+    if not arr:
         return 0
 
-    dp = [1] * n
+    best = [1] * len(arr)  # best[i] = longest valid subsequence ending at arr[i]
 
-    for i in range(n):
+    for i in range(len(arr)):
         for j in range(i):
-            if CONDITION(arr[j], arr[i]):
-                dp[i] = max(dp[i], dp[j] + 1)
+            if CAN_FOLLOW:  # can arr[i] come right after arr[j]? e.g. arr[j] < arr[i]
+                best[i] = max(best[i], best[j] + 1)
 
-    return max(dp)
+    return max(best)

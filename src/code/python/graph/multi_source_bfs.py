@@ -3,24 +3,22 @@ from collections import deque
 
 def fn(grid):
     rows, cols = len(grid), len(grid[0])
-    que = deque()
-    dist = [[-1] * cols for _ in range(rows)]
+    dist = [[-1] * cols for _ in range(rows)]  # -1 = not reached yet
+    queue = deque()
 
-    # every source starts at distance 0, all in the queue before the first pop
-    for r in range(rows):
+    for r in range(rows):  # every source starts at distance 0, all queued before the first pop
         for c in range(cols):
-            if grid[r][c] == SOURCE:
+            if IS_SOURCE:  # e.g. grid[r][c] == 2
                 dist[r][c] = 0
-                que.append((r, c))
+                queue.append((r, c))
 
-    while que:
-        r, c = que.popleft()
-        # TODO: logic
-        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            nr, nc = r + dr, c + dc
-            # TODO: skip cells that can't be entered
-            if 0 <= nr < rows and 0 <= nc < cols and dist[nr][nc] == -1:
+    while queue:
+        r, c = queue.popleft()
+        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if not (0 <= nr < rows and 0 <= nc < cols) or dist[nr][nc] != -1:
+                continue
+            if CAN_ENTER:  # e.g. grid[nr][nc] == 1
                 dist[nr][nc] = dist[r][c] + 1
-                que.append((nr, nc))
+                queue.append((nr, nc))
 
     return dist

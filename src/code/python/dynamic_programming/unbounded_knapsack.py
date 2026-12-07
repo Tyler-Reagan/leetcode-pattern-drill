@@ -1,9 +1,16 @@
-def fn(weights, values, target):
-    dp = [0] * (target + 1)
+# Slot          Fewest items   Count ways   Max value
+# NOTHING       inf            0            -inf
+# EMPTY         0              1            0
+# EXTEND(r)     r + 1          r            r + value
+# MERGE(a, b)   min(a, b)      a + b        max(a, b)
 
-    for w, v in zip(weights, values):
-        # forward loop allows reuse
-        for c in range(w, target + 1):
-            dp[c] = max(dp[c], dp[c - w] + v)
 
-    return dp[target]
+def fn(sizes, goal):
+    best = [NOTHING] * (goal + 1)  # best[x] = answer for a total of exactly x
+    best[0] = EMPTY  # total 0: choose nothing
+
+    for size in sizes:  # items outer: counts combinations, not orderings
+        for x in range(size, goal + 1):  # forward: best[x - size] may already use this item, so it can repeat
+            best[x] = MERGE(best[x], EXTEND(best[x - size]))
+
+    return best[goal]

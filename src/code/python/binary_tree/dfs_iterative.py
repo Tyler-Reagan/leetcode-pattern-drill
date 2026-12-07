@@ -1,13 +1,15 @@
-def dfs(root):
-    stack = [root]
-    ans = 0
+def fn(root):  # in-order: left subtree, node, right subtree
+    stack = []
+    node = root
+    ans = []
 
-    while stack:
+    while stack or node:
+        while node:  # go as far left as possible
+            stack.append(node)
+            node = node.left
+
         node = stack.pop()
-        # TODO: logic
-        if node.left:
-            stack.append(node.left)
-        if node.right:
-            stack.append(node.right)
+        ans.append(node.val)  # TODO: visit node; a BST yields values in sorted order
+        node = node.right
 
     return ans
