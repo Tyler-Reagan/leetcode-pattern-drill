@@ -3,6 +3,7 @@ import styles from './Tabs.module.sass'
 import { Children, ReactElement, ReactNode } from 'react'
 import { useLanguage } from '@components/Language/LanguageProvider'
 
+import clsx from '@utils/clsx'
 import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
 
@@ -14,11 +15,13 @@ import SvgJava from '@/icons/Java'
 interface TabsProps {
     title: string
     lead?: ReactNode
+    // no box of its own, for use inside a card
+    flat?: boolean
     children: ReactNode
 }
 
 interface TabProps {
-    code: string
+    code: string | null
     language: 'python' | 'javascript' | 'java' | 'cpp'
 }
 
@@ -36,20 +39,20 @@ const LANGUAGE_LABELS = {
     cpp: { short: 'C++', full: 'C++' },
 }
 
-export default function Tabs({ title, lead, children }: TabsProps) {
+export default function Tabs({ title, lead, flat = false, children }: TabsProps) {
     const { selectedLanguage, setSelectedLanguage } = useLanguage()
     const tabs = Children.toArray(children) as ReactElement<TabProps>[]
     const matchIndex = tabs.findIndex(
         (tab) => tab.props.language === selectedLanguage
     )
     const activeIndex = matchIndex === -1 ? 0 : matchIndex
-    const code = tabs[activeIndex]?.props.code ?? ''
+    const code = tabs[activeIndex]?.props.code ?? null
     const language = tabs[activeIndex]?.props.language
 
     const changeTab = (index: number) => {
         setSelectedLanguage(tabs[index].props.language)
     }
-    const handleCopy = () => navigator.clipboard.writeText(code)
+    const handleCopy = () => navigator.clipboard.writeText(code ?? '')
 
     const renderTabButtons = () => {
         return tabs.map((tab, index) => {
@@ -74,7 +77,7 @@ export default function Tabs({ title, lead, children }: TabsProps) {
     }
 
     return (
-        <div className={styles.container}>
+        <div className={clsx(styles.container, flat && styles.flat)}>
             <h3>{title}</h3>
             {lead}
             <div className={styles.buttonContainer}>

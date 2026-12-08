@@ -2,12 +2,19 @@
     background-color: var(--pd-panel)
     border: 1px solid var(--pd-rule)
     border-radius: var(--pd-radius)
+    container-type: inline-size
     padding: 20px
     transition-duration: var(--style-transition-duration)
     transition-property: var(--style-transition-property)
 
     @media (max-width: 576px)
         padding: 16px 12px
+
+.flat
+    background-color: transparent
+    border: 0
+    border-radius: 0
+    padding: 0
 
 .buttonContainer
     display: flex
@@ -81,7 +88,8 @@
             height: 2px
             background-color: var(--pd-accent)
 
-    @media (max-width: 420px)
+    // keeps the four tabs and the copy button on one row
+    @container (max-width: 400px)
         min-width: 44px
         padding: 0 9px
 

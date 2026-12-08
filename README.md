@@ -7,10 +7,12 @@ Pattern Drill is a timed tool for recognizing which algorithm pattern a LeetCode
 
 ## Building the Project
 
+The project uses [pnpm](https://pnpm.io) (pinned in `package.json`).
+
 ```bash
-$ npm install
-$ npm run dev     # local development server
-$ npm run build   # production build (output in docs/)
+$ pnpm install
+$ pnpm dev     # local development server
+$ pnpm build   # production build (output in docs/)
 ```
 
 Based on [jwl-7/leetcode-cheatsheet](https://github.com/jwl-7/leetcode-cheatsheet) (MIT).

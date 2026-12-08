@@ -280,7 +280,7 @@ export default function PatternFinder() {
                         </button>
                         <button
                             type="button"
-                            className={styles.primary}
+                            className={styles.plain}
                             aria-expanded={run.showProblems}
                             aria-keyshortcuts="P"
                             onClick={run.toggleProblems}

@@ -1,3 +1,5 @@
+import type { TemplateId } from './templates'
+
 export type Language = 'python' | 'javascript' | 'java' | 'cpp'
 
 /** One cue the user can pick. `next` is the id of a TreeNode or a Leaf. */
@@ -39,9 +41,9 @@ export interface FinderTree {
 }
 
 export interface TemplateEntry {
+    id: TemplateId
     title: string
     time: string
     /** Beyond the input. */
     space: string
-    code: Record<Language, string>
 }

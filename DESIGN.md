@@ -52,7 +52,7 @@ typography:
     lineHeight: 1.5
   label:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "17px"
+    fontSize: "1.0625rem"
     fontWeight: 600
     letterSpacing: "0.18em"
   code:
@@ -205,8 +205,9 @@ A restrained slate-green palette with bone type and a single rust voice. Each th
 - **Title** (600, 1.25rem, 1.15, +0.04em caps): `h3` and accordion buttons.
 - **Question** (condensed caps, clamp(26px, 1.4vw + 1rem, 2.25rem), 1.1, +0.04em): The current cue question in the Finder.
 - **Result name** (condensed caps, clamp(36px, 3vw + 1.25rem, 4rem), 1, +0.03em): The landed pattern variant.
-- **Body** (400, 1rem, 1.5): Reference prose and tables. The Finder runs at 1.125rem, 1rem on phones; lead copy is capped at 62ch.
-- **Label** (600, 17px, +0.18em caps): The procedure strip title, timer caption (13px, +0.16em) and field labels.
+- **Body** (400, 1rem, 1.5): Reference prose and tables. The Finder runs at 1.125rem, 1rem on phones; lead copy is capped at 62ch. Reference recognition text (summary, cues, cost) is capped at 72ch while code and tables use the full card.
+- **Meta** (400, 0.875rem, 1.45, Muted): Reference cues and the Time/Space line, one clear step under Body.
+- **Label** (600, 1.0625rem, +0.18em caps): The procedure strip title, timer caption (0.8125rem, +0.16em) and field labels. Small tracked caps never go below 0.8125rem, and tracking drops to +0.12em at that size. Only the timer digits and the map chart's node text stay in px, because they sit in fixed-size cells.
 - **Code** (400, 0.9375rem, 1.55): Templates.
 
 ### Named Rules
@@ -237,7 +238,7 @@ Everything is a rectangle with a 2px radius, apart from the 8px station dots, wh
 
 ### Buttons
 - **Shape:** 2px radius, 1px border.
-- **Primary:** Field Rust fill and border, On Rust text, condensed caps at 24px (20px on phones) with +0.14em tracking, 12px 28px padding, 52–60px tall. Carries its key cap (Enter on Start, T on Hide/View template).
+- **Primary:** Field Rust fill and border, On Rust text, condensed caps at 1.5rem (1.25rem on phones) with +0.14em tracking, 12px 28px padding, 52–60px tall. Carries its key cap (Enter on Start, T on Hide/View template). On the result screen View template is the only primary; View problems is a Plain button at the same size beside it.
 - **Hover / Focus:** Fill and border shift to Lit Rust. Focus is a 2px Bone outline offset 2px.
 - **Plain:** Transparent with a Green Rule border, condensed caps at 18px, 48px tall, 6px 16px padding. Hover raises to Slate Raised and the border to Muted Bone. Used for Backtrack and Reset.
 
@@ -273,7 +274,7 @@ Fixed-width boxed digit cells, M:SS, never reflowing. Idle and OK states use Bon
 A condensed-caps wordmark ("PATTERN DRILL", a plain link around the `h1`, no underline) on the left. A two-segment toggle for Pattern Finder and Reference: segments are 40px tall, muted until hovered, and the current view is raised, bright, with a Muted Bone border and a 2px rust underline. Language select, theme switch and GitHub link on the right. Solid Slate Ground with a 1px bottom rule.
 
 ### Reference surfaces
-Accordions, tables and tabs are flat and ruled: transparent buttons with a muted chevron, 1px Green Rule table borders, and tab buttons with a bottom rule. Big-O table cells use opaque dark-tinted fills (not alpha) so Bone text stays above 7:1.
+Accordions, tables and tabs are flat and ruled: transparent buttons with a muted chevron, 1px Green Rule table borders, and tab buttons with a bottom rule. Big-O table cells use opaque dark-tinted fills (not alpha) so Bone text stays above 7:1. Sidebar rows wrap long titles instead of clipping them. A section title sits 24px above its first card, cards in a section are 32px apart and sections 56px apart, so each title reads as the head of what follows. The template tabs are container-aware: under 400px of width they drop the language icons so the four tabs and the copy button keep one row. Inside a surface that is already a card (the Finder result, the map's Inspect panel) they render flat, with no second box. On phones, table cells tighten to 8px and a complexity only breaks around its " / ".
 
 ## Do's and Don'ts
 
