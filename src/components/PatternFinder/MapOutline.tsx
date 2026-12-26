@@ -71,7 +71,10 @@ function LeafItem({ leaf, onPath, current }: { leaf: Leaf; onPath: boolean; curr
                 {open && (
                     <div className={styles.olLeafBody}>
                         <p>{leaf.summary}</p>
-                        <Templates leaf={leaf} />
+                        <details className={styles.olTemplates}>
+                            <summary>Template</summary>
+                            <Templates leaf={leaf} />
+                        </details>
                     </div>
                 )}
             </details>

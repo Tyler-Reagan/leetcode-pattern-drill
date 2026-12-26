@@ -212,10 +212,16 @@ const graph = buildGraph()
         }
     }
     for (const id of wanted) if (!edgeIds.has(id)) fail(`graph is missing edge "${id}"`)
+    let optionCount = 0
+    for (const node of Object.values(nodes)) optionCount += node.options.length
+    let cueCount = 0
     for (const e of graph.edges) {
         if (!wanted.has(e.id)) fail(`graph has edge "${e.id}" that no option leads to`)
         if (!graphIds.has(e.source) || !graphIds.has(e.target)) fail(`graph edge "${e.id}" has an unknown end`)
+        if (e.cues.length === 0) fail(`graph edge "${e.id}" has no cue`)
+        cueCount += e.cues.length
     }
+    if (cueCount !== optionCount) fail(`graph keeps ${cueCount} cues for ${optionCount} options`)
     for (const id of Object.keys(leaves)) if (!incoming.has(id)) fail(`leaf "${id}" has no edge leading to it in the graph`)
     for (const id of Object.keys(nodes)) {
         if (id !== rootId && !incoming.has(id)) fail(`node "${id}" has no edge leading to it in the graph`)

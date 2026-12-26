@@ -15,7 +15,7 @@ import {
     type NodeProps,
 } from '@xyflow/react'
 
-import { buildGraph } from '@/finder/graph'
+import { buildGraph, type FinderGraph } from '@/finder/graph'
 import { useDyslexicFont } from '@hooks/useDyslexicFont'
 import { tree } from '@/finder/tree'
 import type { RunPath } from '@/finder/path'
@@ -31,6 +31,8 @@ interface MapNodeData extends Record<string, unknown> {
     tag: string
     state: NodeState
     inspected: boolean
+    family: boolean
+    linked: boolean
     onInspect: (id: string) => void
 }
 
@@ -49,6 +51,8 @@ function MapNode({ data }: NodeProps<MapNodeType>) {
                 data.state === 'path' && styles.onPath,
                 data.state === 'current' && styles.current,
                 data.inspected && styles.inspected,
+                data.family && styles.family,
+                data.linked && styles.linked,
             )}
         >
             <Handle type="target" position={Position.Left} isConnectable={false} className={styles.handle} />
@@ -76,6 +80,7 @@ export interface MapCanvasHandle {
 interface MapCanvasProps {
     path: RunPath
     inspectedId: string
+    highlightId: string | null
     onInspect: (id: string) => void
     ref?: Ref<MapCanvasHandle>
 }
@@ -84,18 +89,40 @@ function prefersReducedMotion() {
     return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function Chart({ path, inspectedId, onInspect, ref }: MapCanvasProps) {
+// Keep the competing options in view: the check plus where its options lead, or a leaf plus
+// the checks that reach it and their sibling destinations.
+function neighbourhood(id: string, parents: FinderGraph['parents']) {
+    const ids = new Set([id])
+    const node = tree.nodes[id]
+    if (node) {
+        node.options.forEach((option) => ids.add(option.next))
+    } else {
+        for (const parent of parents[id] ?? []) {
+            ids.add(parent.from)
+            tree.nodes[parent.from]?.options.forEach((option) => ids.add(option.next))
+        }
+    }
+    return [...ids].map((nodeId) => ({ id: nodeId }))
+}
+
+function Chart({ path, inspectedId, highlightId, onInspect, ref }: MapCanvasProps) {
     const { fitView } = useReactFlow()
     const dyslexic = useDyslexicFont()
     const graph = useMemo(() => buildGraph(dyslexic), [dyslexic])
 
     useImperativeHandle(ref, () => ({
         panTo: (id) => {
-            fitView({ nodes: [{ id }], maxZoom: 1.1, duration: prefersReducedMotion() ? 0 : 300 })
+            fitView({
+                nodes: neighbourhood(id, graph.parents),
+                maxZoom: 1,
+                padding: 0.25,
+                duration: prefersReducedMotion() ? 0 : 300,
+            })
         },
-    }), [fitView])
+    }), [fitView, graph])
 
     const onPath = useMemo(() => new Set(path.ids), [path.ids])
+    const family = tree.leaves[inspectedId]?.pattern
 
     const nodes = useMemo<MapNodeType[]>(() => graph.nodes.map((n) => {
         const isCurrent = path.currentId === n.id
@@ -115,12 +142,28 @@ function Chart({ path, inspectedId, onInspect, ref }: MapCanvasProps) {
             draggable: false,
             connectable: false,
             focusable: false,
-            data: { id: n.id, kind: n.kind, label: n.label, tag, state, inspected: inspectedId === n.id, onInspect },
+            data: {
+                id: n.id,
+                kind: n.kind,
+                label: n.label,
+                tag,
+                state,
+                inspected: inspectedId === n.id,
+                family: family !== undefined && n.kind === 'leaf' && n.pattern === family,
+                linked: highlightId === n.id,
+                onInspect,
+            },
         }
-    }), [graph, path, onPath, inspectedId, onInspect])
+    }), [graph, path, onPath, inspectedId, onInspect, family, highlightId])
 
     const edges = useMemo<Edge[]>(() => graph.edges.map((e) => {
         const highlighted = path.edgeKeys.has(e.id)
+        const fromInspected = e.source === inspectedId
+        const linked = fromInspected && e.target === highlightId
+        const raw = highlighted ? (path.cueOf[e.id] ?? e.cues[0]) : fromInspected ? e.cues.join(' / ') : undefined
+        // Keep labels short enough not to swallow the chart; the Inspect panel has the full cue.
+        const label = raw && raw.length > 48 ? `${raw.slice(0, 46).trimEnd()}…` : raw
+        const style = highlighted ? 'var(--pd-text)' : 'var(--pd-text-muted)'
         return {
             id: e.id,
             source: e.source,
@@ -128,10 +171,16 @@ function Chart({ path, inspectedId, onInspect, ref }: MapCanvasProps) {
             type: 'smoothstep',
             selectable: false,
             focusable: false,
-            className: highlighted ? styles.edgeOnPath : undefined,
+            className: highlighted ? styles.edgeOnPath : linked ? styles.edgeLinked : fromInspected ? styles.edgeInspected : undefined,
             zIndex: highlighted ? 1 : 0,
+            label,
+            labelShowBg: true,
+            labelBgPadding: [4, 2],
+            labelBgBorderRadius: 2,
+            labelBgStyle: { fill: 'var(--pd-ground)' },
+            labelStyle: { fill: style, fontFamily: 'var(--pd-font-body)', fontSize: 12 },
         }
-    }), [graph, path])
+    }), [graph, path, inspectedId, highlightId])
 
     return (
         <ReactFlow
@@ -143,7 +192,12 @@ function Chart({ path, inspectedId, onInspect, ref }: MapCanvasProps) {
             // Opening fitted to the whole tree is unreadable, so start on the current check.
             onInit={(instance) => {
                 requestAnimationFrame(() => {
-                    instance.fitView({ nodes: [{ id: path.currentId ?? tree.rootId }], maxZoom: 0.9, padding: 0.4 })
+                    const start = path.currentId ?? tree.rootId
+                    instance.fitView({
+                        nodes: neighbourhood(start, graph.parents),
+                        maxZoom: 0.9,
+                        padding: 0.25,
+                    })
                 })
             }}
             minZoom={0.15}

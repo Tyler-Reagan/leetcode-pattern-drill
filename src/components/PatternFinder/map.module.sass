@@ -72,6 +72,14 @@ $phone: 760px
         stroke: var(--pd-rule)
         stroke-width: 1
 
+    .edgeInspected :global(.react-flow__edge-path)
+        stroke: var(--pd-text-muted)
+        stroke-width: 1.25
+
+    .edgeLinked :global(.react-flow__edge-path)
+        stroke: var(--pd-text)
+        stroke-width: 1.5
+
     .edgeOnPath :global(.react-flow__edge-path)
         stroke: var(--pd-text)
         stroke-width: 1.75
@@ -138,6 +146,10 @@ $phone: 760px
     &.leaf
         background: var(--pd-ground)
 
+    // other leaves in the inspected leaf's pattern family
+    &.family
+        border-color: var(--pd-text-muted)
+
     &.onPath
         background: var(--pd-raised)
         border-color: var(--pd-text)
@@ -155,6 +167,10 @@ $phone: 760px
     &.inspected
         outline: 2px solid var(--pd-text-muted)
         outline-offset: 3px
+
+    &.linked
+        border-color: var(--pd-text)
+        color: var(--pd-text)
 
 .nodeButton
     align-items: flex-start
@@ -395,6 +411,37 @@ $phone: 760px
 .parentCue
     color: var(--pd-text-muted)
 
+.parentOptions
+    border-left: 1px solid var(--pd-rule)
+    display: flex
+    flex-direction: column
+    gap: 4px
+    list-style: none
+    margin: 4px 0 0
+    padding: 0 0 0 12px
+
+.parentOption
+    line-height: 1.35
+
+.parentHere .parentCue
+    color: var(--pd-text)
+
+.insTemplates
+    border-top: 1px solid var(--pd-rule)
+    padding-top: 12px
+
+    > summary
+        color: var(--pd-text-muted)
+        cursor: pointer
+        font-family: var(--pd-font-display)
+        font-size: 0.8125rem
+        font-weight: 600
+        letter-spacing: 0.16em
+        text-transform: uppercase
+
+    &[open] > summary
+        margin-bottom: 10px
+
 
 .outlineWrap
     padding: 8px 6px 16px
@@ -489,6 +536,19 @@ $phone: 760px
 
     p
         margin: 0
+
+.olTemplates
+    > summary
+        color: var(--pd-text-muted)
+        cursor: pointer
+        font-family: var(--pd-font-display)
+        font-size: 0.8125rem
+        font-weight: 600
+        letter-spacing: 0.14em
+        text-transform: uppercase
+
+    &[open] > summary
+        margin-bottom: 8px
 
 // a repeat of something written out elsewhere: a quiet pointer back to it
 .olRef button

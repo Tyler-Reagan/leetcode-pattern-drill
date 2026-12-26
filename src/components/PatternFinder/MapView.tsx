@@ -23,7 +23,7 @@ function Target({ id, go }: { id: string; go: Go }) {
     return <button type="button" className={styles.insLink} onClick={() => go(id)}>{tree.nodes[id].question}</button>
 }
 
-function ReachedFrom({ id, go }: { id: string; go: Go }) {
+function ReachedFrom({ id, go, foils = false }: { id: string; go: Go; foils?: boolean }) {
     const parents = buildGraph().parents[id] ?? []
     if (parents.length === 0) return null
 
@@ -31,20 +31,52 @@ function ReachedFrom({ id, go }: { id: string; go: Go }) {
         <div>
             <p className={styles.label}>Reached from</p>
             <ul className={styles.parents}>
-                {parents.map((parent) => (
-                    <li key={`${parent.from}-${parent.index}`}>
-                        <button type="button" className={styles.insLink} onClick={() => go(parent.from)}>
-                            {tree.nodes[parent.from].question}
-                        </button>
-                        <span className={styles.parentCue}>{' '}&ldquo;{tree.nodes[parent.from].options[parent.index].cue}&rdquo;</span>
-                    </li>
-                ))}
+                {parents.map((parent) => {
+                    const from = tree.nodes[parent.from]
+                    return (
+                        <li key={`${parent.from}-${parent.index}`}>
+                            <button type="button" className={styles.insLink} onClick={() => go(parent.from)}>
+                                {from.question}
+                            </button>
+                            {foils ? (
+                                <ul className={styles.parentOptions}>
+                                    {from.options.map((option) => {
+                                        const here = option.next === id
+                                        return (
+                                            <li key={option.cue} className={clsx(styles.parentOption, here && styles.parentHere)}>
+                                                <span className={styles.parentCue}>
+                                                    {here ? 'this: ' : 'not this: '}&ldquo;{option.cue}&rdquo;
+                                                </span>
+                                                {!here && (
+                                                    <>
+                                                        {' '}<span aria-hidden="true">&rarr;</span>{' '}
+                                                        <Target id={option.next} go={go} />
+                                                    </>
+                                                )}
+                                            </li>
+                                        )
+                                    })}
+                                </ul>
+                            ) : (
+                                <span className={styles.parentCue}>{' '}&ldquo;{from.options[parent.index].cue}&rdquo;</span>
+                            )}
+                        </li>
+                    )
+                })}
             </ul>
         </div>
     )
 }
 
-function QuestionBody({ node, run, path, go }: { node: TreeNode; run: FinderRun; path: RunPath; go: Go }) {
+interface QuestionBodyProps {
+    node: TreeNode
+    run: FinderRun
+    path: RunPath
+    go: Go
+    onHighlight: (id: string | null) => void
+}
+
+function QuestionBody({ node, run, path, go, onHighlight }: QuestionBodyProps) {
     const step = path.stepOf[node.id] ? run.steps[path.stepOf[node.id] - 1] : undefined
     const chosen = step ? pickedIndex(node.id, step) : -1
 
@@ -57,7 +89,14 @@ function QuestionBody({ node, run, path, go }: { node: TreeNode; run: FinderRun;
                 <p className={styles.label}>{node.options.length} options</p>
                 <ol className={styles.insOptions}>
                     {node.options.map((option, index) => (
-                        <li key={option.cue} className={index === chosen ? styles.insChosen : undefined}>
+                        <li
+                            key={option.cue}
+                            className={index === chosen ? styles.insChosen : undefined}
+                            onMouseEnter={() => onHighlight(option.next)}
+                            onMouseLeave={() => onHighlight(null)}
+                            onFocus={() => onHighlight(option.next)}
+                            onBlur={() => onHighlight(null)}
+                        >
                             <Kbd>{index + 1}</Kbd>
                             <div>
                                 <div className={styles.insCue}>{option.cue}</div>
@@ -88,13 +127,28 @@ function LeafBody({ leaf, path, go }: { leaf: Leaf; path: RunPath; go: Go }) {
                 <dd>{leaf.pattern}</dd>
             </dl>
             {hasTemplates && <p className={styles.insSummary}>{leaf.summary}</p>}
-            <Templates leaf={leaf} />
-            <ReachedFrom id={leaf.id} go={go} />
+            <ReachedFrom id={leaf.id} go={go} foils />
+            {hasTemplates ? (
+                <details className={styles.insTemplates}>
+                    <summary>Template</summary>
+                    <Templates leaf={leaf} />
+                </details>
+            ) : (
+                <Templates leaf={leaf} />
+            )}
         </>
     )
 }
 
-function Inspect({ id, run, path, go }: { id: string; run: FinderRun; path: RunPath; go: Go }) {
+interface InspectProps {
+    id: string
+    run: FinderRun
+    path: RunPath
+    go: Go
+    onHighlight: (id: string | null) => void
+}
+
+function Inspect({ id, run, path, go, onHighlight }: InspectProps) {
     const ref = useRef<HTMLElement>(null)
     const node = tree.nodes[id]
     const leaf = tree.leaves[id]
@@ -110,7 +164,7 @@ function Inspect({ id, run, path, go }: { id: string; run: FinderRun; path: RunP
                 <span className={styles.label}>{node ? 'Check' : 'Pattern'}</span>
             </div>
             <div className={styles.insBody} key={id}>
-                {node && <QuestionBody node={node} run={run} path={path} go={go} />}
+                {node && <QuestionBody node={node} run={run} path={path} go={go} onHighlight={onHighlight} />}
                 {leaf && <LeafBody leaf={leaf} path={path} go={go} />}
             </div>
         </aside>
@@ -121,15 +175,20 @@ export default function MapView({ run }: { run: FinderRun }) {
     const canvas = useRef<MapCanvasHandle>(null)
     const path = useMemo(() => runPath(run.started, run.steps), [run.started, run.steps])
     const [inspectedId, setInspectedId] = useState(() => path.currentId ?? tree.rootId)
+    const [highlightId, setHighlightId] = useState<string | null>(null)
     const { stageRef } = run
 
     useEffect(() => {
         stageRef.current?.focus()
     }, [stageRef])
 
-    const inspect = useCallback((id: string) => setInspectedId(id), [])
+    const inspect = useCallback((id: string) => {
+        setInspectedId(id)
+        setHighlightId(null)
+    }, [])
     const go = useCallback((id: string) => {
         setInspectedId(id)
+        setHighlightId(null)
         canvas.current?.panTo(id)
     }, [])
 
@@ -139,9 +198,9 @@ export default function MapView({ run }: { run: FinderRun }) {
             <h2 ref={stageRef} tabIndex={-1} className={styles.srOnly}>Map of every check and pattern</h2>
             <div className={styles.body}>
                 <div className={styles.canvas}>
-                    <MapCanvas ref={canvas} path={path} inspectedId={inspectedId} onInspect={inspect} />
+                    <MapCanvas ref={canvas} path={path} inspectedId={inspectedId} highlightId={highlightId} onInspect={inspect} />
                 </div>
-                <Inspect id={inspectedId} run={run} path={path} go={go} />
+                <Inspect id={inspectedId} run={run} path={path} go={go} onHighlight={setHighlightId} />
             </div>
         </section>
     )
