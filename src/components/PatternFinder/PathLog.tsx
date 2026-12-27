@@ -8,9 +8,9 @@ import type { FinderRun } from './useFinderRun'
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function PathLog({ run }: { run: FinderRun }) {
-    const { started, steps, leaf, node } = run
+    const { started, steps, leaf, node, guessing, question } = run
     const at = steps.length + 1
-    const broken = started && !leaf && !node
+    const broken = started && !guessing && !question && !leaf && !node
 
     return (
         <nav className={styles.log} aria-label="Your path so far">

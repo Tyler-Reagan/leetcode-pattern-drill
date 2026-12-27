@@ -7,7 +7,7 @@
 web
 
 ## Users
-Someone grinding LeetCode who opens the Pattern Finder alongside a problem and tries to name its pattern in 30 seconds or less. They are mid-session, often tired, repeating the exercise many times, so speed and low friction matter more than discovery. The user supplies the problem themselves; the app does not pick or track problems.
+Someone grinding LeetCode who opens the Pattern Finder alongside a problem and tries to name its pattern in 30 seconds or less. They are mid-session, often tired, repeating the exercise many times, so speed and low friction matter more than discovery. The user usually supplies the problem themselves (Guess first, Lookup); Drill is the one place the app picks a prompt, from its own bank, so it can mark the answer. The app never tracks problems or attempts.
 
 ## Product Purpose
 Train pattern recognition under a clock. The Pattern Finder is a decision tree of cue questions (written like LeetCode problem statements) that lands on exactly one pattern variant and its code template. Success is a user who can name the pattern, and reach for the right template, faster and without the tree over time.
@@ -16,10 +16,14 @@ Train pattern recognition under a clock. The Pattern Finder is a decision tree o
 The timed decision tree is the mechanism: recognition is trained under a 30-second budget, not browsed. The Reference view (the former cheatsheet) is supporting material for looking up what the Finder just identified. A static pattern list or cheatsheet cannot truthfully make this claim.
 
 ## Operating Context
-Used beside a LeetCode problem in another tab or window, in repeated short runs. A drill run starts the countdown at the root and ends at a leaf or on reset; going over the budget is overtime and does not end the run. Backtracking is allowed and the clock keeps running. Templates exist in Python, JavaScript, Java and C++.
+Used beside a LeetCode problem in another tab or window, in repeated short runs. A drill run starts the countdown at the root and ends at a leaf or on reset; going over the budget is overtime and does not end the run. Backtracking is allowed and the clock keeps running. Templates exist in Python only for now (other languages are parked in `archive/`).
 
 ## Capabilities and Constraints
 - Three views: Pattern Finder (default, front door), Pareto Set (the curator's 49 core problems, grouped by pattern, each linked out to LeetCode; a fixed list, not tracked) and Reference (every pattern's cues, cost and templates, organised to mirror the Finder).
+- Drill: from the idle screen (key D) the app serves one of 240 original prompts (4 per leaf, `src/finder/bank.ts`), worded so the cue is present but the technique is never named. The user types the pattern from memory (suggestions only from two characters, no menu), then sees right or wrong at once, the variant, the cue chain and a recall card. No score, tally, queue or history. Map is locked until the guess is made.
+- Recall card (cloze): the leaf's Python template with 2 or 3 load-bearing fragments blanked (`src/finder/cloze.ts`, hand-picked per template, each a literal substring of the source). Click or press 1-9 to reveal one, R for all; no grading. Shown after a Drill answer and in Lookup.
+- Lookup: the idle screen takes an LC number or title for the problem the user is on and returns its best-fit variant, looser fits, the cue chain, the recall card and the template. It covers the problems listed on leaves (about 186); a miss offers the tree walk.
+- Guess first: from the idle screen the user names the pattern they expect (typed, no menu) before the tree runs; the result compares the guess with the tree and, if they differ, asks which cue at the splitting check leads to the guess. Nothing is graded or stored; Map is locked until the guess is made.
 - Finder: 60 leaves, at most 5 questions per path; all 60 leaves have solution templates (TEMPLATE-TODO.md).
 - Stateless: nothing about a run is stored. Only the selected language and the theme choice persist, in localStorage.
 - Static site deployed from the committed `docs/` build to GitHub Pages under `/leetcode-pattern-drill/`.

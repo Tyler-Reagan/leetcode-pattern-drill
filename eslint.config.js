@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
     // src/code holds snippets with CAPS slots, not runnable modules
-    { ignores: ['dist', 'docs', 'src/code'] },
+    { ignores: ['dist', 'docs', 'archive', 'src/code'] },
     js.configs.recommended,
     react.configs.flat.recommended,
     react.configs.flat['jsx-runtime'],

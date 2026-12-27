@@ -1,11 +1,15 @@
 import styles from './patternfinder.module.sass'
 
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { useMediaQuery } from 'react-responsive'
 
-import type { Leaf, TreeNode } from '@/finder/types'
+import type { FinderOption, Leaf, TreeNode } from '@/finder/types'
 
 import clsx from '@utils/clsx'
+import { expectedPath, patternNames, separation, type Question } from '@/finder/drill'
+import { tree } from '@/finder/tree'
+import Cloze from './Cloze'
+import Lookup from './Lookup'
 import PathLog from './PathLog'
 import { CommonProblems, Kbd, ModeSwitch, Templates, ToggleLabel } from './shared'
 import useFinderRun, { formatClock, type FinderRun } from './useFinderRun'
@@ -81,8 +85,8 @@ function RunClock({ run }: { run: FinderRun }) {
 // backtracks to that question), one accent dot for where you are, and a dashed tail to a hollow
 // end dot. Wider screens get the path log instead.
 function StationLine({ run }: { run: FinderRun }) {
-    const { started, steps, leaf, node } = run
-    const broken = started && !leaf && !node
+    const { started, steps, leaf, node, guessing, question } = run
+    const broken = started && !guessing && !question && !leaf && !node
     const atQuestion = !leaf && !broken
 
     return (
@@ -151,10 +155,115 @@ function Strip({ label, value, run }: { label: string; value: string; run: Finde
                 {label}<span className={styles.stripValue}>{value}</span>
             </p>
             <div className={styles.stripEnd}>
-                <ModeSwitch mode={run.mode} onMode={run.setMode} />
+                <ModeSwitch mode={run.mode} onMode={run.setMode} disabled={run.guessing} />
                 <RunClock run={run} />
             </div>
         </header>
+    )
+}
+
+// Retrieval at the one check that matters: before the cue is shown, pick the one that leads to your guess.
+function Separate({ split }: { split: NonNullable<ReturnType<typeof separation>> }) {
+    const [picked, setPicked] = useState<FinderOption | null>(null)
+    const options = tree.nodes[split.nodeId].options
+
+    useEffect(() => {
+        if (picked) return
+        const onKey = (event: KeyboardEvent) => {
+            if (event.metaKey || event.ctrlKey || event.altKey || !/^[1-9]$/.test(event.key)) return
+            const option = options[Number(event.key) - 1]
+            if (option) setPicked(option)
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [picked, options])
+
+    return (
+        <>
+            <p className={styles.stripTitle}>Where the tree separates them</p>
+            <h4 className={styles.chainQuestion}>{split.question}</h4>
+            <p className={styles.lead}>Which cue leads to your guess?</p>
+            <ol className={styles.options}>
+                {options.map((option, index) => {
+                    const mark = !picked ? undefined
+                        : option.next === split.next ? styles.optionRight
+                        : option === picked ? styles.optionWrong : undefined
+                    return (
+                        <li key={option.cue}>
+                            <button
+                                type="button"
+                                className={clsx(styles.option, mark)}
+                                disabled={!!picked}
+                                onClick={() => setPicked(option)}
+                            >
+                                {index < 9 && <Kbd>{index + 1}</Kbd>}
+                                <span className={styles.optionCue}>{option.cue}</span>
+                            </button>
+                        </li>
+                    )
+                })}
+            </ol>
+            {picked && split.picked && <p className={styles.lead}>On the walk you picked: {split.picked}</p>}
+        </>
+    )
+}
+
+function Compare({ run, leaf }: { run: FinderRun; leaf: Leaf }) {
+    const guessed = run.guess
+    if (!guessed) return null
+    const match = guessed === leaf.pattern
+    const split = match ? null : separation(guessed, run.steps)
+
+    return (
+        <div className={styles.verdict} role="status">
+            <h3 className={match ? styles.okNote : styles.overNote}>
+                You guessed {guessed} / the tree says {leaf.pattern}
+            </h3>
+            <p className={styles.lead}>
+                {match ? 'Match: your guess and the tree agree.' : 'Differ: the tree walked to another pattern.'}
+            </p>
+            {split && <Separate split={split} />}
+        </div>
+    )
+}
+
+function GuessForm({ run }: { run: FinderRun }) {
+    const [text, setText] = useState('')
+    const query = text.trim().toLowerCase()
+    // Suggestions only appear from two characters, so the list is never a menu to scan.
+    const matches = query.length >= 2
+        ? patternNames.filter((name) => name.toLowerCase().includes(query)).slice(0, 5)
+        : []
+    const exact = query.length >= 2 ? patternNames.find((name) => name.toLowerCase() === query) : undefined
+    // Enter takes an exact name, or the sole remaining suggestion; never the first of several.
+    const choice = exact ?? (matches.length === 1 ? matches[0] : undefined)
+    const submit = (name?: string) => name && run.commit(name)
+
+    return (
+        <form className={styles.guess} onSubmit={(e) => { e.preventDefault(); submit(choice) }}>
+            <input
+                className={styles.guessInput}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Escape') run.reset() }}
+                placeholder="Name the pattern"
+                aria-label="Name the pattern"
+                autoComplete="off"
+                autoFocus
+            />
+            {matches.length > 0 && (
+                <ul className={styles.guessMatches}>
+                    {matches.map((name) => (
+                        <li key={name}><button type="button" className={styles.plain} onClick={() => submit(name)}>{name}</button></li>
+                    ))}
+                </ul>
+            )}
+            <div className={styles.actions}>
+                <button type="submit" className={styles.primary} disabled={!choice}>
+                    Guess <Kbd>Enter</Kbd>
+                </button>
+            </div>
+        </form>
     )
 }
 
@@ -211,7 +320,14 @@ export default function PatternFinder() {
                     <button type="button" className={styles.primary} onClick={run.start} aria-keyshortcuts="Enter">
                         Start <Kbd>Enter</Kbd>
                     </button>
+                    <button type="button" className={styles.plain} onClick={() => run.startDrill()} aria-keyshortcuts="D">
+                        Drill a prompt <Kbd>D</Kbd>
+                    </button>
+                    <button type="button" className={styles.plain} onClick={run.startGuess} aria-keyshortcuts="G">
+                        Guess first <Kbd>G</Kbd>
+                    </button>
                 </div>
+                <Lookup onWalk={run.start} />
             </div>
         </>
     )
@@ -252,6 +368,7 @@ export default function PatternFinder() {
                 <Strip run={run} label="Memory item" value="Result" />
                 <div className={styles.body} key={leaf.id}>
                     <h2 ref={run.stageRef} tabIndex={-1} className={styles.resultName}>{leaf.name}</h2>
+                    <Compare run={run} leaf={leaf} />
                     <dl className={styles.fields}>
                         <div className={styles.field}>
                             <dt>Pattern</dt>
@@ -307,8 +424,65 @@ export default function PatternFinder() {
         </>
     )
 
+    const renderGuessing = () => (
+        <>
+            <Strip run={run} label="Guess first" value="Name it" />
+            <div className={styles.body} key="guess">
+                <h2 className={styles.question}>What pattern do you think it is?</h2>
+                <p className={clsx(styles.lead, run.question && styles.prompt)}>
+                    {run.question?.text ?? 'Think of the problem you are on. Guess the pattern, then check it with the tree.'}
+                </p>
+                <GuessForm run={run} />
+            </div>
+            <Footer run={run} />
+        </>
+    )
+
+    // The bank prompt's own leaf is the answer, so the verdict needs no tree walk.
+    const renderAnswer = (question: Question, guess: string) => {
+        const leaf = tree.leaves[question.leafId]
+        const correct = guess === leaf.pattern
+        const { path } = expectedPath(leaf.id, [])
+
+        return (
+            <>
+                <Strip run={run} label="Drill" value="Answer" />
+                <div className={styles.body} key="answer">
+                    <p className={clsx(styles.lead, styles.prompt)}>{question.text}</p>
+                    <h2 ref={run.stageRef} tabIndex={-1} className={styles.resultName}>{leaf.name}</h2>
+                    <div className={styles.verdict} role="status">
+                        <h3 className={correct ? styles.okNote : styles.overNote}>
+                            {correct ? 'Correct' : `Not ${guess}: it is ${leaf.pattern}`}
+                        </h3>
+                        <p className={styles.lead}>Pattern: {leaf.pattern}. Variant: {leaf.name}.</p>
+                        <p className={styles.summary}>{leaf.summary}</p>
+                        <p className={styles.stripTitle}>The cues that lead there</p>
+                        <ol className={styles.expected}>
+                            {path.map((step, i) => (
+                                <li key={i}>{step.question} <em>{step.option.cue}</em></li>
+                            ))}
+                        </ol>
+                    </div>
+                    <div className={clsx(styles.actions, styles.actionsPair)}>
+                        <button type="button" className={styles.primary} onClick={() => run.startDrill(question.text)} aria-keyshortcuts="N">
+                            Next prompt <Kbd>N</Kbd>
+                        </button>
+                        <button type="button" className={styles.plain} aria-expanded={run.showTemplate} aria-keyshortcuts="T" onClick={run.toggleTemplate}>
+                            <ToggleLabel open={run.showTemplate} show="View full template" hide="Hide full template" /> <Kbd>T</Kbd>
+                        </button>
+                    </div>
+                    <Cloze leaf={leaf} />
+                    {run.showTemplate && <Templates leaf={leaf} />}
+                </div>
+                <Footer run={run} />
+            </>
+        )
+    }
+
     let stage: ReactNode
     if (!run.started) stage = renderIdle()
+    else if (run.guessing) stage = renderGuessing()
+    else if (run.question && run.guess) stage = renderAnswer(run.question, run.guess)
     else if (run.leaf) stage = renderLeaf(run.leaf)
     else if (run.node) stage = renderQuestion(run.node)
     else stage = renderBroken()
