@@ -25,7 +25,13 @@ The view of the app that holds every pattern's recognition cues, time and space 
 The end of a path in the finder's decision tree. A leaf is exactly one pattern variant.
 
 **Drill run**
-One attempt at the finder, from starting the countdown at the root to reaching a leaf or resetting. The user supplies the problem themselves, from their own LeetCode practice; the app does not track problems. (Drill, below, is the exception: it picks a prompt.)
+One attempt at the finder: a question is given, each check is answered until it is right, and the leaf's template is filled in. In code: `useFinderRun.ts`.
+
+**Question (of a run)**
+What a drill run is about: a random prompt from the prompt bank, or a LeetCode problem the user chooses by number or title. It stays in view for the whole run. In code: `Question` in `finder/drill.ts`, `QuestionPicker.tsx`.
+
+**Right pick, wrong pick**
+A pick is right when a leaf that answers the question can still be reached through it. A wrong pick is marked and the check stays open until the right one is made. A pick that leads only to a looser fit is also refused, with its own message. In code: `judge` in `finder/drill.ts`.
 
 **Budget**
 The 30 seconds a drill run is meant to fit within. Going past it is overtime; it does not end the run.
@@ -36,20 +42,11 @@ Returning to the previous question in a drill run. The clock keeps running.
 **Path log**
 The wide left column of the Flow view: one ruled row per answered check (step number, the question, the cue picked). Each row backtracks to that check. In code: `PathLog.tsx`, `styles.log`. On phones it gives way to the station-line dots row.
 
-**Guess first**
-An optional start (key G) where the user types the pattern they expect before any check is shown. The tree then runs as the check, and the result compares the two. No problem is supplied by the app and nothing is scored or stored. In code: `startGuess` in `useFinderRun.ts`, `separation` in `finder/drill.ts`.
-
-**Drill**
-A start (key D) where the app serves a prompt from the prompt bank, the user types the pattern, and the answer is shown at once. The prompt's leaf is the answer, so no tree walk is needed; right means the typed pattern is that leaf's pattern. Nothing is scored or stored. In code: `startDrill` in `useFinderRun.ts`, `pickQuestion` in `finder/drill.ts`, the answer view in `PatternFinder.tsx`.
-
 **Prompt bank**
-Four original, short problem prompts per leaf (240 in all), worded so the cue is present and the technique is never named. In code: `finder/bank.ts`.
+Four original, short problem prompts per leaf (240 in all), worded so the cue is present and the technique is never named. A few prompts and problems are answered equally well by a second leaf; `promptAlsoFits` and `problemAlsoFits` list those. In code: `finder/bank.ts`.
 
-**Recall card (cloze)**
-A leaf's Python template with its load-bearing fragments blanked, for the user to recall and then reveal. The fragments are hand-picked per template id and must be literal substrings of the source. In code: `Cloze.tsx`, `finder/cloze.ts`.
-
-**Lookup**
-The idle-screen field that takes the LC number or title of the problem the user is on and returns its best-fit variant, cues, recall card and template. It knows only the problems listed on leaves. In code: `Lookup.tsx`, `findProblems` in `finder/drill.ts`.
+**Fill in the template**
+The last step of a drill run: the leaf's Python template with its load-bearing fragments left blank. The user types each one; wrong blanks are marked and must be retried. After a miss a blank's answer can be shown, but it still has to be typed. The fragments are hand-picked per template id and must be literal substrings of the source. In code: `FillTemplate.tsx`, `finder/cloze.ts`.
 
 **Flow mode**
 The default view of the pattern finder: the countdown, the question card and the path log. Keys work here (1-9, Enter, Backspace, Escape). In code: `mode === 'flow'` (`FinderMode` in `useFinderRun.ts`).

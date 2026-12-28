@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { tree } from '@/finder/tree'
 import type { FinderOption, Leaf, TreeNode } from '@/finder/types'
-import { pickQuestion, type Question } from '@/finder/drill'
+import { judge, pickQuestion, type Question, type Verdict } from '@/finder/drill'
 import useCountdown from './useCountdown'
 
 export const BUDGET_SECONDS = 30
@@ -13,6 +13,12 @@ export type FinderMode = 'flow' | 'map'
 export interface Step {
     question: string
     option: FinderOption
+}
+
+/** A pick at the current check that does not lead to the answer. */
+export interface Miss {
+    cue: string
+    verdict: Exclude<Verdict, 'right'>
 }
 
 // Keys typed into a form control (the language select included) belong to that control,
@@ -30,78 +36,72 @@ export function formatClock(totalSeconds: number) {
     return `${Math.floor(seconds / 60)}:${pad(seconds % 60)}`
 }
 
-// Keys: Enter starts, G starts Guess first, D a drill prompt (N the next), 1-9 picks, Backspace backtracks, T toggles the template, P the common
-// problems, Escape resets, M switches mode. Map is disabled while a guess is unanswered. Map mode ignores all but
-// M: a reset there would discard the paused run unseen.
+// A run: a question is given, each check is answered until it is right, then the template is filled in.
+// Keys: Enter starts a random question (N the next, once the template is filled), 1-9 picks, Backspace
+// backtracks, T toggles the template, P the common problems, Escape resets, M switches mode. Map mode
+// ignores all but M: a reset there would discard the paused run unseen.
 export default function useFinderRun() {
     const clock = useCountdown(BUDGET_SECONDS * 1000)
-    const [started, setStarted] = useState(false)
     const [steps, setSteps] = useState<Step[]>([])
     const [showTemplate, setShowTemplate] = useState(false)
     const [showProblems, setShowProblems] = useState(false)
-    const [guess, setGuess] = useState<string | null>(null)
-    const [guessing, setGuessing] = useState(false)
+    const [misses, setMisses] = useState<Miss[]>([])
+    const [filled, setFilled] = useState(false)
     const [question, setQuestion] = useState<Question | null>(null)
     const [mode, setModeState] = useState<FinderMode>('flow')
     const stageRef = useRef<HTMLHeadingElement>(null)
 
     const currentId = steps.length > 0 ? steps[steps.length - 1].option.next : tree.rootId
-    // A drill never walks the tree: its prompt is answered, then revealed.
-    const walking = started && !guessing && !question
-    const leaf: Leaf | undefined = walking ? tree.leaves[currentId] : undefined
-    const node: TreeNode | undefined = walking ? tree.nodes[currentId] : undefined
+    const started = question !== null
+    const leaf: Leaf | undefined = started ? tree.leaves[currentId] : undefined
+    const node: TreeNode | undefined = started ? tree.nodes[currentId] : undefined
+    const filling = leaf !== undefined && !filled
 
     // Option buttons unmount on every step, so hand focus to the new heading.
+    // A leaf hands it to the first blank instead (FillTemplate).
+    const atLeaf = leaf !== undefined
     useEffect(() => {
-        stageRef.current?.focus()
-    }, [started, currentId, mode, guessing])
+        if (!atLeaf) stageRef.current?.focus()
+    }, [question, currentId, mode, atLeaf])
 
-    const start = useCallback(() => {
-        setStarted(true)
-        clock.start()
-    }, [clock])
-
-    // Guess first: no problem from the app. The clock starts on the guess and keeps running into the tree check.
-    const startGuess = useCallback(() => {
-        clock.reset()
-        setSteps([])
+    const clearProgress = useCallback((keep: Step[] = []) => {
+        setSteps(keep)
+        setMisses([])
+        setFilled(false)
         setShowTemplate(false)
         setShowProblems(false)
-        setGuess(null)
-        setQuestion(null)
-        setGuessing(true)
-        setStarted(true)
+    }, [])
+
+    const start = useCallback((next: Question) => {
+        clearProgress()
+        setQuestion(next)
         clock.start()
-    }, [clock])
+    }, [clearProgress, clock])
 
-    // Drill: the app supplies a prompt whose answer it knows, so the guess is checked at once.
-    const startDrill = useCallback((previous?: string) => {
-        startGuess()
-        setQuestion(pickQuestion(previous))
-    }, [startGuess])
+    const startRandom = useCallback(() => start(pickQuestion(question)), [start, question])
 
-    // Lock in the guess, then show the root so the tree walk becomes the check.
-    const commit = useCallback((pattern: string) => {
-        setGuess(pattern)
-        setGuessing(false)
-        if (question) clock.stop()
-    }, [question, clock])
-
+    // Only a right pick moves on. A wrong one is marked and the check stays open.
     const pick = useCallback((option: FinderOption) => {
-        if (!node) return
+        if (!node || !question) return
+        const verdict = judge(question, option)
+        if (verdict !== 'right') {
+            setMisses((prev) => (prev.some((miss) => miss.cue === option.cue) ? prev : [...prev, { cue: option.cue, verdict }]))
+            return
+        }
+        setMisses([])
         setSteps((prev) => [...prev, { question: node.question, option }])
         if (tree.leaves[option.next]) clock.stop()
-    }, [node, clock])
+    }, [node, question, clock])
+
+    const finishTemplate = useCallback(() => setFilled(true), [])
 
     // Keep the first `keep` steps and drop the rest, returning to question keep + 1.
     // The clock keeps running; leaving a leaf resumes it.
     const backtrackTo = useCallback((keep: number) => {
         if (keep < 0 || keep >= steps.length) return
-        setSteps(steps.slice(0, keep))
-        setShowTemplate(false)
-        setShowProblems(false)
+        clearProgress(steps.slice(0, keep))
         if (leaf) clock.resume()
-    }, [steps, leaf, clock])
+    }, [steps, leaf, clock, clearProgress])
 
     const backtrack = useCallback(() => backtrackTo(steps.length - 1), [backtrackTo, steps.length])
 
@@ -110,28 +110,23 @@ export default function useFinderRun() {
 
     // Map pauses the clock and keeps the run. Flow resumes it only for a run that has started
     // and not yet reached a result; a run that never started never gets a clock from here.
-    // While a guess is unanswered the Map would hand over the chart, so it stays closed.
+    // While the template is being filled in the Map would show the finished code, so it stays closed.
     const setMode = useCallback((next: FinderMode) => {
         if (next === mode) return
-        if (next === 'map' && guessing) return
+        if (next === 'map' && filling) return
         setModeState(next)
         if (!started || leaf) return
         if (next === 'map') clock.stop()
         else clock.resume()
-    }, [mode, guessing, started, leaf, clock])
+    }, [mode, filling, started, leaf, clock])
 
     const toggleMode = useCallback(() => setMode(mode === 'flow' ? 'map' : 'flow'), [setMode, mode])
 
     const reset = useCallback(() => {
         clock.reset()
-        setStarted(false)
-        setGuess(null)
-        setGuessing(false)
+        clearProgress()
         setQuestion(null)
-        setSteps([])
-        setShowTemplate(false)
-        setShowProblems(false)
-    }, [clock])
+    }, [clock, clearProgress])
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -148,20 +143,23 @@ export default function useFinderRun() {
                 return backtrack()
             }
             // A focused button already answers Enter with its own click.
-            if (event.key === 'Enter' && !started && target?.tagName !== 'BUTTON') return start()
-            if ((event.key === 'g' || event.key === 'G') && !started) return startGuess()
-            if ((event.key === 'd' || event.key === 'D') && !started) return startDrill()
-            if ((event.key === 'n' || event.key === 'N') && question && guess) return startDrill(question.text)
-            if ((event.key === 't' || event.key === 'T') && (leaf || (question && guess))) return toggleTemplate()
-            if ((event.key === 'p' || event.key === 'P') && leaf) return toggleProblems()
+            if (event.key === 'Enter' && !started && target?.tagName !== 'BUTTON') return startRandom()
+            if (filled) {
+                const key = event.key.toLowerCase()
+                if (key === 'n') return startRandom()
+                if (key === 't') return toggleTemplate()
+                if (key === 'p') return toggleProblems()
+            }
             if (/^[1-9]$/.test(event.key) && node) {
+                // The last pick focuses the first blank, which would otherwise receive this digit.
+                event.preventDefault()
                 const option = node.options[Number(event.key) - 1]
                 if (option) pick(option)
             }
         }
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [mode, started, steps.length, node, leaf, question, guess, startGuess, startDrill, pick, backtrack, reset, start, toggleTemplate, toggleProblems, toggleMode])
+    }, [mode, started, filled, steps.length, node, pick, backtrack, reset, startRandom, toggleTemplate, toggleProblems, toggleMode])
 
     const remainingSeconds = Math.max(0, Math.ceil(clock.remainingMs / 1000))
 
@@ -171,12 +169,10 @@ export default function useFinderRun() {
         setMode,
         toggleMode,
         started,
-        guess,
-        guessing,
         question,
-        commit,
-        startGuess,
-        startDrill,
+        misses,
+        filling,
+        finishTemplate,
         steps,
         currentId,
         node,
@@ -192,6 +188,7 @@ export default function useFinderRun() {
         toggleProblems,
         stageRef,
         start,
+        startRandom,
         pick,
         backtrack,
         backtrackTo,

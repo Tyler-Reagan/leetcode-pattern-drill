@@ -143,7 +143,7 @@ export const bank: Record<string, string[]> = {
         "Given k sorted arrays of integers, merge them into one sorted array and return it. The total number of elements can be large, so aim for O(N log k) time.",
         "Given an n x n matrix where every row and every column is sorted in ascending order, return the kth smallest element in the matrix.",
         "Given two sorted arrays of integers and an integer k, return the k pairs, one element from each array per pair, that have the smallest sums.",
-        "Multiple sorted streams of integers arrive from k sources. Design a way to repeatedly return the smallest value currently available across all streams while advancing that stream.",
+        "You are given k sorted lists of integers. Repeatedly take the smallest value still left at the front of any list, and return the first m values taken in order.",
     ],
     'heap-top-k': [
         "Given an array of integers and an integer k, return the kth largest value in the array (counting duplicates separately). Aim for better than sorting the whole array.",
@@ -361,4 +361,30 @@ export const bank: Record<string, string[]> = {
         "You are given two strings s and t. String t is formed by shuffling s and adding one extra lowercase letter. Find and return the extra letter, using O(1) extra space.",
         "Given an integer array where every value occurs an even number of times except one value that occurs an odd number of times, return that odd-occurring value. Aim for O(n) time and O(1) extra space.",
     ],
+}
+
+// Prompts that a second pattern answers just as well, keyed `leaf/index`. Either leaf counts as correct.
+export const promptAlsoFits: Record<string, string[]> = {
+    'backtracking/3': ['backtracking-permutations'],
+    'backtracking-permutations/1': ['backtracking-pruning'],
+    'binary-search-left-bound/2': ['binary-search-classic'],
+    'bit-manipulation/3': ['xor-cancel'],
+    'dp-top-down/1': ['dp-unbounded-knapsack'],
+    'greedy/3': ['two-pointers-two-inputs'],
+    'monotonic-deque/1': ['sliding-window-variable'],
+    'monotonic-deque/2': ['queue-design'],
+    'sliding-window-exactly-k/2': ['prefix-sum-hashmap'],
+    'sliding-window-fixed/3': ['hashmap-sliding-window', 'hashmap-frequency'],
+    'sort-first/3': ['intervals-greedy-end'],
+    'union-find/2': ['graph-dfs'],
+}
+
+// The same for LeetCode problems, keyed by number.
+export const problemAlsoFits: Record<number, string[]> = {
+    139: ['dp-unbounded-knapsack'],
+    278: ['binary-search-classic'],
+    526: ['backtracking-pruning'],
+    547: ['graph-dfs'],
+    930: ['prefix-sum-hashmap'],
+    1438: ['sliding-window-variable'],
 }

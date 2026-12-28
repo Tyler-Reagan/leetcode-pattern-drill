@@ -1,5 +1,5 @@
-// Load-bearing fragments of each Python template, blanked in the recall card. Each is a literal substring
-// of the source; the first occurrence is the one blanked.
+// Load-bearing fragments of each Python template, left blank for the user to fill in. Each is a literal
+// substring of the source; the first occurrence is the one blanked.
 export const CLOZE_KEYS: Record<string, string[]> = {
     'backtracking': ["for i in range(start, len(nums))", "backtrack(i + 1)", "path.pop()"],
     'backtracking-dedupe': ["i > start and", "nums[i] == nums[i - 1]:", "backtrack(i + 1)"],
@@ -73,3 +73,27 @@ export const CLOZE_KEYS: Record<string, string[]> = {
     'two-pointers-two-inputs': ["i < len(arr1) and j < len(arr2)", "if TAKE_FROM_ARR1:", "while i < len(arr1):"],
     'xor-cancel': ["ans ^= num", "ans = 0"],
 }
+
+export interface Blank {
+    start: number
+    end: number
+}
+
+/** Where each fragment sits in the source, in reading order. */
+export function blanksIn(code: string, keys: string[]): Blank[] {
+    return keys
+        .map((key) => ({ start: code.indexOf(key), end: code.indexOf(key) + key.length }))
+        .filter((blank) => blank.start >= 0)
+        .sort((a, b) => a.start - b.start)
+}
+
+// Spacing, quote style and a closing colon are not what the blank is testing.
+const normalise = (code: string) => code
+    .trim()
+    .replace(/:$/, '')
+    .replace(/"/g, "'")
+    .replace(/\s+/g, ' ')
+    .replace(/ ?([^\w ]) ?/g, '$1')
+    .trim()
+
+export const sameCode = (typed: string, answer: string) => normalise(typed) === normalise(answer)

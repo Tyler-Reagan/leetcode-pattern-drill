@@ -44,6 +44,7 @@ export const tree: FinderTree = {
                 { cue: 'merge overlapping ones, or insert a new one', next: 'sort-first' },
                 { cue: 'fewest to remove so none overlap, or fewest points that hit them all', next: 'intervals-greedy-end' },
                 { cue: 'most that overlap at once, like rooms or vehicles needed', next: 'intervals-max-overlap' },
+                { cue: 'where two sorted lists of intervals overlap', next: 'two-pointers-two-inputs' },
             ],
         },
         'q-subarray': {
@@ -121,6 +122,7 @@ export const tree: FinderTree = {
                 { cue: 'matching or nested structure, where the last thing opened closes first', next: 'stack-matching' },
                 { cue: 'prefix lookups over a word list', next: 'trie' },
                 { cue: 'building an output string piece by piece', next: 'string-building' },
+                { cue: 'the next smallest item across K sorted lists or rows', next: 'heap-merge-k' },
                 { cue: 'operating on the bits of numbers', next: 'q-bits' },
             ],
         },
@@ -193,6 +195,7 @@ export const tree: FinderTree = {
                 { cue: 'a check at each node against its ancestors on the path from the root', next: 'tree-dfs-recursive' },
                 { cue: 'find, insert, or delete a value in a BST, or the lowest node above two given nodes', next: 'bst-walk' },
                 { cue: "a BST's values in sorted order, one at a time or up to the kth", next: 'tree-dfs-iterative' },
+                { cue: 'a visit to every node with a loop instead of recursion', next: 'tree-dfs-iterative' },
             ],
         },
 
@@ -230,6 +233,8 @@ export const tree: FinderTree = {
                 { cue: 'storing words so prefix and exact lookups are fast', next: 'trie' },
                 { cue: 'a stack that also answers a question about its contents, like its minimum, in constant time', next: 'stack-matching' },
                 { cue: 'stepping back through a history of actions', next: 'stack-matching' },
+                { cue: 'how far back each new value is still the largest', next: 'monotonic-stack-decreasing' },
+                { cue: 'many range-sum queries over data that never changes', next: 'prefix-sum-range' },
             ],
         },
 
@@ -241,6 +246,7 @@ export const tree: FinderTree = {
                 { cue: 'the nth term defined by earlier terms', next: 'q-dp' },
                 { cue: 'the largest x whose square is still at most n', next: 'binary-search-answer-maximize' },
                 { cue: 'guess the number in 1..n', next: 'binary-search-classic' },
+                { cue: 'every arrangement or combination built from 1..n or n pieces', next: 'q-backtrack' },
             ],
         },
     },

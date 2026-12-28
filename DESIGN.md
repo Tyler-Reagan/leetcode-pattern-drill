@@ -166,7 +166,7 @@ It rejects the category default of a centred quiz card floating on a blurred gla
 A restrained slate-green palette with bone type and a single rust voice. Each theme has its own tuned set; text on the accent and the small accent text are separate tokens because rust fails contrast as small text on dark.
 
 ### Primary
-- **Field Rust** (#c8623a dark, #a9461f light): Fill for the primary action (Start, View template), the selection highlight, the current station dot and the hover border on an option row.
+- **Field Rust** (#c8623a dark, #a9461f light): Fill for the primary action (Random question, Check, Next random question), the selection highlight, the current station dot and the hover border on an option row.
 - **Lit Rust** (#e07a50 dark, #963d19 light): Rust used as small text or a hover fill: link hover, active nav item, primary button hover. Never used as a large fill.
 - **On Rust** (#0b120f dark, #f6f3ea light): Text and key caps sitting on a rust fill.
 
@@ -238,12 +238,15 @@ Everything is a rectangle with a 2px radius, apart from the 8px station dots, wh
 
 ### Buttons
 - **Shape:** 2px radius, 1px border.
-- **Primary:** Field Rust fill and border, On Rust text, condensed caps at 1.5rem (1.25rem on phones) with +0.14em tracking, 12px 28px padding, 52–60px tall. Carries its key cap (Enter on Start, T on Hide/View template). On the result screen View template is the only primary; View problems is a Plain button at the same size beside it.
+- **Primary:** Field Rust fill and border, On Rust text, condensed caps at 1.5rem (1.25rem on phones) with +0.14em tracking, 12px 28px padding, 52–60px tall. Carries its key cap (Enter on Random question and Check, N on Next random question). On the result screen Next random question is the only primary; View template and View problems are Plain buttons at the same size beside it.
 - **Hover / Focus:** Fill and border shift to Lit Rust. Focus is a 2px Bone outline offset 2px.
 - **Plain:** Transparent with a Green Rule border, condensed caps at 18px, 48px tall, 6px 16px padding. Hover raises to Slate Raised and the border to Muted Bone. Used for Backtrack and Reset.
 
 ### Option rows
-Full-width buttons separated by 1px rules, each led by a numbered key cap. Condensed caps are not used here: the cue text is Barlow at 1.25rem (1.0625rem on phones), 48–60px tall. Hover raises the row to Slate Raised and turns the key cap's border rust.
+Full-width buttons separated by 1px rules, each led by a numbered key cap. Condensed caps are not used here: the cue text is Barlow at 1.25rem (1.0625rem on phones), 48–60px tall. Hover raises the row to Slate Raised and turns the key cap's border rust. A wrong pick is struck through in Muted text with a Coral "Incorrect" label at the row's end; a feedback line above the options says whether the last pick was correct.
+
+### Template blanks
+Inline Slate Raised inputs with a Muted border inside the code, sized to the answer. A missed blank takes a Coral border and text; a right one becomes underlined code.
 
 ### Card and procedure strip
 A Slate Panel box with a 1px Green Rule border and 2px radius. The header strip is Slate Raised with the label ("PROCEDURE Q3") on the left and the boxed timer on the right with a "LEFT", "TAKEN" or "BUDGET" caption. The footer is ruled and holds Backtrack and Reset.

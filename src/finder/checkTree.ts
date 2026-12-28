@@ -7,6 +7,9 @@ import { ALL as PARETO } from '../pareto/problems'
 import { edgeKey } from './path'
 import { tree } from './tree'
 import { REFERENCE_SECTIONS, itemKey } from '../reference/sections'
+import { bank, problemAlsoFits, promptAlsoFits } from './bank'
+import { CLOZE_KEYS } from './cloze'
+import { allQuestions, judge } from './drill'
 
 const MAX_QUESTIONS = 5
 
@@ -190,6 +193,31 @@ if (isNode(rootId)) walk(rootId, [])
 
 for (const id of Object.keys(nodes)) if (!reachedNodes.has(id)) fail(`node "${id}" is unreachable from the root`)
 for (const id of Object.keys(leaves)) if (!reachedLeaves.has(id)) fail(`leaf "${id}" is unreachable from the root`)
+
+// A wrong pick blocks the run, so every question needs a right pick at every check it can reach.
+{
+    for (const id of Object.keys(leaves)) if (!bank[id]?.length) fail(`leaf "${id}" has no prompt in the bank`)
+    for (const [key, ids] of Object.entries(promptAlsoFits)) {
+        const [leafId, index] = key.split('/')
+        if (!bank[leafId]?.[Number(index)]) fail(`promptAlsoFits "${key}" is not a prompt`)
+        for (const id of ids) if (!isLeaf(id)) fail(`promptAlsoFits "${key}" names unknown leaf "${id}"`)
+    }
+    for (const [lc, ids] of Object.entries(problemAlsoFits)) {
+        if (!problemsByLc.has(Number(lc))) fail(`problemAlsoFits ${lc} is not listed on a leaf`)
+        for (const id of ids) if (!isLeaf(id)) fail(`problemAlsoFits ${lc} names unknown leaf "${id}"`)
+    }
+    for (const question of allQuestions) {
+        const stuck = (id: string): boolean => {
+            if (isLeaf(id)) return !question.leafIds.includes(id)
+            const right = nodes[id].options.filter((opt) => judge(question, opt) === 'right')
+            return right.length === 0 || right.some((opt) => stuck(opt.next))
+        }
+        if (stuck(rootId)) fail(`question "${question.text}" can get stuck before its pattern`)
+    }
+    for (const leaf of Object.values(leaves)) {
+        if (!leaf.templateIds.some((id) => CLOZE_KEYS[id])) fail(`leaf "${leaf.id}" has no template with blanks`)
+    }
+}
 
 // The Map draws this graph: it must mirror the tree and lay every box out without overlap.
 const graph = buildGraph()

@@ -2,8 +2,7 @@
 
 Pattern Drill is a timed tool for recognizing which algorithm pattern a LeetCode problem calls for.
 
-- **Pattern Finder**: a decision tree you can walk through in about 30 seconds to identify a problem's pattern and the template to reach for.
-- **Drill**: the app serves a short problem prompt, you name the pattern from memory and get the answer at once, then recall the key lines of its template. **Lookup** does the same for the LeetCode problem you are on.
+- **Pattern Finder**: take a random question or choose a LeetCode problem, then walk the decision tree to its pattern. Each pick is marked right or wrong and you retry until it is right; at the end you fill in the blanks of the pattern's template.
 - **Reference**: every pattern, organised to match the Pattern Finder: the cues that point to it, its time and space cost, and code templates in Python.
 
 ## Building the Project
