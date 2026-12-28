@@ -258,13 +258,13 @@ On phones only, the path log's place is a quiet row of dots. A 1px rule with 8px
 A two-segment toggle in the card strip, using the same segment style as the topbar toggle (`aria-pressed`, key M shown with `aria-keyshortcuts`). The Map strip carries the title, the size ("N checks, M patterns"), a muted run-status line ("No run, clock not started", "Run paused, check n", "Run complete, pattern") and the same switch.
 
 ### Map
-Map mode draws the whole tree left to right (dagre, `LR`) on a Slate Ground canvas with Fit and zoom controls at the bottom left.
+Map mode draws the whole tree left to right (dagre, `LR`) on a Slate Ground canvas with Fit and zoom controls at the bottom left. Opening or panning to a node frames it with the destinations of its options (or, for a pattern, the checks that reach it and their sibling destinations).
 - **Check node:** Slate Panel box, 1px Green Rule, 2px radius, 236×88px. A small uppercase tag ("Step n", "Check", "Now, check n") above the question in Barlow.
 - **Pattern node (leaf):** the same box at 252×64px on Slate Ground, tagged with its pattern family; the current result is tagged "Result".
 - **Your path:** nodes on the run's path sit on Slate Raised with a Bone border and Bone text; the current node takes a 2px Field Rust border, the one rust element on the chart.
-- **Edges:** smoothstep lines in Green Rule at 1px; path edges are Bone at 1.75px and sit above the others.
+- **Edges:** smoothstep lines in Green Rule at 1px; path edges are Bone at 1.75px and sit above the others. Path edges and the inspected check's out-edges carry a muted cue label; hovering or focusing an Inspect option raises its edge and destination.
 - **Legend:** a top-left panel of four swatches (Check, Pattern, Your path, Current) on Slate Panel, marked `aria-hidden` because the nodes carry their own text.
-- **Inspect panel:** a Slate Panel column beside the chart with the selected check's options and destinations, or a pattern's templates. It has no clock.
+- **Inspect panel:** a Slate Panel column beside the chart with the selected check's options and destinations, or for a pattern its reaching cues, sibling foils and templates behind a Template disclosure. It has no clock.
 - **Phones:** the chart is replaced by an outline: each check or pattern written once in full, other routes to it as short "jump to" buttons.
 
 ### Timer

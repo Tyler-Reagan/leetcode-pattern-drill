@@ -1,6 +1,7 @@
 import type { TemplateId } from './templates'
 
-export type Language = 'python' | 'javascript' | 'java' | 'cpp'
+// Python only for now; the other languages are parked in archive/languages (see its README).
+export type Language = 'python'
 
 /** One cue the user can pick. `next` is the id of a TreeNode or a Leaf. */
 export interface FinderOption {

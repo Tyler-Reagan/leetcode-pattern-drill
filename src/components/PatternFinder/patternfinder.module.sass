@@ -386,8 +386,12 @@ $log-pad: 24px
     text-transform: uppercase
     position: relative
 
-    &:hover
+    &:hover:not(:disabled)
         color: var(--pd-text)
+
+    &:disabled
+        cursor: not-allowed
+        opacity: 0.45
 
     @media (max-width: $phone)
         font-size: 0.875rem
@@ -884,3 +888,82 @@ $log-pad: 24px
 
 .toggleHidden
     visibility: hidden
+
+.verdict
+    margin: 12px 0
+
+.expected
+    margin: 8px 0 0
+    padding-left: 1.4em
+    em
+        font-style: normal
+        color: var(--pd-text-muted)
+
+.guess
+    display: flex
+    flex-direction: column
+    gap: 12px
+
+.guessInput
+    font: inherit
+    padding: 10px 12px
+    color: inherit
+    background: transparent
+    border: 1px solid var(--pd-rule)
+    border-radius: var(--pd-radius)
+
+.guessMatches
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    margin: 0
+    padding: 0
+    list-style: none
+
+.chainQuestion
+    margin: 8px 0 4px
+    font-size: 1rem
+
+.optionRight
+    border-color: var(--pd-ok, currentColor)
+    font-weight: 600
+
+.optionWrong
+    opacity: 0.6
+    text-decoration: line-through
+
+.prompt
+    color: var(--pd-text)
+    font-size: 1.125rem
+
+.cloze
+    margin: 16px 0
+
+.clozeCode
+    margin: 8px 0
+    padding: 12px 16px
+    overflow-x: auto
+    border: 1px solid var(--pd-rule)
+    border-radius: var(--pd-radius)
+    font-size: 0.875rem
+    line-height: 1.5
+
+.clozeBlank
+    font: inherit
+    padding: 0 2px
+    color: var(--pd-accent, currentColor)
+    background: transparent
+    border: 0
+    border-bottom: 1px dashed currentColor
+    cursor: pointer
+
+.clozeShown
+    color: inherit
+    background: transparent
+    border-bottom: 1px solid var(--pd-accent, currentColor)
+
+.lookup
+    margin-top: 28px
+    display: flex
+    flex-direction: column
+    gap: 12px

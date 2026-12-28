@@ -1,6 +1,7 @@
 import styles from './Tabs.module.sass'
 
 import { Children, ReactElement, ReactNode } from 'react'
+import type { Language } from '@/finder/types'
 import { useLanguage } from '@components/Language/LanguageProvider'
 
 import clsx from '@utils/clsx'
@@ -8,9 +9,6 @@ import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
 
 import SvgPython from '@icons/Python'
-import SvgJavascript from '@/icons/Javascript'
-import SvgCpp from '@icons/Cpp'
-import SvgJava from '@/icons/Java'
 
 interface TabsProps {
     title: string
@@ -22,21 +20,15 @@ interface TabsProps {
 
 interface TabProps {
     code: string | null
-    language: 'python' | 'javascript' | 'java' | 'cpp'
+    language: Language
 }
 
 const LANGUAGE_ICONS = {
     python: SvgPython,
-    javascript: SvgJavascript,
-    java: SvgJava,
-    cpp: SvgCpp,
 }
 
 const LANGUAGE_LABELS = {
     python: { short: 'Py', full: 'Python' },
-    javascript: { short: 'JS', full: 'JavaScript' },
-    java: { short: 'Java', full: 'Java' },
-    cpp: { short: 'C++', full: 'C++' },
 }
 
 export default function Tabs({ title, lead, flat = false, children }: TabsProps) {

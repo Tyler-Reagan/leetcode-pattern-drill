@@ -27,6 +27,8 @@ export interface GraphEdge {
     id: string
     source: string
     target: string
+    /** Every option cue that leads along this source>target edge, in tree order. */
+    cues: string[]
 }
 
 export interface Parent {
@@ -63,16 +65,20 @@ export function buildGraph(dyslexic = false): FinderGraph {
     }
 
     const edges: GraphEdge[] = []
+    const edgeById = new Map<string, GraphEdge>()
     const parents: Record<string, Parent[]> = {}
-    const seen = new Set<string>()
     for (const node of Object.values(tree.nodes)) {
         node.options.forEach((option, index) => {
             parents[option.next] = [...(parents[option.next] ?? []), { from: node.id, index }]
             const id = edgeKey(node.id, option.next)
-            if (seen.has(id)) return
-            seen.add(id)
-            graph.setEdge(node.id, option.next)
-            edges.push({ id, source: node.id, target: option.next })
+            let edge = edgeById.get(id)
+            if (!edge) {
+                edge = { id, source: node.id, target: option.next, cues: [] }
+                edgeById.set(id, edge)
+                graph.setEdge(node.id, option.next)
+                edges.push(edge)
+            }
+            edge.cues.push(option.cue)
         })
     }
 

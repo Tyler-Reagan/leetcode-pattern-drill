@@ -6,9 +6,9 @@ import {
     useEffect,
 } from 'react'
 
-type Language = 'python' | 'javascript' | 'java' | 'cpp'
+import type { Language } from '@/finder/types'
 
-export const LANGUAGES: Language[] = ['python', 'javascript', 'java', 'cpp']
+export const LANGUAGES: Language[] = ['python']
 
 function readStoredLanguage(): Language {
     try {

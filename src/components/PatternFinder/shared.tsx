@@ -16,15 +16,20 @@ export function Kbd({ children }: { children: ReactNode }) {
     return <kbd className={styles.kbd} aria-hidden="true">{children}</kbd>
 }
 
-export function ModeSwitch({ mode, onMode }: { mode: FinderMode; onMode: (mode: FinderMode) => void }) {
+export function ModeSwitch({ mode, onMode, disabled = false }: {
+    mode: FinderMode
+    onMode: (mode: FinderMode) => void
+    disabled?: boolean
+}) {
     return (
-        <div className={styles.seg} role="group" aria-label="View" aria-keyshortcuts="M">
+        <div className={styles.seg} role="group" aria-label="View" aria-keyshortcuts={disabled ? undefined : 'M'}>
             {(['flow', 'map'] as const).map((value) => (
                 <button
                     key={value}
                     type="button"
                     className={clsx(styles.segButton, mode === value && styles.segOn)}
                     aria-pressed={mode === value}
+                    disabled={disabled}
                     onClick={() => onMode(value)}
                 >
                     {value === 'flow' ? 'Flow' : 'Map'}

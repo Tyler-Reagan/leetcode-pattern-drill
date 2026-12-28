@@ -27,9 +27,6 @@ const VIEWS: { id: View, label: string }[] = [
 
 const LANGUAGE_NAMES: Record<Language, string> = {
     python: 'Python',
-    javascript: 'JavaScript',
-    java: 'Java',
-    cpp: 'C++',
 }
 
 export default function Topbar({ forwardedRef }: TopbarProps) {
@@ -111,7 +108,7 @@ export default function Topbar({ forwardedRef }: TopbarProps) {
                 </a>
 
                 <div className={styles.tools}>
-                    <label className={styles.select}>
+                    {LANGUAGES.length > 1 && <label className={styles.select}>
                         <span className={styles.visuallyHidden}>Template language</span>
                         <select value={selectedLanguage} onChange={handleLanguageChange}>
                             {LANGUAGES.map((language) => (
@@ -121,7 +118,7 @@ export default function Topbar({ forwardedRef }: TopbarProps) {
                         <svg className={styles.selectChevron} viewBox="0 0 12 12" aria-hidden="true">
                             <path d="M2.5 4.5 6 8l3.5-3.5" />
                         </svg>
-                    </label>
+                    </label>}
                     <FontSwitch />
                     <ThemeSwitch />
                     <a
