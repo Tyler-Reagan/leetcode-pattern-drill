@@ -1,4 +1,4 @@
-import styles from './Brand.module.sass'
+import styles from './brand.module.sass'
 import { useState } from 'react'
 import clsx from '@utils/clsx'
 

@@ -1,4 +1,4 @@
-import styles from './Accordion.module.sass'
+import styles from './accordion.module.sass'
 
 import { ReactNode, useState } from 'react'
 

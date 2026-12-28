@@ -1,4 +1,4 @@
-import styles from './ThemeSwitch.module.sass'
+import styles from './themeswitch.module.sass'
 import { useState, useEffect } from 'react'
 
 type Theme = 'light' | 'dark'

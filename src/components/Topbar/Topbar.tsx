@@ -1,4 +1,4 @@
-import styles from './Topbar.module.sass'
+import styles from './topbar.module.sass'
 
 import { useLayoutEffect, ChangeEvent, MouseEvent, RefObject, useRef } from 'react'
 import { useSidebar } from '@components/Sidebar/SidebarProvider'

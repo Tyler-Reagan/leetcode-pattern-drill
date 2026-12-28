@@ -1,4 +1,4 @@
-import styles from './Tabs.module.sass'
+import styles from './tabs.module.sass'
 
 import { Children, ReactElement, ReactNode } from 'react'
 import type { Language } from '@/finder/types'

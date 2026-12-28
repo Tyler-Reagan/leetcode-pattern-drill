@@ -1,4 +1,4 @@
-import styles from './Content.module.sass'
+import styles from './content.module.sass'
 
 import { lazy, Suspense } from 'react'
 

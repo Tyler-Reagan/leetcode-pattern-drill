@@ -1,4 +1,4 @@
-import styles from './CopyButton.module.sass'
+import styles from './copybutton.module.sass'
 import { useState } from 'react'
 import clsx from '@utils/clsx'
 

@@ -1,4 +1,4 @@
-import styles from './Code.module.sass'
+import styles from './code.module.sass'
 
 import { useEffect, useRef, useState } from 'react'
 import { useClickOutside } from '@/hooks/useClickOutside'

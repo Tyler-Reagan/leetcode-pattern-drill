@@ -1,4 +1,4 @@
-import styles from './Sidebar.module.sass'
+import styles from './sidebar.module.sass'
 
 import { RefObject, useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from 'react-responsive'

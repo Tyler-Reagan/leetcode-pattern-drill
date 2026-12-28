@@ -1,4 +1,4 @@
-import styles from './LinkWithTooltip.module.sass'
+import styles from './linkwithtooltip.module.sass'
 import { useEffect, useRef, useState } from 'react'
 import Tooltip from '@components/Tooltip/Tooltip'
 import { useTocLink } from '@components/TableOfContents/useTocLink'

@@ -1,4 +1,4 @@
-import styles from './Tooltip.module.sass'
+import styles from './tooltip.module.sass'
 import { RefObject, useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom'
 import clsx from '@utils/clsx'
