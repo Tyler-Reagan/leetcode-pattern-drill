@@ -83,6 +83,7 @@ export default function Code({ code, language }: CodeProps) {
         addEventListeners()
 
         return () => removeEventListeners()
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- DOM sync after highlight updates parsedCode; helpers are recreated per render
     }, [code, parsedCode, selectedLine, highlightLine])
 
     return (

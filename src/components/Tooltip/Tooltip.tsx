@@ -33,7 +33,7 @@ export default function Tooltip({ anchorRef, content, showTooltip }: TooltipProp
         const tooltipTop = rect.top + window.scrollY - tooltipHeight - 4
 
         setTooltipPosition({ top: tooltipTop, left: tooltipLeft })
-    }, [showTooltip])
+    }, [showTooltip, anchorRef])
 
     return (showTooltip || !shouldHide) && anchorRef.current && ReactDOM.createPortal(
         <div

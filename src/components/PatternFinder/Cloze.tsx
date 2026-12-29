@@ -42,13 +42,13 @@ export default function Cloze({ leaf }: { leaf: Leaf }) {
         if (count === 0) return
         const onKey = (event: KeyboardEvent) => {
             if (event.metaKey || event.ctrlKey || event.altKey) return
-            if (event.key === 'r' || event.key === 'R') return setShown(new Set(blanks.map((_, i) => i)))
+            if (event.key === 'r' || event.key === 'R') return setShown(new Set(Array.from({ length: count }, (_, i) => i)))
             const n = Number(event.key)
             if (/^[1-9]$/.test(event.key) && n <= count) setShown((prev) => new Set(prev).add(n - 1))
         }
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
-    }, [count, blanks.length])
+    }, [count])
 
     if (!entry || !code || count === 0) return null
 
