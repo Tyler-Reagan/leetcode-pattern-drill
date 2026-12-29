@@ -3,12 +3,12 @@ import { useState } from 'react'
 import clsx from '@utils/clsx'
 
 interface CopyButtonProps {
-    onClick: Function
+    onClick: () => void
 }
 
 export default function CopyButton({ onClick }: CopyButtonProps) {
     const [copyState, setCopyState] = useState<string>('show')
-    const [checkState, setCheckState] = useState<String>('hide')
+    const [checkState, setCheckState] = useState<string>('hide')
 
     const copySvgClasses = clsx(
         styles.copySvg,

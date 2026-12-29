@@ -1,0 +1,5 @@
+# pnpm settings for this repo (it is a single package, not a workspace).
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true

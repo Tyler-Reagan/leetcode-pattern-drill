@@ -2,9 +2,9 @@ import { createContext, ReactNode, useContext, useState } from 'react'
 
 interface SidebarContextType {
     isSidebarOpen: boolean
-    showSidebar: Function
-    hideSidebar: Function
-    toggleSidebar: Function
+    showSidebar: () => void
+    hideSidebar: () => void
+    toggleSidebar: () => void
 }
 
 interface SidebarProviderProps {
@@ -28,6 +28,7 @@ export function SidebarProvider ({ children }: SidebarProviderProps) {
     )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSidebar() {
     const context = useContext(SidebarContext)
 

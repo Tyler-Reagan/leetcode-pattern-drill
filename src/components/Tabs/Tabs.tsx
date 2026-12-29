@@ -86,4 +86,6 @@ export default function Tabs({ title, lead, flat = false, children }: TabsProps)
 }
 
 
-Tabs.Tab = (children: TabProps) => <>{children}</>
+Tabs.Tab = function Tab({ children }: TabProps & { children?: ReactNode }) {
+    return <>{children}</>
+}

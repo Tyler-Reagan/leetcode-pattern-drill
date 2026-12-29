@@ -8,6 +8,7 @@ import {
 
 import type { Language } from '@/finder/types'
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const LANGUAGES: Language[] = ['python']
 
 function readStoredLanguage(): Language {
@@ -52,6 +53,7 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
     )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
     const context = useContext(LanguageContext)
 

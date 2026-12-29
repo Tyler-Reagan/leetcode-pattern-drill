@@ -40,7 +40,7 @@ export default function python(hljs: HLJSApi): Language {
         'yield'
     ]
 
-    const OPERATORS = /[-+*\/%=<>&|^~]|\*\*?|\/\/?|<<=?|>>=?|\+=|-=|\*=|\/=|%=|@|<|>/
+    const OPERATORS = /[-+*/%=<>&|^~]|\*\*?|\/\/?|<<=?|>>=?|\+=|-=|\*=|\/=|%=|@|<|>/
 
     const DATA_TYPES = [
         'bool',

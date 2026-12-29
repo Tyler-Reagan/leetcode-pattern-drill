@@ -31,7 +31,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <th></th>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Array_data_structure" target="_blank">Array</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Array_data_structure" target="_blank" rel="noreferrer">Array</a></td>
                             <td className={styles.green}>Θ(1)</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.yellow}>Θ(n)</td>
@@ -43,7 +43,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Stack_(abstract_data_type)" target="_blank">Stack</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Stack_(abstract_data_type)" target="_blank" rel="noreferrer">Stack</a></td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.green}>Θ(1)</td>
@@ -55,7 +55,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Queue_(abstract_data_type)" target="_blank">Queue</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Queue_(abstract_data_type)" target="_blank" rel="noreferrer">Queue</a></td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.green}>Θ(1)</td>
@@ -67,7 +67,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists" target="_blank">Singly-Linked List</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists" target="_blank" rel="noreferrer">Singly-Linked List</a></td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.green}>Θ(1)</td>
@@ -79,7 +79,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Doubly_linked_list" target="_blank">Doubly-Linked List</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Doubly_linked_list" target="_blank" rel="noreferrer">Doubly-Linked List</a></td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.green}>Θ(1)</td>
@@ -91,7 +91,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Hash_table" target="_blank">Hash Table</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Hash_table" target="_blank" rel="noreferrer">Hash Table</a></td>
                             <td className={styles.gray}>N/A</td>
                             <td className={styles.green}>Θ(1)</td>
                             <td className={styles.green}>Θ(1)</td>
@@ -103,7 +103,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="http://en.wikipedia.org/wiki/Binary_search_tree" target="_blank">Binary Search Tree</a></td>
+                            <td><a href="http://en.wikipedia.org/wiki/Binary_search_tree" target="_blank" rel="noreferrer">Binary Search Tree</a></td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
@@ -115,7 +115,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="https://en.wikipedia.org/wiki/Self-balancing_binary_search_tree" target="_blank">Balanced BST (AVL / Red-Black)</a></td>
+                            <td><a href="https://en.wikipedia.org/wiki/Self-balancing_binary_search_tree" target="_blank" rel="noreferrer">Balanced BST (AVL / Red-Black)</a></td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
                             <td className={styles.oliveGreen}>Θ(log(n))</td>
@@ -127,7 +127,7 @@ export default function DataStructureOperationsTable({ title }: { title: string 
                             <td className={styles.yellow}>O(n)</td>
                         </tr>
                         <tr className={styles.dataRow}>
-                            <td><a href="https://en.wikipedia.org/wiki/Binary_heap" target="_blank">Binary Heap</a></td>
+                            <td><a href="https://en.wikipedia.org/wiki/Binary_heap" target="_blank" rel="noreferrer">Binary Heap</a></td>
                             <td className={styles.green}>Θ(1), top only</td>
                             <td className={styles.yellow}>Θ(n)</td>
                             <td className={styles.oliveGreen}>O(log(n))</td>
