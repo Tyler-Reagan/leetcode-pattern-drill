@@ -1,6 +1,6 @@
 import styles from './Sidebar.module.sass'
 
-import { RefObject, useEffect, useRef, useState } from 'react'
+import { AnimationEvent, RefObject, useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from 'react-responsive'
 import { useClickOutside } from '@/hooks/useClickOutside'
 import { useSidebar } from '@components/Sidebar/SidebarProvider'
@@ -45,9 +45,12 @@ export default function Sidebar({ hamburgerButtonRef }: SidebarProps) {
     const hideSidebarMd = () => {
         if (isScreenMd && isSidebarOpen) hideSidebar()
     }
-    const handleAnimationStart = () => setShouldHide(false)
-    const handleAnimationEnd = () => {
-        if (!isSidebarOpen) setShouldHide(true)
+    // Children (tooltips, etc.) bubble their own animation events up to the nav.
+    const handleAnimationStart = (event: AnimationEvent<HTMLElement>) => {
+        if (event.target === event.currentTarget) setShouldHide(false)
+    }
+    const handleAnimationEnd = (event: AnimationEvent<HTMLElement>) => {
+        if (event.target === event.currentTarget && !isSidebarOpen) setShouldHide(true)
     }
 
     useClickOutside([ref, hamburgerButtonRef], hideSidebarMd)
